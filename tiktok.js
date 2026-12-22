@@ -38,6 +38,13 @@
     });
   }
 
+  // Visit and click counts. Loaded from here so the publisher's home page template needs no change.
+  if (!document.querySelector('script[src$="track.js"]')) {
+    var t = document.createElement("script");
+    t.src = new URL("track.js", base);
+    document.head.appendChild(t);
+  }
+
   var css = "" +
     ".ff-nav{display:flex;gap:8px;margin:0 0 6px;flex-wrap:wrap}" +
     ".ff-nav a{color:#b9bde6;text-decoration:none;font-weight:700;font-size:14px;padding:7px 14px;border:1px solid #2a2a5a;border-radius:999px;background:#0d0d26}" +
