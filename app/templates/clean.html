@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} · {{site_name}}</title><meta name="description" content="{{subhead}}">
+<style>
+:root{--a:{{accent}};--b:{{accent2}}}
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#1d1d1f;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit}.wrap{max-width:760px;margin:0 auto;padding:24px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:14px}
+header a{text-decoration:none;font-weight:700}.pill{border:1px solid #ddd;border-radius:99px;padding:3px 10px;color:#666}
+.art{height:280px;border-radius:24px;display:grid;place-items:center;font-size:130px;background:linear-gradient(160deg,color-mix(in srgb,var(--a) 22%,#fff),color-mix(in srgb,var(--b) 30%,#fff))}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.15;letter-spacing:-.02em;margin:28px 0 8px}
+.sub{font-size:19px;color:#555;margin:0 0 24px}
+.btn{display:inline-block;text-decoration:none;background:#1d1d1f;color:#fff;font-weight:600;padding:14px 24px;border-radius:999px}
+.btn:hover{background:var(--a)}
+.muted{color:#777;font-size:14px}section{margin:40px 0}h2{font-size:20px;margin:0 0 10px}
+ul.pts{padding-left:20px;margin:0}ul.pts li{margin:8px 0}ul.pts li::marker{color:var(--a)}
+details{border-top:1px solid #e5e5e0;padding:14px 0}details:last-child{border-bottom:1px solid #e5e5e0}summary{cursor:pointer;font-weight:600}
+footer{margin-top:48px;color:#888;font-size:13px}
+.art{position:relative;overflow:hidden}.art img.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+</style></head><body><div class="wrap">
+<header><a href="{{home_url}}">{{site_name}}</a><span class="pill">Trending pick</span></header>
+<div class="art"><span aria-hidden="true">{{emoji}}</span>{{photo_html}}</div>
+<h1>{{headline}}</h1><p class="sub">{{subhead}}</p>
+<a class="btn" href="{{cta_url}}" rel="nofollow sponsored noopener" target="_blank">{{cta_text}}</a>
+<p class="muted">Check today's price, sizes and reviews on Amazon before you buy.</p>
+<section><h2>What stands out</h2><ul class="pts">{{bullets_html}}</ul></section>
+<section><h2>Good fit if…</h2><p>{{who_html}}</p></section>
+<section><h2>Why everyone's talking about it</h2><p>{{why_html}}</p></section>
+<section><h2>FAQ</h2>{{faq_html}}</section>
+<a class="btn" href="{{cta_url}}" rel="nofollow sponsored noopener" target="_blank">{{cta_text}}</a>
+<footer>{{disclosure}}<br>Updated {{updated}}.</footer>
+</div>{{extra_html}}</body></html>
