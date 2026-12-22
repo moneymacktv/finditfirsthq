@@ -12,7 +12,8 @@ const store = {
   set: (k, v) => { try { localStorage.setItem(k, v); return true; } catch { return false; } },
   del: (k) => { try { localStorage.removeItem(k); } catch { /* private mode */ } },
 };
-let gh = github(store.get(KEY)), products = [], templates = {}, cur = null, live = null;
+const DEFAULT_DESIGN = "neonlight";
+let gh = github(store.get(KEY)), products = [], picks = [], chosen = new Set(), tab = "picks", templates = {}, cur = null, live = null;
 const $ = (s, r = document) => r.querySelector(s);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const connected = () => !!store.get(KEY);
@@ -29,12 +30,13 @@ const tile = (p) => {
 };
 async function home(reload = true) {
   cur = null;
+  app.classList.remove("hasbar");
   document.title = "Find It First";
   if (reload) {
-    app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Your website, from your phone</p></div><div class="load">Loading your products…</div>`;
+    app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product and it goes into your design.</p></div><div class="load">Loading your products…</div>`;
     try {
       const [list] = await Promise.all([gh.load(), loadTemplates()]);
-      products = list;
+      ({ products, picks } = list);
     } catch (e) {
       if (e instanceof SignInError) { store.del(KEY); gh = github(null); toast(e.message, 6000); return home(); }
       $(".load").innerHTML = `<p>${esc(e.message)}</p><button class="btn" id="again">Try again</button>`;
@@ -42,24 +44,44 @@ async function home(reload = true) {
       return;
     }
   }
+  chosen = new Set([...chosen].filter((slug) => picks.some((p) => p.slug === slug)));
   const draftNew = readDraft("");
-  app.innerHTML = `<div class="top"><h1>Find It First</h1><p>${products.length} ${products.length === 1 ? "product" : "products"} on your website</p></div><main>
-    ${connected() ? "" : `<div class="key"><b>Look around, then connect to publish</b><p>You can try every design now. Publishing needs a one-time setup, about two minutes.</p><button class="btn" id="connect">Connect to publish</button></div>`}
-    <ul class="list">${products.map((p, i) => `<li><button class="row" data-i="${i}">${tile(p)}<span><b>${esc(p.copy.headline)}</b><small>${p.readable ? esc(designName(p.design)) + (readDraft(p.slug) ? " · changes not published" : "") : "Made in a design this app can't edit"}</small></span><span class="go" aria-hidden="true">›</span></button></li>`).join("") || `<li class="row">No products yet.</li>`}</ul>
-    <div class="stack"><button class="btn" id="add">${draftNew ? "Finish your new product" : "Add a product"}</button>
-    <a class="btn alt" href="${esc(SITE)}" target="_blank" rel="noopener">Open website</a>
-    ${connected() ? `<button class="btn bad" id="disconnect">Disconnect this phone</button>` : ""}</div></main>`;
+  app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product and it goes into your design.</p></div>
+    <div class="tabs"><button data-t="picks" aria-pressed="${tab === "picks"}">Pick products</button><button data-t="site" aria-pressed="${tab === "site"}">On my website (${products.length})</button></div><main>
+    ${connected() ? "" : `<div class="key"><b>Connect once to publish</b><p>You can look around now. Publishing needs a one-time setup, about two minutes.</p><button class="btn" id="connect">Connect to publish</button></div>`}
+    ${tab === "picks" ? picksHtml(draftNew) : siteHtml()}</main>${tab === "picks" ? `<div class="foot" id="bulk" hidden><button class="btn"></button></div>` : ""}`;
+  app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { tab = b.dataset.t; home(false); window.scrollTo(0, 0); }));
   app.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => {
     const p = products[b.dataset.i];
     if (!p.readable) return window.open(SITE + p.slug + "/", "_blank", "noopener");
     edit(p);
   }));
-  $("#add").onclick = () => (draftNew ? edit(blank()) : newProduct());
+  app.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => edit(fromPick(picks[b.dataset.k]))));
+  app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => {
+    const { slug } = picks[b.dataset.c];
+    if (!chosen.delete(slug)) chosen.add(slug);
+    b.setAttribute("aria-pressed", chosen.has(slug)); bulkBar();
+  }));
+  if ($("#add")) $("#add").onclick = () => (draftNew ? edit(blank()) : newProduct());
   if ($("#connect")) $("#connect").onclick = () => connect();
+  if ($("#bulk")) { $("#bulk .btn").onclick = publishChosen; bulkBar(); }
   if ($("#disconnect")) $("#disconnect").onclick = () => {
     const s = openSheet(`<h2>Disconnect this phone?</h2><p>You'll need a new key to publish again. Your website stays as it is.</p><div class="stack"><button class="btn" id="yes">Disconnect</button><button class="btn alt" data-close>Keep connected</button></div>`);
     $("#yes", s).onclick = () => { store.del(KEY); gh = github(null); sheet.close(); home(false); };
   };
+}
+const trendingOn = (p) => { const s = (p.sources || []).filter((x) => x !== "Web"); return s.length ? "Trending on " + s.join(" and ") : "Trending online"; };
+function picksHtml(draftNew) {
+  return `<ul class="list">${picks.map((p, i) => `<li class="pick"><button class="row" data-k="${i}">${tile(p)}<span><b>${esc(p.name)}</b><small>${esc(trendingOn(p))}${readDraft(p.slug) ? " · edited" : ""}</small></span></button><button class="check" data-c="${i}" aria-pressed="${chosen.has(p.slug)}" aria-label="Choose ${esc(p.name)}"></button></li>`).join("")
+    || `<li class="row">No new picks right now. Your Trend Shop adds more after its next scan.</li>`}</ul>
+    <div class="stack"><button class="btn alt" id="add">${draftNew ? "Finish your own product" : "Add my own product"}</button></div>`;
+}
+const siteHtml = () => `<ul class="list">${products.map((p, i) => `<li><button class="row" data-i="${i}">${tile(p)}<span><b>${esc(p.name)}</b><small>${!p.readable ? "Made in a design this app can't edit" : readDraft(p.slug) ? "Changes not published" : p.hasPhoto ? "Live" : "Live · needs a photo"}</small></span><span class="go" aria-hidden="true">›</span></button></li>`).join("") || `<li class="row">Nothing here yet. Pick a product to start.</li>`}</ul>
+    <div class="stack"><a class="btn alt" href="${esc(SITE)}" target="_blank" rel="noopener">Open website</a>${connected() ? `<button class="btn bad" id="disconnect">Disconnect this phone</button>` : ""}</div>`;
+function bulkBar() {
+  const n = chosen.size;
+  $("#bulk").hidden = !n; app.classList.toggle("hasbar", !!n);
+  $("#bulk .btn").textContent = n === 1 ? "Put 1 product on my website" : `Put ${n} products on my website`;
 }
 async function loadTemplates() {
   await Promise.all(DESIGNS.map(async ([id]) => {
@@ -73,74 +95,67 @@ async function loadTemplates() {
 // ---------- drafts (kept on the phone until published) ----------
 const FIELDS = ["name", "design", "copy", "blurb", "url", "photo"];
 const pick = (p) => JSON.stringify(FIELDS.map((k) => p[k] ?? ""));
-const changed = () => !live.pageSha || pick(cur) !== pick(live);
+const edited = () => pick(cur) !== pick(live);
+const changed = () => !live.pageSha || edited();
+const draftId = () => DRAFT + (live.pageSha || live.pick ? live.slug : "");
 function readDraft(slug) { try { return JSON.parse(store.get(DRAFT + slug)); } catch { return null; } }
 function saveDraft() {
-  const id = DRAFT + (live.pageSha ? live.slug : "");
-  if (!changed()) return store.del(id);
+  const id = draftId();
+  if (live.pageSha || live.pick ? !edited() : false) return store.del(id);
   if (!store.set(id, JSON.stringify(cur))) toast("Your phone is out of space for drafts. Publish before you close the app.", 6000);
 }
 
 // ---------- editor ----------
-const blank = () => ({ slug: "", name: "", design: "neonlight", readable: true, blurb: "", url: "", hasPhoto: false, photoUrl: "", pageSha: null, scripts: products.find((p) => p.scripts?.length)?.scripts || [],
+const blank = () => ({ slug: "", name: "", design: DEFAULT_DESIGN, readable: true, blurb: "", url: "", hasPhoto: false, photoUrl: "", pageSha: null, scripts: products.find((p) => p.scripts?.length)?.scripts || [],
   copy: { headline: "", subhead: "", bullets: [], who: "", why_trending: "", faq: [], emoji: "🛍️", accent: "#32DCC2", accent2: "#2685E4", cta_text: "Buy now" } });
+const fromPick = (k) => ({ ...blank(), slug: k.slug, name: k.name, blurb: k.why || "", url: k.url, caution: k.caution || "", pick: true, copy: { ...blank().copy, ...clone(k.copy) } });
+/** A product as it stands on this phone: the original plus any edits not published yet. */
+function withDraft(p) {
+  const d = readDraft(p.pageSha || p.pick ? p.slug : ""), out = clone(p);
+  return d && (d.pageSha || null) === (p.pageSha || null) ? Object.assign(out, d) : out;
+}
 function edit(p) {
   live = clone(p);
-  const d = readDraft(p.pageSha ? p.slug : "");
-  cur = clone(p);
-  if (d && (d.pageSha || null) === (p.pageSha || null)) Object.assign(cur, d);
+  cur = withDraft(p);
   editor();
 }
-const preview = (design) => render(templates[design], { ...cur, design }, { photoSrc: cur.photo || cur.photoUrl, preview: true });
+const preview = (p) => render(templates[p.design], p, { photoSrc: p.photo || p.photoUrl, preview: true });
+const isSearch = (u) => /\/s\?k=/.test(u || "");
 function editor() {
   window.scrollTo(0, 0);
-  const isNew = !live.pageSha;
+  const isLive = !!live.pageSha, row = (id, title) => `<li><button class="row" id="${id}"><span><b>${title}</b><small id="${id}Note"></small></span><span class="go" aria-hidden="true">›</span></button></li>`;
   app.innerHTML = `<div class="bar"><button class="back" aria-label="Back">‹</button><h2>${esc(cur.name || "New product")}</h2><button id="full">See full page</button></div>
-    <div class="reel" aria-label="Designs">${DESIGNS.map(([id, n]) => `<div class="shot" data-d="${id}"><iframe sandbox="" tabindex="-1" title="${n} preview"></iframe></div>`).join("")}</div>
-    <div class="names">${DESIGNS.map(([id, n]) => `<button data-n="${id}">${n}${!isNew && live.design === id ? "<small>Live now</small>" : ""}</button>`).join("")}</div>
-    <div class="edit"><ul class="list">
-      <li><button class="row" id="words"><span><b>Words</b><small>Headline, benefits and questions</small></span><span class="go">›</span></button></li>
-      <li><button class="row" id="colors"><span><b>Colors</b><small>Used in every design</small></span><span class="go sw" id="sw"></span></button></li>
-      <li><button class="row" id="photo"><span><b>Photo</b><small id="photoNote"></small></span><span class="go">›</span></button></li>
-      <li><button class="row" id="link"><span><b>Buy now link</b><small>Your affiliate tag is added for you</small></span><span class="go">›</span></button></li>
-    </ul><div class="stack"><button class="btn alt" id="undo" hidden>Undo my changes</button>
-    ${isNew ? "" : `<a class="btn alt" href="${esc(SITE + live.slug)}/" target="_blank" rel="noopener">Open live page</a><button class="btn bad" id="down">Take off the website</button>`}</div></div>
+    <div class="shot"><iframe sandbox="" tabindex="-1" title="How the page looks"></iframe></div>
+    <div class="edit">${cur.caution ? `<p class="note"><b>Before you promote it:</b> ${esc(cur.caution)}</p>` : ""}
+    <h3>Optional changes</h3><ul class="list">${row("photo", "Photo")}${row("link", "Buy now link")}${row("words", "Words")}${row("colors", "Colors")}${row("design", "Design")}</ul>
+    <div class="stack"><button class="btn alt" id="undo" hidden></button>
+    ${isLive ? `<a class="btn alt" href="${esc(SITE + live.slug)}/" target="_blank" rel="noopener">Open live page</a><button class="btn bad" id="down">Take off the website</button>` : ""}</div></div>
     <div class="foot"><button class="btn" id="publish"></button></div>`;
   $(".back").onclick = () => home(false);
-  $("#full").onclick = () => { const s = openSheet(`<div class="bar"><h2>${designName(cur.design)}</h2><button data-close>Done</button></div><iframe sandbox="" title="Full page preview"></iframe>`, "full"); $("iframe", s).srcdoc = preview(cur.design); };
-  $("#words").onclick = words; $("#colors").onclick = colors; $("#photo").onclick = photo; $("#link").onclick = link;
-  $("#undo").onclick = () => { store.del(DRAFT + (isNew ? "" : live.slug)); if (isNew) return home(false); cur = clone(live); editor(); };
+  $("#full").onclick = $(".shot").onclick = () => { const s = openSheet(`<div class="bar"><h2>Full page</h2><button data-close>Done</button></div><iframe sandbox="" title="Full page preview"></iframe>`, "full"); $("iframe", s).srcdoc = preview(cur); };
+  $("#words").onclick = words; $("#colors").onclick = colors; $("#photo").onclick = photo; $("#link").onclick = link; $("#design").onclick = design;
+  $("#undo").onclick = () => { store.del(draftId()); if (!isLive && !live.pick) return home(false); cur = clone(live); editor(); };
   if ($("#down")) $("#down").onclick = takeDown;
   $("#publish").onclick = publish;
-  const reel = $(".reel");
-  const center = (id, smooth) => { const s = $(`[data-d=${id}]`); reel.scrollTo({ left: s.offsetLeft - reel.offsetLeft - (reel.clientWidth - s.offsetWidth) / 2, behavior: smooth ? "smooth" : "instant" }); };
-  app.querySelectorAll("[data-n],[data-d]").forEach((b) => (b.onclick = () => { choose(b.dataset.n || b.dataset.d); center(cur.design, true); }));
-  // Swiping to a design chooses it, once the finger has moved it to the middle.
-  let t, touched = false;
-  for (const ev of ["touchstart", "wheel"]) reel.addEventListener(ev, () => (touched = true), { passive: true });
-  reel.addEventListener("scroll", () => { clearTimeout(t); t = setTimeout(() => {
-    if (!touched || !reel.isConnected) return;
-    touched = false;
-    const mid = reel.scrollLeft + reel.clientWidth / 2;
-    const near = [...reel.children].reduce((a, b) => (Math.abs(b.offsetLeft - reel.offsetLeft + b.offsetWidth / 2 - mid) < Math.abs(a.offsetLeft - reel.offsetLeft + a.offsetWidth / 2 - mid) ? b : a));
-    choose(near.dataset.d);
-  }, 140); });
-  center(cur.design);
-  refresh(true);
+  refresh();
 }
-function choose(id) { if (cur.design !== id) { cur.design = id; saveDraft(); } refresh(); }
-function refresh(redraw) {
-  if (redraw) app.querySelectorAll(".shot").forEach((s) => { const f = $("iframe", s); f.style.transform = `scale(${s.clientWidth / 390})`; f.srcdoc = preview(s.dataset.d); });
-  app.querySelectorAll("[data-n]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.n === cur.design));
-  app.querySelectorAll("[data-d]").forEach((b) => b.classList.toggle("on", b.dataset.d === cur.design));
-  $("#sw").innerHTML = `<i style="background:${esc(cur.copy.accent)}"></i><i style="background:${esc(cur.copy.accent2)}"></i>`;
-  $("#photoNote").textContent = cur.photo ? "New photo ready" : cur.photoUrl ? "Real photo on the page" : "None yet. Add a real photo of the item";
-  $(".bar h2").textContent = cur.name || "New product";
-  const c = changed();
-  $("#undo").hidden = !c; $("#undo").textContent = live.pageSha ? "Undo my changes" : "Throw this draft away";
-  $("#publish").disabled = !c; $("#publish").textContent = c ? `Publish in ${designName(cur.design)}` : "This is what's live now";
+function refresh() {
+  const shot = $(".shot"), f = $("iframe", shot);
+  f.style.transform = `scale(${shot.clientWidth / 390})`; f.srcdoc = preview(cur);
+  $("#photoNote").textContent = cur.photo ? "New photo ready" : cur.photoUrl ? "Real photo on the page" : "None yet, so the page shows an emoji";
+  $("#linkNote").textContent = isSearch(cur.url) ? "Opens Amazon results. Paste one item to send buyers straight to it" : "Goes to one Amazon item";
+  $("#wordsNote").textContent = "Headline, benefits and questions";
+  $("#colorsNote").textContent = "Chosen to match the product";
+  $("#designNote").textContent = designName(cur.design) + (cur.design === DEFAULT_DESIGN ? ", your template" : "");
+  const c = changed(), own = !live.pageSha && !live.pick;
+  $("#undo").hidden = !(own || edited()); $("#undo").textContent = own ? "Throw this product away" : "Undo my changes";
+  $("#publish").disabled = !c; $("#publish").textContent = !c ? "This is what's live now" : live.pageSha ? "Update my website" : "Put it on my website";
 }
-const done = () => { sheet.close(); saveDraft(); refresh(true); };
+const done = () => { sheet.close(); saveDraft(); refresh(); };
+function design() {
+  const s = openSheet(`<h2>Design</h2><p>Every pick starts in Neon Light. Change it here for this product only.</p><ul class="list">${DESIGNS.map(([id, n]) => `<li><button class="row" data-d="${id}"><span><b>${n}</b></span><span class="go">${cur.design === id ? "✓" : ""}</span></button></li>`).join("")}</ul>`);
+  s.querySelectorAll("[data-d]").forEach((b) => (b.onclick = () => { cur.design = b.dataset.d; done(); }));
+}
 
 const lines = (s) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 function words() {
@@ -191,13 +206,13 @@ async function shrink(file) {
   } finally { URL.revokeObjectURL(url); }
 }
 function link() {
-  const s = openSheet(`<h2>Buy now link</h2><p>Paste the product's address from amazon.com.</p><label>Amazon link<textarea id="l" autocapitalize="off" spellcheck="false">${esc(cur.url)}</textarea></label><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Done</button></div>`);
-  $("#ok", s).onclick = () => { try { cur.url = buyLink($("#l", s).value, live.url || cur.url); done(); } catch (e) { $(".err", s).textContent = e.message; } };
+  const s = openSheet(`<h2>Buy now link</h2><p>Paste the product's address from amazon.com. Your affiliate tag is added for you.</p><label>Amazon link<textarea id="l" autocapitalize="off" spellcheck="false">${esc(cur.url)}</textarea></label><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Done</button><a class="btn alt" href="https://www.amazon.com/s?k=${encodeURIComponent(cur.name)}" target="_blank" rel="noopener">Look for it on Amazon</a></div>`);
+  $("#ok", s).onclick = () => { try { cur.url = $("#l", s).value.trim() === cur.url ? cur.url : buyLink($("#l", s).value, live.url); done(); } catch (e) { $(".err", s).textContent = e.message; } };
 }
 function newProduct() {
-  const s = openSheet(`<h2>Add a product</h2><p>Start with these. You can add the rest while you see it in each design.</p>
+  const s = openSheet(`<h2>Add a product</h2><p>Start with these. You write the rest on the next screen.</p>
     <label>Product name<input id="n" maxlength="70" placeholder="Mini desk vacuum"></label><label>Amazon link<textarea id="l" autocapitalize="off" spellcheck="false" placeholder="https://www.amazon.com/dp/…"></textarea></label>
-    <p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Pick a design</button><button class="btn alt" data-close>Cancel</button></div>`);
+    <p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Next</button><button class="btn alt" data-close>Cancel</button></div>`);
   $("#ok", s).onclick = () => {
     const name = $("#n", s).value.trim(), slug = slugify(name);
     const err = (m) => ($(".err", s).textContent = m);
@@ -228,15 +243,31 @@ function connect(then) {
     if (then) then(); else home(false);
   };
 }
+const forSite = (p) => ({ p: stampNew({ ...p, hasPhoto: p.hasPhoto || !!p.photo }), tpl: templates[p.design], photo: p.photo ? p.photo.split(",")[1] : "" });
 function publish() {
   if (!connected()) return connect(publish);
   if (!cur.copy.headline || !cur.copy.subhead || !cur.copy.bullets.length) { words(); $(".err", sheet).textContent = "Fill in the headline, the line under it, and at least one benefit before you publish."; return; }
-  const s = openSheet(`<h2>Publish ${esc(cur.name)}?</h2><p>It goes live on your website in the ${designName(cur.design)} design.</p><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Publish now</button><button class="btn alt" data-close>Keep editing</button></div>`);
+  const item = forSite(cur), id = draftId(), s = openSheet(`<h2>${esc(cur.name)}</h2><p>Sending it to your website.</p><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Try again</button><button class="btn alt" data-close>Close</button></div>`);
+  const go = () => run(s, "Publishing…", async () => {
+    await gh.publish([item]);
+    store.del(id); tab = "site";
+    watch(item.p.slug, (r, t) => r.ok && t.includes(item.p.rev), `${item.p.name} is live.`);
+  });
+  $("#ok", s).onclick = go; go();
+}
+function publishChosen() {
+  if (!connected()) return connect(publishChosen);
+  const list = picks.filter((p) => chosen.has(p.slug)).map((k) => withDraft(fromPick(k)));
+  if (!list.length) return;
+  const n = list.length, label = n === 1 ? list[0].name : `${n} products`;
+  const s = openSheet(`<h2>Put ${esc(label)} on your website?</h2><p>${n === 1 ? "It goes" : "They go"} live in your template.</p><ul class="list">${list.map((p) => `<li class="row">${tile(p)}<b>${esc(p.name)}</b></li>`).join("")}</ul><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Publish now</button><button class="btn alt" data-close>Not yet</button></div>`);
   $("#ok", s).onclick = () => run(s, "Publishing…", async () => {
-    const p = stampNew({ ...cur, hasPhoto: cur.hasPhoto || !!cur.photo });
-    await gh.publish(p, templates[p.design], cur.photo && cur.photo.split(",")[1]);
-    store.del(DRAFT + (live.pageSha ? live.slug : ""));
-    watch(p.slug, (r, t) => r.ok && t.includes(p.rev), `${p.name} is live.`);
+    const items = list.map(forSite);
+    // Newest first on the home page, in the order shown here.
+    await gh.publish(items.reverse());
+    list.forEach((p) => store.del(DRAFT + p.slug)); chosen.clear(); tab = "site";
+    const last = items[0].p;
+    watch(last.slug, (r, t) => r.ok && t.includes(last.rev), n === 1 ? `${label} is live.` : `All ${n} products are live.`);
   });
 }
 function takeDown() {
@@ -244,7 +275,7 @@ function takeDown() {
   const s = openSheet(`<h2>Take ${esc(live.name)} off the website?</h2><p>Its page and its spot on the home page go away, and links you shared to it stop working.</p><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Take it off</button><button class="btn alt" data-close>Keep it live</button></div>`);
   $("#ok", s).onclick = () => run(s, "Taking it off…", async () => {
     const { slug, name } = live;
-    await gh.takeDown(live); store.del(DRAFT + slug);
+    await gh.takeDown(live); store.del(DRAFT + slug); tab = "site";
     watch(slug, (r) => r.status === 404, `${name} is off your website.`);
   });
 }

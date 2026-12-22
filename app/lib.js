@@ -138,6 +138,7 @@ export function github(token) {
     raw, head,
     async load() {
       const h = await head(), index = await raw(h.sha, "index.html");
+      const picksP = h.files.has("app/picks.json") ? raw(h.sha, "app/picks.json").then((t) => JSON.parse(t).picks).catch(() => []) : [];
       const products = await Promise.all(indexCards(index).filter((c) => h.files.has(c.slug + "/index.html")).map(async (c) => {
         const p = parsePage(await raw(h.sha, c.slug + "/index.html"), c.slug);
         if (!p) return { slug: c.slug, readable: false, name: c.headline, copy: { emoji: c.emoji, headline: c.headline }, design: "" };
@@ -145,7 +146,10 @@ export function github(token) {
         return { ...p, readable: true, blurb: c.blurb, hasPhoto, pageSha: h.files.get(c.slug + "/index.html"),
           photoUrl: hasPhoto ? `https://raw.githubusercontent.com/${REPO}/${h.sha}/${c.slug}/photo.jpg` : "" };
       }));
-      return products;
+      const onSite = new Set(products.map((p) => p.slug));
+      const picks = (await picksP).filter((x) => x && /^[a-z0-9-]{1,60}$/.test(x.slug) && !isReserved(x.slug) && !onSite.has(x.slug) && !h.files.has(x.slug + "/index.html")
+        && x.copy && Array.isArray(x.copy.bullets) && Array.isArray(x.copy.faq) && /^https:\/\/www\.amazon\.com\//.test(x.url));
+      return { products, picks };
     },
     /** Saving an unattached blob proves the key can write, without changing the site. */
     canPublish: () => api("git/blobs", "POST", { content: "Find It First app key check", encoding: "utf-8" }),
@@ -160,17 +164,25 @@ export function github(token) {
       }
       throw new Error("The website kept changing while publishing. Try again in a minute.");
     },
-    async publish(p, tpl, photoB64) {
-      const photo = photoB64 && (await api("git/blobs", "POST", { content: photoB64, encoding: "base64" })).sha;
+    /** items: [{p, tpl, photo}] where photo is base64 or empty. All of them go live together, or none do. */
+    async publish(items) {
+      const photos = [];
+      for (const it of items) photos.push(it.photo ? (await api("git/blobs", "POST", { content: it.photo, encoding: "base64" })).sha : null);
       return this.commit(async (h) => {
-        const path = p.slug + "/index.html";
-        if ((h.files.get(path) || null) !== (p.pageSha || null)) throw new ChangedError(p.pageSha ? "This product changed on your website since you opened it." : "A product with this name is already on your website.");
-        // Buyer tracking: every product page loads track.js once the site has it.
-        if (h.files.has("track.js") && !(p.scripts || []).some((x) => x.includes("track.js"))) p = { ...p, scripts: [...(p.scripts || []), '<script src="../track.js" defer></script>'] };
-        const file = (path, content) => ({ path, mode: "100644", type: "blob", content });
-        const tree = [file(path, render(tpl, p)), file("index.html", putCard(await raw(h.sha, "index.html"), p))];
-        if (photo) tree.push({ path: p.slug + "/photo.jpg", mode: "100644", type: "blob", sha: photo });
-        return { message: `Publish ${p.name} (${p.design}) from phone`, tree };
+        const tree = [], file = (path, content) => ({ path, mode: "100644", type: "blob", content });
+        let index = await raw(h.sha, "index.html");
+        items.forEach(({ p, tpl }, i) => {
+          const path = p.slug + "/index.html";
+          if ((h.files.get(path) || null) !== (p.pageSha || null)) throw new ChangedError(p.pageSha ? "This product changed on your website since you opened it." : `${p.name} is already on your website.`);
+          // Buyer tracking: every product page loads track.js once the site has it.
+          if (h.files.has("track.js") && !(p.scripts || []).some((x) => x.includes("track.js"))) p = { ...p, scripts: [...(p.scripts || []), '<script src="../track.js" defer></script>'] };
+          tree.push(file(path, render(tpl, p)));
+          index = putCard(index, p);
+          if (photos[i]) tree.push({ path: p.slug + "/photo.jpg", mode: "100644", type: "blob", sha: photos[i] });
+        });
+        tree.push(file("index.html", index));
+        const [a] = items;
+        return { message: items.length === 1 ? `Publish ${a.p.name} (${a.p.design}) from phone` : `Publish ${items.length} products from phone`, tree };
       });
     },
     takeDown: function (p) {
