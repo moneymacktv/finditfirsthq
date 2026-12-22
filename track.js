@@ -18,17 +18,15 @@
     return "other-site";
   }
   function source() {
-    // A platform's own page (/tiktok/) wins, then ?from= in the link, then this tab's earlier source, then the referring site.
-    var s = clean(document.documentElement.getAttribute("data-source")) || clean(new URLSearchParams(location.search).get("from"));
+    // ?from= in the link wins, then this tab's earlier source, then the referring site.
+    var s = clean(new URLSearchParams(location.search).get("from"));
     var saved = "";
     try { saved = clean(sessionStorage.getItem(KEY)); } catch (e) {}
     s = s || saved || fromReferrer() || "direct";
     try { sessionStorage.setItem(KEY, s); } catch (e) {}
     return s;
   }
-  function productOf(link) {
-    var own = link.getAttribute("data-product");
-    if (own) return clean(own.slice(0, 80)) || "unknown";
+  function productOf() {
     var parts = location.pathname.replace(/index\.html$/, "").split("/").filter(Boolean);
     return parts[parts.length - 1] || "home";
   }
@@ -37,7 +35,7 @@
   var config = fetch(new URL("track.json", base), { cache: "no-cache" })
     .then(function (r) { return r.ok ? r.json() : {}; })
     .catch(function () { return {}; });
-  window.ffTrack = { source: src, config: config };
+  window.ffTrack = true;
 
   var queue = [];
   function send(vars) {
@@ -50,7 +48,7 @@
     if (e.type === "auxclick" && e.button !== 1) return;
     var a = e.target.closest && e.target.closest("a[href]");
     if (!a || !/(^|\.)(amazon\.[a-z.]+|amzn\.to)$/.test(a.hostname)) return;
-    var product = productOf(a);
+    var product = productOf();
     send({ path: "buy-" + src + "-" + product, title: "Amazon click: " + product + " (from " + src + ")", referrer: src, event: true });
   }
   document.addEventListener("click", onClick, true);
