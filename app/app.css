@@ -58,3 +58,4 @@ ol.steps ul{margin:6px 0;padding-left:18px}ol.steps .btn{margin-top:10px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 92px);max-width:480px;margin:auto;background:var(--ink);color:#fff;padding:13px 16px;border-radius:14px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:9;text-align:center}
 #toast.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.ok{margin:0 4px 14px;color:var(--deep);font-weight:600}.sh h3{font-size:18px;margin:26px 0 12px}.sh .hint{margin:16px 0 0}.sh a:not(.btn){color:var(--teal);font-weight:600}

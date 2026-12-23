@@ -108,19 +108,25 @@ export const dropCard = (html, slug) => stampDate(html.replace(cardRe(slug), "")
   .replace(GRID + "</div>", GRID + "<p>First picks coming soon.</p></div>");
 
 // ---------- GitHub ----------
+/** GitHub no longer knows this key (mistyped, expired or deleted). */
 export class SignInError extends Error {}
+/** The key is real but has no permission to change the website. It can be fixed on GitHub without making a new one. */
+export class AccessError extends Error {}
 export class ChangedError extends Error {}
 export function github(token) {
   async function api(path, method = "GET", body) {
     const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
     if (token) headers.Authorization = "Bearer " + token;
+    if (body) headers["Content-Type"] = "application/json";
     let r;
     try { r = await fetch(`https://api.github.com/repos/${REPO}/${path}`, { method, headers, cache: "no-store", body: body && JSON.stringify(body) }); }
     catch { throw new Error("No connection. Check your internet and try again."); }
     if (r.ok) return r.json();
-    if (r.status === 401) throw new SignInError("Your publishing key stopped working. Connect again with a new one.");
-    if (token && method !== "GET" && (r.status === 403 || r.status === 404)) throw new SignInError("This key can't publish to your website. Make a new one with Contents set to Read and write.");
-    if (r.status === 403 || r.status === 429) throw new Error("GitHub is asking to slow down. Wait a few minutes and try again.");
+    if (r.status === 401) throw new SignInError("GitHub doesn't recognize this key anymore. It may have been deleted, replaced or expired.");
+    const why = String((await r.json().catch(() => ({}))).message || "");
+    if (r.status === 429 || r.headers.get("retry-after") || /rate limit|abuse/i.test(why)) throw new Error("GitHub is asking to slow down. Wait a few minutes and try again.");
+    if (token && method !== "GET" && (r.status === 403 || r.status === 404)) throw new AccessError("Your key works, but it isn't allowed to change finditfirsthq yet.");
+    if (r.status === 403) throw new Error("GitHub is asking to slow down. Wait a few minutes and try again.");
     const e = new Error(`GitHub had a problem (${r.status}). Nothing was published.`); e.status = r.status; throw e;
   }
   const raw = async (sha, path) => {

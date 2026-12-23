@@ -1,10 +1,15 @@
-import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, ChangedError } from "./lib.js";
+import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError } from "./lib.js?v=3";
 
 const app = document.getElementById("app"), sheet = document.getElementById("sheet"), toastEl = document.getElementById("toast");
 const SITE = new URL("../", location.href).href;
-const KEY = "fif-key", DRAFT = "fif-draft-";
-const KEY_URL = "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
-  name: "Find It First phone app", description: "Lets the Find It First app publish to the website", target_name: REPO.split("/")[0], expires_in: "366", contents: "write" });
+const KEY = "fif-key", WAITING = "fif-waiting-for-key", DRAFT = "fif-draft-";
+// GitHub refuses two keys with the same name, so each one gets the date and time.
+const keyUrl = () => "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
+  name: "Find It First " + new Date().toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }).replace(/[^\w ]+/g, " ").replace(/\s+/g, " "),
+  description: "Lets the Find It First app publish to the website", target_name: REPO.split("/")[0], expires_in: "366", contents: "write" });
+const KEYS_PAGE = "https://github.com/settings/personal-access-tokens";
+const onPhone = matchMedia("(pointer: coarse)").matches;
+const fromIcon = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 const PAIRS = [["#FFD84D", "#FF8FB1"], ["#00C2FF", "#FF5CAA"], ["#7C4DFF", "#00E5FF"], ["#32DCC2", "#2685E4"], ["#FF705D", "#FFE27A"], ["#5BD75B", "#FFD84D"], ["#FF4FD8", "#7C4DFF"], ["#FF9F1C", "#2EC4B6"]];
 
 const store = {
@@ -18,9 +23,10 @@ const $ = (s, r = document) => r.querySelector(s);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const connected = () => !!store.get(KEY);
 
-let toastTimer;
+let keyProblem = "", toastTimer;
 function toast(msg, ms = 3500) { toastEl.textContent = msg; toastEl.classList.add("on"); clearTimeout(toastTimer); if (ms) toastTimer = setTimeout(() => toastEl.classList.remove("on"), ms); }
 function openSheet(html, cls = "sh") { sheet.innerHTML = `<div class="${cls}">${html}</div>`; if (!sheet.open) sheet.showModal(); sheet.scrollTop = 0; return sheet.firstElementChild; }
+sheet.addEventListener("close", () => store.del(WAITING));
 sheet.addEventListener("click", (e) => { if (e.target === sheet || e.target.closest("[data-close]")) sheet.close(); });
 
 // ---------- home ----------
@@ -38,7 +44,7 @@ async function home(reload = true) {
       const [list] = await Promise.all([gh.load(), loadTemplates()]);
       ({ products, picks } = list);
     } catch (e) {
-      if (e instanceof SignInError) { store.del(KEY); gh = github(null); toast(e.message, 6000); return home(); }
+      if (e instanceof SignInError) { store.del(KEY); gh = github(null); keyProblem = e.message; return home(); }
       $(".load").innerHTML = `<p>${esc(e.message)}</p><button class="btn" id="again">Try again</button>`;
       $("#again").onclick = () => home();
       return;
@@ -48,7 +54,7 @@ async function home(reload = true) {
   const draftNew = readDraft("");
   app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product and it goes into your design.</p></div>
     <div class="tabs"><button data-t="picks" aria-pressed="${tab === "picks"}">Pick products</button><button data-t="site" aria-pressed="${tab === "site"}">On my website (${products.length})</button></div><main>
-    ${connected() ? "" : `<div class="key"><b>Connect once to publish</b><p>You can look around now. Publishing needs a one-time setup, about two minutes.</p><button class="btn" id="connect">Connect to publish</button></div>`}
+    ${connected() ? `<p class="ok">✓ Connected. This phone can publish.</p>` : `<div class="key"><b>${keyProblem ? "Connect again to publish" : "Connect once to publish"}</b><p>${keyProblem ? esc(keyProblem) : "Already copied your key? Tap below and paste it."}</p><button class="btn" id="connect">Paste my key</button></div>`}
     ${tab === "picks" ? picksHtml(draftNew) : siteHtml()}</main>${tab === "picks" ? `<div class="foot" id="bulk" hidden><button class="btn"></button></div>` : ""}`;
   app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { tab = b.dataset.t; home(false); window.scrollTo(0, 0); }));
   app.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => {
@@ -64,6 +70,8 @@ async function home(reload = true) {
   }));
   if ($("#add")) $("#add").onclick = () => (draftNew ? edit(blank()) : newProduct());
   if ($("#connect")) $("#connect").onclick = () => connect();
+  // Coming back from GitHub can restart the app. Open the paste step again instead of starting over.
+  if (!connected() && !sheet.open && Date.now() - Number(store.get(WAITING) || 0) < 45 * 60000) connect();
   if ($("#bulk")) { $("#bulk .btn").onclick = publishChosen; bulkBar(); }
   if ($("#disconnect")) $("#disconnect").onclick = () => {
     const s = openSheet(`<h2>Disconnect this phone?</h2><p>You'll need a new key to publish again. Your website stays as it is.</p><div class="stack"><button class="btn" id="yes">Disconnect</button><button class="btn alt" data-close>Keep connected</button></div>`);
@@ -225,24 +233,51 @@ function newProduct() {
 }
 
 // ---------- publishing ----------
-function connect(then) {
-  const s = openSheet(`<h2>Connect to publish</h2><p>This makes a key that works for your website only. It stays on this phone.</p>
-    <ol class="steps"><li>Make the key on GitHub. Most of the form is filled in for you. Set these two things:
-      <ul><li>Repository access: <b>Only select repositories</b>, then pick <b>finditfirsthq</b></li><li>Tap <b>Generate token</b> at the bottom, then copy it</li></ul>
-      <a class="btn" href="${esc(KEY_URL)}" target="_blank" rel="noopener">Open GitHub</a></li>
-    <li>Come back here and paste it.<label>Key<input id="k" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label></li></ol>
-    <p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Connect</button><button class="btn alt" data-close>Not now</button></div>`);
-  $("#ok", s).onclick = async (e) => {
-    const k = $("#k", s).value.trim(), err = (m) => ($(".err", s).textContent = m);
-    if (!/^github_pat_\w{20,}$/.test(k)) return err(/^gh[a-z]_/.test(k) ? "That key opens your whole GitHub account. Use the button above to make one for this website only." : "The key starts with github_pat_. Copy it again and paste the whole thing.");
-    e.target.disabled = true; e.target.textContent = "Checking…"; err("");
-    const next = github(k);
-    try { await next.canPublish(); } catch (x) { e.target.disabled = false; e.target.textContent = "Connect"; return err(x instanceof SignInError ? "GitHub didn't accept this key for finditfirsthq. Check that you picked that repository, then make a new key." : x.message); }
-    if (!store.set(KEY, k)) return err("This browser won't let the app remember the key. Turn off private browsing and try again.");
-    gh = next; sheet.close(); toast("Connected. You can publish from this phone now.");
+function connect(then, problem = "", anyway = false) {
+  if (onPhone && !fromIcon && !anyway) {
+    const s = openSheet(`<h2>Open the app from its icon</h2><p>You're in the browser. A key pasted here isn't shared with the app on your Home Screen, so the app would ask for it again.</p>
+      <ol class="steps"><li>No icon yet? Tap Share, then <b>Add to Home Screen</b>.</li><li>Close this page and open <b>Find It First</b> from the icon.</li><li>Tap <b>Paste my key</b> there.</li></ol>
+      <div class="stack"><button class="btn" data-close>OK</button><button class="btn alt" id="anyway">Connect in this browser instead</button></div>`);
+    $("#anyway", s).onclick = () => connect(then, problem, true);
+    return;
+  }
+  const s = openSheet(`<h2>Paste your key</h2><p>You do this once. The key stays on this phone and only works for your website.</p>
+    <label>Key<input id="k" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…"></label>
+    <div class="err" role="alert"></div>
+    <div class="stack"><button class="btn" id="ok">Connect</button>${navigator.clipboard?.readText ? `<button class="btn alt" id="paste">Paste what I copied</button>` : ""}</div>
+    <h3>Need a key?</h3>
+    <ol class="steps"><li>Open GitHub with the button below. The form is mostly filled in.</li><li>Under Repository access, choose <b>Only select repositories</b> and pick <b>finditfirsthq</b>.</li>
+      <li>Check that Permissions shows <b>Contents: Read and write</b>.</li><li>Tap <b>Generate token</b>, copy it, and come back here.</li></ol>
+    <div class="stack"><a class="btn alt" id="make" href="${esc(keyUrl())}" target="_blank" rel="noopener">Make a key on GitHub</a></div>
+    <p class="hint">Made one but lost the copy? GitHub shows a key only once. <a href="${KEYS_PAGE}" target="_blank" rel="noopener" id="mine">Open your keys</a>, tap its name, then <b>Regenerate token</b>. Your website isn't affected.</p>
+    <div class="stack"><button class="btn alt" id="later">Not now</button></div>`);
+  const box = $("#k", s), ok = $("#ok", s), err = (html) => { $(".err", s).innerHTML = html; $(".err", s).scrollIntoView({ block: "nearest" }); };
+  if (problem) err(esc(problem));
+  $("#make", s).onclick = $("#mine", s).onclick = () => store.set(WAITING, String(Date.now()));
+  $("#later", s).onclick = () => { store.del(WAITING); sheet.close(); };
+  if ($("#paste", s)) $("#paste", s).onclick = async () => {
+    let t = ""; try { t = await navigator.clipboard.readText(); } catch { return err("Your phone didn't allow that. Press and hold in the box above, then tap Paste."); }
+    box.value = t.trim(); ok.click();
+  };
+  ok.onclick = async () => {
+    // Accept the key even with spaces, line breaks or other text copied around it.
+    const text = box.value, k = (text.replace(/\s+/g, "").match(/github_pat_[A-Za-z0-9_]{20,}/) || [])[0];
+    if (!text.trim()) return err("The box is empty. Copy the key on GitHub, then paste it here.");
+    if (!k) return err(/\bgh[a-z]_/.test(text) ? "That key opens your whole GitHub account. Use the button below to make one for this website only." : "That isn't the key. The right one starts with github_pat_ and is about 90 characters long.");
+    box.value = k; ok.disabled = true; ok.textContent = "Checking…"; err("");
+    const next = github(k), reset = () => { ok.disabled = false; ok.textContent = "Connect"; };
+    try { await next.canPublish(); } catch (x) {
+      reset();
+      if (x instanceof AccessError) return err(ACCESS_HELP);
+      return err(esc(x instanceof SignInError ? "GitHub doesn't recognize this key. Copy the whole thing again. If you made a newer key or regenerated it, only the newest copy works." : x.message));
+    }
+    if (!store.set(KEY, k) || store.get(KEY) !== k) { reset(); return err("This phone won't let the app remember the key. Turn off private browsing and try again."); }
+    navigator.storage?.persist?.().catch(() => {});
+    store.del(WAITING); keyProblem = ""; gh = next; sheet.close(); toast("Connected. You can publish from this phone now.");
     if (then) then(); else home(false);
   };
 }
+const ACCESS_HELP = `Your key is real, but it isn't allowed to change finditfirsthq yet. You don't need a new one. <a href="${KEYS_PAGE}" target="_blank" rel="noopener">Open your keys</a>, tap this key, then <b>Edit</b>. Pick <b>finditfirsthq</b> under Only select repositories, set <b>Contents</b> to <b>Read and write</b>, and save. Then come back and try again.`;
 const forSite = (p) => ({ p: stampNew({ ...p, hasPhoto: p.hasPhoto || !!p.photo }), tpl: templates[p.design], photo: p.photo ? p.photo.split(",")[1] : "" });
 function publish() {
   if (!connected()) return connect(publish);
@@ -285,7 +320,8 @@ async function run(s, label, work) {
   try { await work(); sheet.close(); toast("Sent. Your website updates in a minute or two…", 0); await home(); }
   catch (e) {
     b.disabled = false; b.textContent = was;
-    if (e instanceof SignInError) { store.del(KEY); gh = github(null); connect(); $(".err", sheet).textContent = e.message; return; }
+    if (e instanceof SignInError) { store.del(KEY); gh = github(null); keyProblem = e.message; connect(null, e.message, true); return; }
+    if (e instanceof AccessError) { $(".err", s).innerHTML = ACCESS_HELP; return; }
     $(".err", s).textContent = e.message;
     if (e instanceof ChangedError) { b.textContent = live.pageSha ? "Load the newest version" : "OK"; b.onclick = () => { if (live.pageSha) store.del(DRAFT + live.slug); sheet.close(); home(); }; }
   } finally { sheet.removeEventListener("cancel", lock); }
