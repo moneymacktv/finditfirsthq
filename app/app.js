@@ -1,4 +1,4 @@
-import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError } from "./lib.js?v=3";
+import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError, steps, tiktokLink } from "./lib.js?v=4";
 
 const app = document.getElementById("app"), sheet = document.getElementById("sheet"), toastEl = document.getElementById("toast");
 const SITE = new URL("../", location.href).href;
@@ -19,6 +19,8 @@ const store = {
 };
 const DEFAULT_DESIGN = "neonlight";
 let gh = github(store.get(KEY)), products = [], picks = [], chosen = new Set(), tab = "picks", templates = {}, cur = null, live = null;
+let tiktokOn = false, openNext = "", viewing = null, loadedAt = 0;
+const pageLive = new Map();
 const $ = (s, r = document) => r.querySelector(s);
 const clone = (o) => JSON.parse(JSON.stringify(o));
 const connected = () => !!store.get(KEY);
@@ -35,14 +37,14 @@ const tile = (p) => {
   return `<span class="tile" style="background:linear-gradient(135deg,${esc(p.copy.accent || "#32DCC2")},${esc(p.copy.accent2 || "#FFE27A")})">${img ? `<img src="${esc(img)}" alt="">` : esc(p.copy.emoji)}</span>`;
 };
 async function home(reload = true) {
-  cur = null;
+  cur = null; viewing = null;
   app.classList.remove("hasbar");
   document.title = "Find It First";
   if (reload) {
-    app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product and it goes into your design.</p></div><div class="load">Loading your products…</div>`;
+    app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product, then watch it launch.</p></div><div class="load">Loading your products…</div>`;
     try {
       const [list] = await Promise.all([gh.load(), loadTemplates()]);
-      ({ products, picks } = list);
+      ({ products, picks, tiktok: tiktokOn } = list); loadedAt = Date.now();
     } catch (e) {
       if (e instanceof SignInError) { store.del(KEY); gh = github(null); keyProblem = e.message; return home(); }
       $(".load").innerHTML = `<p>${esc(e.message)}</p><button class="btn" id="again">Try again</button>`;
@@ -50,17 +52,16 @@ async function home(reload = true) {
       return;
     }
   }
+  if (openNext) { const p = products.find((x) => x.slug === openNext); openNext = ""; if (p) return launch(p); }
   chosen = new Set([...chosen].filter((slug) => picks.some((p) => p.slug === slug)));
   const draftNew = readDraft("");
-  app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product and it goes into your design.</p></div>
-    <div class="tabs"><button data-t="picks" aria-pressed="${tab === "picks"}">Pick products</button><button data-t="site" aria-pressed="${tab === "site"}">On my website (${products.length})</button></div><main>
+  app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product, then watch it launch.</p></div>
+    <div class="tabs"><button data-t="picks" aria-pressed="${tab === "picks"}">Pick products</button><button data-t="site" aria-pressed="${tab === "site"}">My launches (${products.length})</button></div><main>
     ${connected() ? `<p class="ok">✓ Connected. This phone can publish.</p>` : `<div class="key"><b>${keyProblem ? "Connect again to publish" : "Connect once to publish"}</b><p>${keyProblem ? esc(keyProblem) : "Already copied your key? Tap below and paste it."}</p><button class="btn" id="connect">Paste my key</button></div>`}
     ${tab === "picks" ? picksHtml(draftNew) : siteHtml()}</main>${tab === "picks" ? `<div class="foot" id="bulk" hidden><button class="btn"></button></div>` : ""}`;
   app.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => { tab = b.dataset.t; home(false); window.scrollTo(0, 0); }));
   app.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => {
-    const p = products[b.dataset.i];
-    if (!p.readable) return window.open(SITE + p.slug + "/", "_blank", "noopener");
-    edit(p);
+    launch(products.find((p) => p.slug === b.dataset.i));
   }));
   app.querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => edit(fromPick(picks[b.dataset.k]))));
   app.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => {
@@ -84,12 +85,94 @@ function picksHtml(draftNew) {
     || `<li class="row">No new picks right now. Your Trend Shop adds more after its next scan.</li>`}</ul>
     <div class="stack"><button class="btn alt" id="add">${draftNew ? "Finish your own product" : "Add my own product"}</button></div>`;
 }
-const siteHtml = () => `<ul class="list">${products.map((p, i) => `<li><button class="row" data-i="${i}">${tile(p)}<span><b>${esc(p.name)}</b><small>${!p.readable ? "Made in a design this app can't edit" : readDraft(p.slug) ? "Changes not published" : p.hasPhoto ? "Live" : "Live · needs a photo"}</small></span><span class="go" aria-hidden="true">›</span></button></li>`).join("") || `<li class="row">Nothing here yet. Pick a product to start.</li>`}</ul>
+const stepsOf = (p) => steps(p, { tiktok: tiktokOn, pageLive: pageLive.get(p.slug) !== false });
+const NEXT = { page: "Going live now", video: "Making the video", ok: "Watch the video and OK it", tiktok: "Going out on TikTok in the morning", site: "Adding the video to your website" };
+function nextUp(p) {
+  const s = stepsOf(p), n = s.find((x) => x.state === "you") || s.find((x) => x.state === "now");
+  if (!n) return { text: "Launched everywhere", you: false };
+  if (n.state === "you" && n.id === "video") return { text: p.launch?.video === "stuck" ? "Needs your help" : "No video yet", you: p.launch?.video === "stuck" };
+  if (n.state === "you" && n.id === "tiktok") return { text: "Ready to post on TikTok", you: true };
+  return { text: n.id === "video" && p.launch?.video === "queued" ? "Video is in line" : NEXT[n.id], you: n.state === "you" };
+}
+function siteHtml() {
+  const rows = products.map((p) => ({ p, s: stepsOf(p), n: nextUp(p) })).sort((a, b) => b.n.you - a.n.you);
+  return `<ul class="list">${rows.map(({ p, s, n }) => `<li><button class="row" data-i="${p.slug}">${tile(p)}<span class="grow"><b>${esc(p.name)}</b><small${n.you ? ' class="you"' : ""}>${esc(n.text)}</small><span class="dots" role="img" aria-label="${s.filter((x) => x.state === "done").length} of ${s.length} steps done">${s.map((x) => `<i class="${x.state}"></i>`).join("")}</span></span><span class="go" aria-hidden="true">›</span></button></li>`).join("") || `<li class="row">Nothing here yet. Pick a product to start.</li>`}</ul>
     <div class="stack"><a class="btn alt" href="${esc(SITE)}" target="_blank" rel="noopener">Open website</a>${connected() ? `<button class="btn bad" id="disconnect">Disconnect this phone</button>` : ""}</div>`;
+}
+
+// ---------- one product's launch ----------
+function launch(p) {
+  viewing = p; cur = null;
+  app.classList.remove("hasbar");
+  const l = p.launch || {}, v = l.video || "none", s = stepsOf(p), page = SITE + p.slug + "/", clip = l.file ? new URL(l.file, SITE).href : "";
+  const note = l.note ? `<p>${esc(l.note)}</p>` : "", showClip = clip && (v === "ready" || v === "approved");
+  const player = showClip ? `<video class="clip" src="${esc(clip)}#t=0.1" controls playsinline preload="metadata"></video>` : "";
+  const caption = l.caption ? `<p class="cap">${esc(l.caption)}</p>` : "";
+  const body = {
+    pick: "",
+    page: pageLive.get(p.slug) === false ? `<p>Your website is updating. This takes a minute or two.</p>` : `<div class="acts"><a class="btn alt" href="${esc(page)}" target="_blank" rel="noopener">Open page</a>${p.readable ? `<button class="btn alt" data-a="edit">Edit page</button>` : ""}</div>`,
+    video: v === "none" ? `<p>Your avatar holds the product and talks about it.</p><div class="acts"><button class="btn" data-a="queue">Make the video</button></div>`
+      : v === "stuck" ? `${note || "<p>Claude left a question in your project chat.</p>"}<div class="acts"><button class="btn" data-a="queue">Try again</button></div>`
+      : v === "queued" ? (note || `<p>In line. Claude makes videos each evening${p.hasPhoto ? "." : ". Add a photo of the item before then and he'll hold the right one."}</p>`) + (!p.hasPhoto && p.readable ? `<div class="acts"><button class="btn alt" data-a="photo">Add a photo</button></div>` : "")
+      : v === "making" ? (note || `<p>Being made now. It shows up here when it's ready.</p>`) : "",
+    ok: v === "ready" ? `${note}${player}${caption}<div class="acts one"><button class="btn" data-a="approve">${tiktokOn ? "Approve: post it in the morning" : "Looks good"}</button><button class="btn alt" data-a="change">Ask for a change</button></div>` : "",
+    tiktok: v === "posted" ? `<div class="acts"><a class="btn alt" href="${esc(l.tiktok || "https://www.tiktok.com/@finditfirsthq")}" target="_blank" rel="noopener">Watch on TikTok</a></div>`
+      : v !== "approved" ? "" : `${tiktokOn ? note || `<p>Goes out at 9 in the morning, Pacific time.</p>` : `<p>Automatic posting isn't connected yet, so this one is yours to post. Turn on TikTok's AI-generated and paid promotion labels.</p>`}${player}${caption}
+        <div class="acts one">${tiktokOn ? `<button class="btn alt" data-a="hold">Don't post it</button>` : `<button class="btn" data-a="share">Send video to TikTok</button><button class="btn alt" data-a="copy">Copy the caption</button>`}<button class="btn alt" data-a="posted">I posted it</button></div>`,
+    site: p.onVideos ? `<div class="acts"><a class="btn alt" href="${esc(SITE)}videos/" target="_blank" rel="noopener">Open Videos tab</a></div>` : v === "posted" ? `<p>Claude adds it at the next check.</p>` : "",
+  };
+  const n = s.filter((x) => x.state === "done").length, word = { done: "Done", now: "Happening now", you: "Your turn", wait: "Not yet" };
+  app.innerHTML = `<div class="bar"><button class="back" aria-label="Back">‹</button><h2>${esc(p.name)}</h2><button id="again">Refresh</button></div>
+    <main><div class="lead">${tile(p)}<div><b>${n === s.length ? "Launched everywhere" : `${n} of ${s.length} steps done`}</b><small>${esc(n === s.length ? "Nothing left to do." : nextUp(p).text)}</small></div></div>
+    <ol class="track">${s.map((x) => `<li class="${x.state}"><i aria-hidden="true"></i><div><b>${x.title}</b><span class="sr">${word[x.state]}</span>${body[x.id]}</div></li>`).join("")}</ol></main>`;
+  $(".back").onclick = () => { tab = "site"; home(false); };
+  $("#again").onclick = () => reopen(p.slug);
+  app.querySelectorAll("[data-a]").forEach((b) => (b.onclick = () => ACTIONS[b.dataset.a](p, l, clip, b)));
+  // Fetched ahead, because the phone only opens its share menu right after a tap.
+  if ($('[data-a="share"]')) getClip(clip);
+}
+function reopen(slug) { tab = "site"; openNext = slug; return home(); }
+const clips = new Map();
+const getClip = (url) => { if (!clips.has(url)) clips.set(url, fetch(url).then((r) => { if (!r.ok) throw 0; return r.blob(); }).then((b) => { const f = new File([b], "find-it-first.mp4", { type: "video/mp4" }); clips.set(url, f); return f; }).catch(() => { clips.delete(url); return null; })); return clips.get(url); };
+/** Asks once, saves the change, then shows the launch again. */
+function move(p, { title, text, button, field = "", change, message }) {
+  if (!connected()) return connect(() => move(p, { title, text, button, field, change, message }));
+  live = p;
+  const s = openSheet(`<h2>${title}</h2><p>${text}</p>${field}<p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">${button}</button><button class="btn alt" data-close>Not now</button></div>`);
+  $("#ok", s).onclick = () => {
+    let next; try { next = change(s); } catch (e) { $(".err", s).textContent = e.message; return; }
+    run(s, "Saving…", async () => { await gh.setLaunch(p, next.set, message, next.link); openNext = p.slug; tab = "site"; }, "Saved.");
+  };
+}
+const ACTIONS = {
+  edit: (p) => edit(p),
+  photo: (p) => { edit(p); photo(); },
+  queue: (p) => move(p, { title: "Make the video?", text: "It joins the line, and Claude makes it in the evening. You see it before it's posted.", button: "Make the video", change: () => ({ set: { video: "queued", note: "" } }), message: `Queue video for ${p.name} from phone` }),
+  approve: (p) => move(p, tiktokOn
+    ? { title: "Post this to TikTok?", text: "It goes out on @finditfirsthq at 9 in the morning, Pacific time, with this caption and the AI-generated label. Then it's added to your website.", button: "Yes, post it", change: () => ({ set: { video: "approved", note: "", approved_file: p.launch.file, approved_caption: p.launch.caption || "" } }), message: `Approve ${p.name} video from phone` }
+    : { title: "Happy with this video?", text: "Next you post it on TikTok from your phone.", button: "Yes, it's good", change: () => ({ set: { video: "approved", note: "" } }), message: `Approve ${p.name} video from phone` }),
+  hold: (p) => move(p, { title: "Stop this post?", text: "The video goes back to waiting for your OK.", button: "Don't post it", change: () => ({ set: { video: "ready", note: "" } }), message: `Hold ${p.name} video from phone` }),
+  change: (p) => move(p, { title: "What should change?", text: "Say it in your own words. Claude makes a new version in the evening, which uses another HeyGen video.", button: "Send", field: `<label>Your change<textarea id="c" rows="4" maxlength="600"></textarea></label>`,
+    change: (s) => { const t = $("#c", s).value.trim(); if (!t) throw new Error("Write what you want changed."); return { set: { video: "queued", change: t, note: "" } }; }, message: `Ask for a change to ${p.name} video from phone` }),
+  posted: (p) => move(p, { title: "Paste the TikTok link", text: "On your video, tap Share, then Copy link. It then shows on your website too.", button: "Add it to my website", field: `<label>TikTok link<textarea id="t" autocapitalize="off" spellcheck="false"></textarea></label>`,
+    change: (s) => { const t = tiktokLink($("#t", s).value); return { set: { video: "posted", tiktok: t.url, note: "" }, link: t.full ? t.url : "" }; }, message: `Add ${p.name} TikTok from phone` }),
+  copy: async (p, l) => { try { await navigator.clipboard.writeText(l.caption || ""); toast("Caption copied."); } catch { toast("Press and hold the caption to copy it."); } },
+  share: async (p, l, clip, b) => {
+    let f = clips.get(clip);
+    if (!(f instanceof File)) { b.disabled = true; b.textContent = "Getting the video…"; f = await getClip(clip); b.disabled = false; b.textContent = "Send video to TikTok"; if (!f) return toast("The video didn't load. Try again in a minute."); return toast("Ready. Tap it once more."); }
+    if (!navigator.canShare?.({ files: [f] })) return window.open(clip, "_blank", "noopener");
+    try { await navigator.share({ files: [f] }); } catch (e) { if (e.name !== "AbortError") toast("Your phone couldn't share it. Press and hold the video to save it."); }
+  },
+};
+// Claude moves launches along while the app is closed, so look again when it comes back.
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden || sheet.open || cur || Date.now() - loadedAt < 60000 || !connected()) return;
+  if (viewing) reopen(viewing.slug); else if (tab === "site") home();
+});
 function bulkBar() {
   const n = chosen.size;
   $("#bulk").hidden = !n; app.classList.toggle("hasbar", !!n);
-  $("#bulk .btn").textContent = n === 1 ? "Put 1 product on my website" : `Put ${n} products on my website`;
+  $("#bulk .btn").textContent = n === 1 ? "Launch 1 product" : `Launch ${n} products`;
 }
 async function loadTemplates() {
   await Promise.all(DESIGNS.map(async ([id]) => {
@@ -123,6 +206,7 @@ function withDraft(p) {
   return d && (d.pageSha || null) === (p.pageSha || null) ? Object.assign(out, d) : out;
 }
 function edit(p) {
+  viewing = null;
   live = clone(p);
   cur = withDraft(p);
   editor();
@@ -139,7 +223,7 @@ function editor() {
     <div class="stack"><button class="btn alt" id="undo" hidden></button>
     ${isLive ? `<a class="btn alt" href="${esc(SITE + live.slug)}/" target="_blank" rel="noopener">Open live page</a><button class="btn bad" id="down">Take off the website</button>` : ""}</div></div>
     <div class="foot"><button class="btn" id="publish"></button></div>`;
-  $(".back").onclick = () => home(false);
+  $(".back").onclick = () => { const p = isLive && products.find((x) => x.slug === live.slug); if (p) launch(p); else home(false); };
   $("#full").onclick = $(".shot").onclick = () => { const s = openSheet(`<div class="bar"><h2>Full page</h2><button data-close>Done</button></div><iframe sandbox="" title="Full page preview"></iframe>`, "full"); $("iframe", s).srcdoc = preview(cur); };
   $("#words").onclick = words; $("#colors").onclick = colors; $("#photo").onclick = photo; $("#link").onclick = link; $("#design").onclick = design;
   $("#undo").onclick = () => { store.del(draftId()); if (!isLive && !live.pick) return home(false); cur = clone(live); editor(); };
@@ -157,7 +241,7 @@ function refresh() {
   $("#designNote").textContent = designName(cur.design) + (cur.design === DEFAULT_DESIGN ? ", your template" : "");
   const c = changed(), own = !live.pageSha && !live.pick;
   $("#undo").hidden = !(own || edited()); $("#undo").textContent = own ? "Throw this product away" : "Undo my changes";
-  $("#publish").disabled = !c; $("#publish").textContent = !c ? "This is what's live now" : live.pageSha ? "Update my website" : "Put it on my website";
+  $("#publish").disabled = !c; $("#publish").textContent = !c ? "This is what's live now" : live.pageSha ? "Update my website" : "Launch it";
 }
 const done = () => { sheet.close(); saveDraft(); refresh(); };
 function design() {
@@ -285,7 +369,7 @@ function publish() {
   const item = forSite(cur), id = draftId(), s = openSheet(`<h2>${esc(cur.name)}</h2><p>Sending it to your website.</p><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Try again</button><button class="btn alt" data-close>Close</button></div>`);
   const go = () => run(s, "Publishing…", async () => {
     await gh.publish([item]);
-    store.del(id); tab = "site";
+    store.del(id); tab = "site"; openNext = item.p.slug;
     watch(item.p.slug, (r, t) => r.ok && t.includes(item.p.rev), `${item.p.name} is live.`);
   });
   $("#ok", s).onclick = go; go();
@@ -295,14 +379,14 @@ function publishChosen() {
   const list = picks.filter((p) => chosen.has(p.slug)).map((k) => withDraft(fromPick(k)));
   if (!list.length) return;
   const n = list.length, label = n === 1 ? list[0].name : `${n} products`;
-  const s = openSheet(`<h2>Put ${esc(label)} on your website?</h2><p>${n === 1 ? "It goes" : "They go"} live in your template.</p><ul class="list">${list.map((p) => `<li class="row">${tile(p)}<b>${esc(p.name)}</b></li>`).join("")}</ul><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Publish now</button><button class="btn alt" data-close>Not yet</button></div>`);
+  const s = openSheet(`<h2>Launch ${esc(label)}?</h2><p>${n === 1 ? "The page goes" : "The pages go"} live now, and Claude starts on ${n === 1 ? "the video" : "the videos"}. Nothing is posted on TikTok until you OK it.</p><ul class="list">${list.map((p) => `<li class="row">${tile(p)}<b>${esc(p.name)}</b></li>`).join("")}</ul><p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">Launch</button><button class="btn alt" data-close>Not yet</button></div>`);
   $("#ok", s).onclick = () => run(s, "Publishing…", async () => {
     const items = list.map(forSite);
     // Newest first on the home page, in the order shown here.
     await gh.publish(items.reverse());
     list.forEach((p) => store.del(DRAFT + p.slug)); chosen.clear(); tab = "site";
-    const last = items[0].p;
-    watch(last.slug, (r, t) => r.ok && t.includes(last.rev), n === 1 ? `${label} is live.` : `All ${n} products are live.`);
+    const last = items[0].p; if (n === 1) openNext = last.slug;
+    watch(last.slug, (r, t) => r.ok && t.includes(last.rev), n === 1 ? `${label} is live.` : `All ${n} products are live.`, items.map((x) => x.p.slug));
   });
 }
 function takeDown() {
@@ -314,24 +398,27 @@ function takeDown() {
     watch(slug, (r) => r.status === 404, `${name} is off your website.`);
   });
 }
-async function run(s, label, work) {
+async function run(s, label, work, said = "Sent. Your website updates in a minute or two…") {
   const b = $("#ok", s), was = b.textContent; b.disabled = true; b.textContent = label; $(".err", s).textContent = "";
   const lock = (e) => e.preventDefault(); sheet.addEventListener("cancel", lock);
-  try { await work(); sheet.close(); toast("Sent. Your website updates in a minute or two…", 0); await home(); }
+  try { await work(); sheet.close(); toast(said, said === "Saved." ? 3500 : 0); await home(); }
   catch (e) {
     b.disabled = false; b.textContent = was;
     if (e instanceof SignInError) { store.del(KEY); gh = github(null); keyProblem = e.message; connect(null, e.message, true); return; }
     if (e instanceof AccessError) { $(".err", s).innerHTML = ACCESS_HELP; return; }
     $(".err", s).textContent = e.message;
-    if (e instanceof ChangedError) { b.textContent = live.pageSha ? "Load the newest version" : "OK"; b.onclick = () => { if (live.pageSha) store.del(DRAFT + live.slug); sheet.close(); home(); }; }
+    if (e instanceof ChangedError) { b.textContent = live.pageSha ? "Load the newest version" : "OK"; b.onclick = () => { if (cur && live.pageSha) store.del(DRAFT + live.slug); if (viewing) openNext = viewing.slug; sheet.close(); home(); }; }
   } finally { sheet.removeEventListener("cancel", lock); }
 }
 /** Checks the real website until the change shows, so "live" always means live. */
-async function watch(slug, ok, msg) {
+async function watch(slug, ok, msg, all = [slug]) {
+  const settle = (is) => { all.forEach((x) => (is === null ? pageLive.delete(x) : pageLive.set(x, is))); if (viewing && all.includes(viewing.slug) && !sheet.open) launch(viewing); };
+  settle(false);
   for (const wait of [8, 10, 12, 15, 20, 25, 30, 30, 30, 30]) {
     await new Promise((r) => setTimeout(r, wait * 1000));
-    try { const r = await fetch(`${SITE}${slug}/?check=${Date.now()}`, { cache: "no-store" }); if (ok(r, await r.text())) return toast(msg, 6000); } catch { /* offline: try again */ }
+    try { const r = await fetch(`${SITE}${slug}/?check=${Date.now()}`, { cache: "no-store" }); if (ok(r, await r.text())) { settle(null); return toast(msg, 6000); } } catch { /* offline: try again */ }
   }
+  settle(null);
   toast("Saved, but the website is slow to update. Check it again in a few minutes.", 8000);
 }
 

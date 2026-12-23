@@ -107,6 +107,34 @@ export function putCard(html, p) {
 export const dropCard = (html, slug) => stampDate(html.replace(cardRe(slug), ""))
   .replace(GRID + "</div>", GRID + "<p>First picks coming soon.</p></div>");
 
+// ---------- launches: where each product is on its way to TikTok ----------
+// Saved in app/launches.json: {tiktok: true once posting is connected, launches: {slug: {name, video, script, caption, file, note, change, tiktok, ...}}}
+// video: queued > making > ready > approved > posted. "stuck" means Claude needs something and says so in note.
+export const LAUNCHES = "app/launches.json", VIDEOS = "videos.json";
+const noLaunches = () => ({ tiktok: false, launches: {} });
+const videoUrl = (v) => (typeof v === "string" ? v : v?.url || "");
+/** A link copied on a phone is often a short one. Claude turns those into the full address later. */
+export function tiktokLink(input) {
+  const s = (String(input || "").match(/https?:\/\/\S+/i) || [])[0] || "";
+  let u; try { u = new URL(s); } catch { throw new Error("Paste the link from TikTok. Tap Share on your video, then Copy link."); }
+  if (!/(^|\.)tiktok\.com$/.test(u.hostname.toLowerCase())) throw new Error("That isn't a TikTok link. Tap Share on your video, then Copy link.");
+  const full = u.pathname.match(/^\/@[\w.-]+\/video\/\d{8,}/);
+  if (!full && !/^(vm|vt)\./i.test(u.hostname) && !/^\/t\//.test(u.pathname)) throw new Error("That link opens a profile, not a video. Open your video, tap Share, then Copy link.");
+  return { url: "https://" + u.hostname.toLowerCase() + (full ? full[0] : u.pathname), full: !!full };
+}
+/** The six steps every product goes through. state: done, now (moving by itself), you (needs a tap), wait. */
+export function steps(p, { tiktok = false, pageLive = true } = {}) {
+  const l = p.launch || {}, v = l.video || "none", made = ["ready", "approved", "posted"].includes(v), ok = ["approved", "posted"].includes(v), posted = v === "posted";
+  return [
+    { id: "pick", title: "Picked", state: "done" },
+    { id: "page", title: "Page on your website", state: pageLive ? "done" : "now" },
+    { id: "video", title: "Video made", state: made ? "done" : v === "none" || v === "stuck" ? "you" : "now" },
+    { id: "ok", title: "Your OK", state: ok ? "done" : made ? "you" : "wait" },
+    { id: "tiktok", title: "Posted on TikTok", state: posted ? "done" : v === "approved" ? (tiktok ? "now" : "you") : "wait" },
+    { id: "site", title: "Video on your website", state: p.onVideos ? "done" : posted ? "now" : "wait" },
+  ];
+}
+
 // ---------- GitHub ----------
 /** GitHub no longer knows this key (mistyped, expired or deleted). */
 export class SignInError extends Error {}
@@ -140,22 +168,27 @@ export function github(token) {
     const t = await api(`git/trees/${sha}?recursive=1`);
     return { sha, tree: t.sha, files: new Map(t.tree.filter((f) => f.type === "blob").map((f) => [f.path, f.sha])) };
   }
+  const readJson = async (h, path, fallback) => { if (!h.files.has(path)) return fallback; try { return JSON.parse(await raw(h.sha, path)); } catch (e) { if (e instanceof SyntaxError) return fallback; throw e; } };
+  const readLaunches = async (h) => { const d = await readJson(h, LAUNCHES, null); return d && d.launches ? d : noLaunches(); };
+  const text = (path, data) => ({ path, mode: "100644", type: "blob", content: typeof data === "string" ? data : JSON.stringify(data, null, 1) + "\n" });
   return {
     raw, head,
     async load() {
       const h = await head(), index = await raw(h.sha, "index.html");
       const picksP = h.files.has("app/picks.json") ? raw(h.sha, "app/picks.json").then((t) => JSON.parse(t).picks).catch(() => []) : [];
+      const [state, videos] = await Promise.all([readLaunches(h), readJson(h, VIDEOS, [])]);
       const products = await Promise.all(indexCards(index).filter((c) => h.files.has(c.slug + "/index.html")).map(async (c) => {
         const p = parsePage(await raw(h.sha, c.slug + "/index.html"), c.slug);
-        if (!p) return { slug: c.slug, readable: false, name: c.headline, copy: { emoji: c.emoji, headline: c.headline }, design: "" };
+        const more = { launch: state.launches[c.slug] || null, onVideos: videos.some((v) => v?.product === c.slug) };
+        if (!p) return { ...more, slug: c.slug, readable: false, name: c.headline, copy: { emoji: c.emoji, headline: c.headline }, design: "" };
         const hasPhoto = h.files.has(c.slug + "/photo.jpg");
-        return { ...p, readable: true, blurb: c.blurb, hasPhoto, pageSha: h.files.get(c.slug + "/index.html"),
+        return { ...p, ...more, readable: true, blurb: c.blurb, hasPhoto, pageSha: h.files.get(c.slug + "/index.html"),
           photoUrl: hasPhoto ? `https://raw.githubusercontent.com/${REPO}/${h.sha}/${c.slug}/photo.jpg` : "" };
       }));
       const onSite = new Set(products.map((p) => p.slug));
       const picks = (await picksP).filter((x) => x && /^[a-z0-9-]{1,60}$/.test(x.slug) && !isReserved(x.slug) && !onSite.has(x.slug) && !h.files.has(x.slug + "/index.html")
         && x.copy && Array.isArray(x.copy.bullets) && Array.isArray(x.copy.faq) && /^https:\/\/www\.amazon\.com\//.test(x.url));
-      return { products, picks };
+      return { products, picks, tiktok: !!state.tiktok };
     },
     /** Saving an unattached blob proves the key can write, without changing the site. */
     canPublish: () => api("git/blobs", "POST", { content: "Find It First app key check", encoding: "utf-8" }),
@@ -187,16 +220,41 @@ export function github(token) {
           if (photos[i]) tree.push({ path: p.slug + "/photo.jpg", mode: "100644", type: "blob", sha: photos[i] });
         });
         tree.push(file("index.html", index));
+        const fresh = items.filter(({ p }) => !p.pageSha);
+        if (fresh.length) {
+          const state = await readLaunches(h), now = new Date().toISOString();
+          // The list shows the last item first, so the videos are made in that order too.
+          [...fresh].reverse().forEach(({ p }) => { state.launches[p.slug] = { name: p.name, added: now, updated: now, video: "queued" }; });
+          tree.push(text(LAUNCHES, state));
+        }
         const [a] = items;
         return { message: items.length === 1 ? `Publish ${a.p.name} (${a.p.design}) from phone` : `Publish ${items.length} products from phone`, tree };
       });
     },
+    /** Moves one product along. link, when given, also puts its TikTok on the website's Videos tab. */
+    setLaunch(p, change, message, link) {
+      return this.commit(async (h) => {
+        const state = await readLaunches(h), was = state.launches[p.slug] || {};
+        if ((was.video || "none") !== (p.launch?.video || "none") || (was.file || "") !== (p.launch?.file || "")) throw new ChangedError("This launch moved along since you opened it.");
+        state.launches[p.slug] = { name: p.name, added: new Date().toISOString(), ...was, ...change, updated: new Date().toISOString() };
+        const tree = [text(LAUNCHES, state)];
+        if (link) {
+          const list = await readJson(h, VIDEOS, []);
+          if (!list.some((v) => videoUrl(v) === link)) tree.push(text(VIDEOS, [{ url: link, title: p.name, product: p.slug }, ...list]));
+        }
+        return { message, tree };
+      });
+    },
     takeDown: function (p) {
-      return this.commit(async (h) => ({
-        message: `Unpublish ${p.name} from phone`,
-        tree: [...h.files.keys()].filter((f) => f.startsWith(p.slug + "/")).map((path) => ({ path, mode: "100644", type: "blob", sha: null }))
-          .concat({ path: "index.html", mode: "100644", type: "blob", content: dropCard(await raw(h.sha, "index.html"), p.slug) }),
-      }));
+      return this.commit(async (h) => {
+        const state = await readLaunches(h), clip = `app/videos/${p.slug}.mp4`, videos = await readJson(h, VIDEOS, []);
+        const tree = [...h.files.keys()].filter((f) => f.startsWith(p.slug + "/") || f === clip).map((path) => ({ path, mode: "100644", type: "blob", sha: null }));
+        tree.push(text("index.html", dropCard(await raw(h.sha, "index.html"), p.slug)));
+        if (state.launches[p.slug]) { delete state.launches[p.slug]; tree.push(text(LAUNCHES, state)); }
+        // Its TikTok stays on the Videos tab, without the link to the page that's gone.
+        if (videos.some((v) => v?.product === p.slug)) tree.push(text(VIDEOS, videos.map((v) => { if (v?.product !== p.slug) return v; const { product, ...rest } = v; return rest; })));
+        return { message: `Unpublish ${p.name} from phone`, tree };
+      });
     },
   };
 }
