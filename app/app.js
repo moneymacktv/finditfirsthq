@@ -1,4 +1,4 @@
-import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError, steps, tiktokLink } from "./lib.js?v=4";
+import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError, steps, tiktokLink } from "./lib.js?v=5";
 
 const app = document.getElementById("app"), sheet = document.getElementById("sheet"), toastEl = document.getElementById("toast");
 const SITE = new URL("../", location.href).href;
@@ -115,7 +115,7 @@ function launch(p) {
       : v === "stuck" ? `${note || "<p>Claude left a question in your project chat.</p>"}<div class="acts"><button class="btn" data-a="queue">Try again</button></div>`
       : v === "queued" ? (note || `<p>In line. Claude makes videos each evening${p.hasPhoto ? "." : ". Add a photo of the item before then and he'll hold the right one."}</p>`) + (!p.hasPhoto && p.readable ? `<div class="acts"><button class="btn alt" data-a="photo">Add a photo</button></div>` : "")
       : v === "making" ? (note || `<p>Being made now. It shows up here when it's ready.</p>`) : "",
-    ok: v === "ready" ? `${note}${player}${caption}<div class="acts one"><button class="btn" data-a="approve">${tiktokOn ? "Approve: post it in the morning" : "Looks good"}</button><button class="btn alt" data-a="change">Ask for a change</button></div>` : "",
+    ok: v === "ready" ? `${note}${player}${caption}<div class="acts one"><button class="btn" data-a="approve">${tiktokOn ? "Approve: post it in the morning" : "Looks good"}</button><button class="btn alt" data-a="caption">Edit the caption</button><button class="btn alt" data-a="change">Change the video</button></div>` : "",
     tiktok: v === "posted" ? `<div class="acts"><a class="btn alt" href="${esc(l.tiktok || "https://www.tiktok.com/@finditfirsthq")}" target="_blank" rel="noopener">Watch on TikTok</a></div>`
       : v !== "approved" ? "" : `${tiktokOn ? note || `<p>Goes out at 9 in the morning, Pacific time.</p>` : `<p>Automatic posting isn't connected yet, so this one is yours to post. Turn on TikTok's AI-generated and paid promotion labels.</p>`}${player}${caption}
         <div class="acts one">${tiktokOn ? `<button class="btn alt" data-a="hold">Don't post it</button>` : `<button class="btn" data-a="share">Send video to TikTok</button><button class="btn alt" data-a="copy">Copy the caption</button>`}<button class="btn alt" data-a="posted">I posted it</button></div>`,
@@ -152,8 +152,10 @@ const ACTIONS = {
     ? { title: "Post this to TikTok?", text: "It goes out on @finditfirsthq at 9 in the morning, Pacific time, with this caption and the AI-generated label. Then it's added to your website.", button: "Yes, post it", change: () => ({ set: { video: "approved", note: "", approved_file: p.launch.file, approved_caption: p.launch.caption || "" } }), message: `Approve ${p.name} video from phone` }
     : { title: "Happy with this video?", text: "Next you post it on TikTok from your phone.", button: "Yes, it's good", change: () => ({ set: { video: "approved", note: "" } }), message: `Approve ${p.name} video from phone` }),
   hold: (p) => move(p, { title: "Stop this post?", text: "The video goes back to waiting for your OK.", button: "Don't post it", change: () => ({ set: { video: "ready", note: "" } }), message: `Hold ${p.name} video from phone` }),
-  change: (p) => move(p, { title: "What should change?", text: "Say it in your own words. Claude makes a new version in the evening, which uses another HeyGen video.", button: "Send", field: `<label>Your change<textarea id="c" rows="4" maxlength="600"></textarea></label>`,
+  change: (p) => move(p, { title: "What should change in the video?", text: "Say it in your own words. Claude makes a new version in the evening, which uses another HeyGen video.", button: "Send", field: `<label>Your change<textarea id="c" rows="4" maxlength="600"></textarea></label>`,
     change: (s) => { const t = $("#c", s).value.trim(); if (!t) throw new Error("Write what you want changed."); return { set: { video: "queued", change: t, note: "" } }; }, message: `Ask for a change to ${p.name} video from phone` }),
+  caption: (p, l) => move(p, { title: "Edit the caption", text: "This is the text under your TikTok. The video stays the same.", button: "Save caption", field: `<label>Caption<textarea id="cap" rows="7" maxlength="2000">${esc(l.caption || "")}</textarea></label>`,
+    change: (s) => { const t = $("#cap", s).value.trim(); if (!t) throw new Error("Write a caption first."); return { set: { caption: t } }; }, message: `Edit ${p.name} caption from phone` }),
   posted: (p) => move(p, { title: "Paste the TikTok link", text: "On your video, tap Share, then Copy link. It then shows on your website too.", button: "Add it to my website", field: `<label>TikTok link<textarea id="t" autocapitalize="off" spellcheck="false"></textarea></label>`,
     change: (s) => { const t = tiktokLink($("#t", s).value); return { set: { video: "posted", tiktok: t.url, note: "" }, link: t.full ? t.url : "" }; }, message: `Add ${p.name} TikTok from phone` }),
   copy: async (p, l) => { try { await navigator.clipboard.writeText(l.caption || ""); toast("Caption copied."); } catch { toast("Press and hold the caption to copy it."); } },
