@@ -1,6 +1,47 @@
 {
-  "updated": "2026-12-27T04:02:22",
+  "updated": "2026-12-27T10:02:48",
   "picks": [
+    {
+      "slug": "hand-crank-rotary-cheese-grater",
+      "name": "Hand crank rotary cheese grater",
+      "score": 8,
+      "sources": [
+        "Web"
+      ],
+      "why": "It was reported as the top-selling viral product on TikTok Shop in mid-December, with over 550,000 units sold since listing.",
+      "caution": "Single-brand listing with a $29.99 price; check that the seller is the original SUSTEAS listing and read recent reviews.",
+      "url": "https://www.amazon.com/s?k=hand+crank+rotary+cheese+grater&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Fresh Grated Cheese With a Few Turns",
+        "subhead": "A hand crank rotary grater that shreds cheese while your fingers stay clear of the blades.",
+        "bullets": [
+          "Turn the handle and cheese falls straight into the bowl",
+          "Keeps your hands away from the grating surface",
+          "No cord, so it works anywhere on the counter",
+          "Handy for taco night, pasta and pizza"
+        ],
+        "who": "Good for home cooks who grate a lot of cheese and are tired of the flat box grater. It also makes a practical kitchen gift.",
+        "why_trending": "A hand crank rotary cheese grater was named the top TikTok Shop product by units sold in a mid-December weekly ranking.",
+        "faq": [
+          {
+            "q": "Can it grate more than cheese?",
+            "a": "Many rotary graters also handle nuts or firm vegetables, but it depends on the model. Check the listing for what each drum is made for."
+          },
+          {
+            "q": "Is it easy to clean?",
+            "a": "Most come apart for washing. Look at the listing to see which parts are dishwasher safe."
+          },
+          {
+            "q": "How does it stay in place?",
+            "a": "Many countertop models use a suction base, while handheld ones don't need one. The listing will show which type you're getting."
+          }
+        ],
+        "emoji": "\ud83e\uddc0",
+        "accent": "#FFC93C",
+        "accent2": "#FF7A59",
+        "cta_text": "Buy now"
+      }
+    },
     {
       "slug": "nex-playground-active-play-system",
       "name": "Nex Playground active play system",
@@ -86,44 +127,84 @@
       }
     },
     {
-      "slug": "hand-crank-rotary-cheese-grater",
-      "name": "Hand crank rotary cheese grater",
+      "slug": "dog-toy-flying-saucer-ball-3-piece",
+      "name": "Dog toy flying saucer ball, 3-piece",
       "score": 7,
       "sources": [
-        "TikTok",
         "Web"
       ],
-      "why": "It ranked first on the December 15 TikTok Shop US product list and was the top weekly seller on a second list.",
-      "caution": "Sold counts on TikTok are cumulative listing counters, so the true weekly pace is unclear; many lookalike graters exist.",
-      "url": "https://www.amazon.com/s?k=hand+crank+rotary+cheese+grater&tag=finditfirst0b-20",
+      "why": "It was the top new TikTok Shop product by estimated revenue over the 30 days to mid-December.",
+      "caution": "Newly launched product, so demand may fade; check for copycat listings.",
+      "url": "https://www.amazon.com/s?k=dog+toy+flying+saucer+ball+3+piece&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Fresh Grated Cheese With a Few Turns",
-        "subhead": "A hand crank rotary grater that shreds cheese while your fingers stay clear of the blades.",
+        "headline": "Fetch With a Twist",
+        "subhead": "A ball that opens into a flying disc, so every throw is a surprise for your dog.",
         "bullets": [
-          "Turn the handle and cheese falls straight into the bowl",
-          "Keeps your hands away from the grating surface",
-          "No cord, so it works anywhere on the counter",
-          "Handy for taco night, pasta and pizza"
+          "Works as a ball and as a flying disc",
+          "Comes as a set of three",
+          "Great for parks, yards and beach days",
+          "Gets you and your dog moving together"
         ],
-        "who": "Good for home cooks who grate a lot of cheese and are tired of the flat box grater. It also makes a practical kitchen gift.",
-        "why_trending": "A hand crank rotary cheese grater was named the top TikTok Shop product by units sold in a mid-December weekly ranking.",
+        "who": "Good for active dogs that love to chase and for owners who are bored of the same tennis ball. Pick a size that suits your dog.",
+        "why_trending": "A three-piece flying saucer ball for dogs ranked first among new TikTok Shop products over a 30-day period.",
         "faq": [
           {
-            "q": "Can it grate more than cheese?",
-            "a": "Many rotary graters also handle nuts or firm vegetables, but it depends on the model. Check the listing for what each drum is made for."
+            "q": "Is it a chew toy?",
+            "a": "It's made for throwing and fetching. Put it away after playtime if your dog likes to chew."
           },
           {
-            "q": "Is it easy to clean?",
-            "a": "Most come apart for washing. Look at the listing to see which parts are dishwasher safe."
+            "q": "Will it suit a small dog?",
+            "a": "Check the size on the listing and compare it with your dog's usual toys."
           },
           {
-            "q": "How does it stay in place?",
-            "a": "Many countertop models use a suction base, while handheld ones don't need one. The listing will show which type you're getting."
+            "q": "Is it hard to throw?",
+            "a": "It may take a few tries to get the disc flying well."
           }
         ],
-        "emoji": "\ud83e\uddc0",
-        "accent": "#FFC93C",
-        "accent2": "#FF7A59",
+        "emoji": "\ud83d\udc36",
+        "accent": "#FF9F1C",
+        "accent2": "#2EC4B6",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "retro-tv-style-plug-and-play-game-console",
+      "name": "Retro TV-style plug-and-play game console",
+      "score": 7,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "It appeared on TikTok Made Me Buy It pages and was pitched as a Christmas gift for retro gamers.",
+      "caution": "Many listings are unlicensed clones with inflated game-count claims; verify the brand and reviews.",
+      "url": "https://www.amazon.com/s?k=retro+TV+game+console+plug+and+play&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Retro TV Game Console That Plugs Right In",
+        "subhead": "A nostalgic, plug-and-play way to enjoy classic-style games on your everyday TV.",
+        "bullets": [
+          "Plugs into a TV and is ready to play without complicated setup",
+          "Brings back the look and feel of classic TV-era gaming",
+          "Easy to pick up for players of all ages",
+          "A simple, nostalgic gift idea for retro fans"
+        ],
+        "who": "Best suited to retro gaming fans, anyone who misses the classic TV-console era, and people shopping for a nostalgic gift. Check the Amazon listing for compatibility and included games.",
+        "why_trending": "It has been showcased on TikTok's Made Me Buy It content and pitched as a holiday gift for retro gamers. Its nostalgic appeal makes it easy to share.",
+        "faq": [
+          {
+            "q": "Do I need any special setup to use it?",
+            "a": "It is designed to be plug-and-play, so you connect it to your TV and start playing. Check the Amazon listing for the exact connection details."
+          },
+          {
+            "q": "Is it a good gift for someone who loves retro games?",
+            "a": "It is often marketed as a nostalgic gift for retro fans. Review the product details on Amazon to confirm it matches what the recipient would enjoy."
+          },
+          {
+            "q": "Where can I find full product details?",
+            "a": "The Amazon listing contains the latest specifications, included features, and compatibility information."
+          }
+        ],
+        "emoji": "\ud83c\udfae",
+        "accent": "#E63946",
+        "accent2": "#F4A261",
         "cta_text": "Buy now"
       }
     },
@@ -253,48 +334,6 @@
       }
     },
     {
-      "slug": "retro-tv-style-game-console",
-      "name": "Retro TV-style game console",
-      "score": 7,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "TikTok's made-me-buy-it pages feature a retro TV-style game console as a holiday gift, and it is promoted for the 2026 season.",
-      "caution": "Listings that claim huge preloaded game counts can be unlicensed or knockoff hardware. Stick to brands with real reviews.",
-      "url": "https://www.amazon.com/s?k=retro+TV+game+console+plug+and+play&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Retro TV-Style Gaming, Plug in and Play",
-        "subhead": "A nostalgic, TV-style game console designed for easy setup and simple fun for the whole family.",
-        "bullets": [
-          "Retro-inspired look that suits classic gaming fans",
-          "Designed to connect to a TV for easy setup",
-          "A simple, approachable pick for holiday gift lists",
-          "Fun for nostalgic players and newcomers alike"
-        ],
-        "who": "Good for gamers who love old-school style, parents shopping for family game nights, and anyone looking for a nostalgic gift. Check the Amazon listing for compatibility and what's included.",
-        "why_trending": "This retro-style console has been showing up in TikTok gift guides as a fun, nostalgic option for the holiday season. Its throwback design and plug-and-play idea make it an easy conversation starter.",
-        "faq": [
-          {
-            "q": "Is it easy to set up?",
-            "a": "The product is designed as a plug-and-play console, but setup details can vary. Check the Amazon listing for connection instructions and requirements."
-          },
-          {
-            "q": "What comes in the box?",
-            "a": "Included items can vary by listing. Review the product details on Amazon to see exactly what you'll receive."
-          },
-          {
-            "q": "Is it a good gift?",
-            "a": "It can suit people who enjoy retro gaming or want a nostalgic gift. Read the listing and compare options to find the right fit for your recipient."
-          }
-        ],
-        "emoji": "\ud83c\udfae",
-        "accent": "#FF6B35",
-        "accent2": "#FFD23F",
-        "cta_text": "Buy now"
-      }
-    },
-    {
       "slug": "led-drawing-board-for-kids",
       "name": "LED drawing board for kids",
       "score": 7,
@@ -332,6 +371,88 @@
         "emoji": "\ud83c\udfa8",
         "accent": "#FF4FA3",
         "accent2": "#4FD1FF",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "interactive-cat-and-dog-teaser-toy",
+      "name": "Interactive cat and dog teaser toy",
+      "score": 6,
+      "sources": [
+        "Web"
+      ],
+      "why": "It ranked among the top TikTok Shop products, with about 120,000 units sold.",
+      "caution": "",
+      "url": "https://www.amazon.com/s?k=interactive+cat+dog+teaser+toy&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Playful Teaser Toy for Cats and Dogs",
+        "subhead": "An interactive toy designed to get your pet chasing, pouncing, and playing alongside you.",
+        "bullets": [
+          "Encourages interactive play between you and your pet",
+          "Built around a teasing motion that sparks natural chase instincts",
+          "A simple way to add variety to everyday playtime",
+          "Suited to cats and dogs, so it can work for multi-pet homes"
+        ],
+        "who": "Great for pet owners who want an easy, hands-on toy for playtime with a cat or dog. It's a good fit if you enjoy interactive games more than toys that work on their own.",
+        "why_trending": "This toy has been popular on TikTok Shop, with pet owners sharing how easily it gets their pets engaged. Its hands-on, play-along style has helped it stand out in the pet toy category.",
+        "faq": [
+          {
+            "q": "Is this toy designed for both cats and dogs?",
+            "a": "It's marketed for both cats and dogs. Check the Amazon listing for full details on recommended use and which pets it suits best."
+          },
+          {
+            "q": "Does it need batteries or charging?",
+            "a": "Power requirements vary by product. Check the Amazon listing to see how it works and what's included."
+          },
+          {
+            "q": "Should I supervise my pet while using it?",
+            "a": "As with any pet toy, it's a good idea to supervise play. The Amazon listing includes product care and usage information."
+          }
+        ],
+        "emoji": "\ud83d\udc3e",
+        "accent": "#FF7A59",
+        "accent2": "#FFD166",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "fully-automatic-electric-curling-iron",
+      "name": "Fully automatic electric curling iron",
+      "score": 6,
+      "sources": [
+        "Web"
+      ],
+      "why": "It was listed among the top 20 TikTok Shop products with about 110,000 units sold.",
+      "caution": "Heat appliance; check auto shut-off and heat-safety certifications.",
+      "url": "https://www.amazon.com/s?k=fully+automatic+electric+curling+iron&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Hands-free curls with a fully automatic curling iron",
+        "subhead": "A styling tool built to wind and set curls with less hands-on work, for a smooth, easy routine.",
+        "bullets": [
+          "Less hands-on work while you style",
+          "Designed for a consistent curl pattern",
+          "A simple option for everyday styling",
+          "Easy to pick up without a long learning curve"
+        ],
+        "who": "Good for anyone who likes curls but finds manual curling irons tricky or time-consuming. It can suit beginners and people who want a quicker routine.",
+        "why_trending": "This style of tool has been showing up on TikTok Shop's top product lists, as people share their curling routines. Interest in low-effort styling tools has grown with it.",
+        "faq": [
+          {
+            "q": "How is this different from a standard curling iron?",
+            "a": "Instead of winding the hair around the barrel by hand, this type of tool does more of the wrapping for you. Check the Amazon listing for the exact features of the model you're considering."
+          },
+          {
+            "q": "Is it easy to use if I'm new to curling?",
+            "a": "Many people find automatic styles simpler to start with than manual ones. Read the instructions and product details on the Amazon listing before your first use."
+          },
+          {
+            "q": "What hair types or lengths does it work with?",
+            "a": "Suitability can vary by model and hair type. Check the Amazon listing for recommended hair lengths and guidance."
+          }
+        ],
+        "emoji": "\ud83d\udc87",
+        "accent": "#E85D9A",
+        "accent2": "#2D1B3D",
         "cta_text": "Buy now"
       }
     },
@@ -541,129 +662,6 @@
         "emoji": "\ud83e\udee7",
         "accent": "#5BC8FF",
         "accent2": "#FF9FE5",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "hand-crank-emergency-radio",
-      "name": "Hand crank emergency radio",
-      "score": 6,
-      "sources": [
-        "Web"
-      ],
-      "why": "Amazon search interest for hand crank emergency radios reached about 74K US searches in November 2026, according to a December 2026 trend report.",
-      "caution": "Check weather-alert and power details on each listing.",
-      "url": "https://www.amazon.com/s?k=hand+crank+emergency+radio&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Stay Tuned When the Power Goes Out",
-        "subhead": "A radio you can power by hand, so you're not counting on a wall outlet.",
-        "bullets": [
-          "Turn the crank to make power when you need it",
-          "A smart addition to a home emergency kit",
-          "Useful for camping and road trips",
-          "Simple enough for the whole family to use"
-        ],
-        "who": "Good for anyone putting together an emergency kit, and for campers who go off the grid. It also makes a thoughtful housewarming gift.",
-        "why_trending": "Hand crank emergency radios reached about 74,000 US Amazon searches in November 2026, according to a December trend report.",
-        "faq": [
-          {
-            "q": "Can it charge a phone?",
-            "a": "Some models can and some can't. Look for a charging port on the listing."
-          },
-          {
-            "q": "Does it get weather alerts?",
-            "a": "Only some models do, so check for that feature on the listing."
-          },
-          {
-            "q": "Are there other ways to power it?",
-            "a": "Many also use batteries, USB or a solar panel. The listing will show the options."
-          }
-        ],
-        "emoji": "\ud83d\udcfb",
-        "accent": "#FF705D",
-        "accent2": "#FFD84D",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "anker-140w-gan-usb-c-charger",
-      "name": "Anker 140W USB-C charger",
-      "score": 5,
-      "sources": [
-        "Amazon"
-      ],
-      "why": "This Anker 140W GaN charger was the #2 Movers & Shakers gainer in Electronics on Amazon, with sales rank improving sharply.",
-      "caution": "Confirm the exact model on the listing.",
-      "url": "https://www.amazon.com/s?k=Anker+140W+GaN+USB+C+charger+4-port&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "One Charger for the Whole Bag",
-        "subhead": "A 140W Anker wall charger with room for more than one device.",
-        "bullets": [
-          "Up to 140W total from one wall plug",
-          "Charges more than one device at a time",
-          "One brick to pack instead of several",
-          "Works at home, at the office and on trips"
-        ],
-        "who": "Good for anyone who carries a laptop, phone and tablet and wants fewer chargers. Check that it matches what your devices need.",
-        "why_trending": "This Anker charger was the number two gainer in Electronics on Amazon's Movers & Shakers list in December.",
-        "faq": [
-          {
-            "q": "Will it charge my laptop?",
-            "a": "Many USB-C laptops work, but check your laptop's charging needs against the listing."
-          },
-          {
-            "q": "Does it come with a cable?",
-            "a": "That depends on the bundle, so check what's in the box."
-          },
-          {
-            "q": "Does every port get the full 140W?",
-            "a": "Power is usually shared when you plug in several devices. The listing explains how it's split."
-          }
-        ],
-        "emoji": "\ud83d\udd0c",
-        "accent": "#2685E4",
-        "accent2": "#32DCC2",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "hat-cleaner-machine",
-      "name": "Hat cleaner machine",
-      "score": 5,
-      "sources": [
-        "Web"
-      ],
-      "why": "Hat cleaner machines are on a December 2026 list of fast-rising Amazon products.",
-      "caution": "Electrical appliance. Check safety certification and reviews.",
-      "url": "https://www.amazon.com/s?k=hat+cleaner+machine&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Bring Your Favorite Cap Back",
-        "subhead": "A small machine made for freshening up hats and caps.",
-        "bullets": [
-          "Made for hats instead of a regular laundry load",
-          "A gentler idea than tossing a cap in the washer",
-          "Good for collections and everyday favorites",
-          "A fun gift for the hat person in your life"
-        ],
-        "who": "Good for cap collectors, golfers and anyone whose favorite hat has seen better days. Check the hat's care label first.",
-        "why_trending": "Hat cleaner machines landed on a December 2026 list of fast-rising Amazon products.",
-        "faq": [
-          {
-            "q": "Does it work on every hat?",
-            "a": "Not always. Wool, leather and structured hats may need special care, so check the listing and the label."
-          },
-          {
-            "q": "Do I need a special cleaner?",
-            "a": "Some machines need one. The listing should say what to use."
-          },
-          {
-            "q": "How many hats fit at once?",
-            "a": "Capacity is on the listing."
-          }
-        ],
-        "emoji": "\ud83e\udde2",
-        "accent": "#4D8DFF",
-        "accent2": "#FFE27A",
         "cta_text": "Buy now"
       }
     }
