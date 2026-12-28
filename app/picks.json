@@ -1,15 +1,16 @@
 {
-  "updated": "2026-12-27T10:02:48",
+  "updated": "2026-12-27T16:03:14",
   "picks": [
     {
       "slug": "hand-crank-rotary-cheese-grater",
       "name": "Hand crank rotary cheese grater",
       "score": 8,
       "sources": [
+        "TikTok",
         "Web"
       ],
-      "why": "It was reported as the top-selling viral product on TikTok Shop in mid-December, with over 550,000 units sold since listing.",
-      "caution": "Single-brand listing with a $29.99 price; check that the seller is the original SUSTEAS listing and read recent reviews.",
+      "why": "It was reported as the top-selling product on TikTok Shop in mid-December, with more than 550,000 units sold since listing.",
+      "caution": "TikTok Shop sales do not confirm Amazon demand. Check Amazon listings and reviews before adding one.",
       "url": "https://www.amazon.com/s?k=hand+crank+rotary+cheese+grater&tag=finditfirst0b-20",
       "copy": {
         "headline": "Fresh Grated Cheese With a Few Turns",
@@ -85,44 +86,44 @@
       }
     },
     {
-      "slug": "cordless-pressure-washer-gun",
-      "name": "Cordless pressure washer gun",
-      "score": 8,
+      "slug": "pressurized-handheld-steam-cleaner",
+      "name": "Pressurized handheld steam cleaner",
+      "score": 7,
       "sources": [
         "TikTok",
         "Web"
       ],
-      "why": "A TikTok Shop listing sold about 65,100 units in a 30-day window to mid-October, and a portable pressure washer for car detailing shows up on TikTok's made-me-buy-it pages.",
-      "caution": "Data for the top seller is from October 2026, so check that current listings are still selling. Avoid no-name listings with weak reviews.",
-      "url": "https://www.amazon.com/s?k=cordless+portable+pressure+washer+car&tag=finditfirst0b-20",
+      "why": "It ranked among the top five TikTok Shop products by units sold in the latest weekly ranking, and a separate trend report also lists it.",
+      "caution": "Sold mainly under a small brand, so check Amazon sellers and reviews carefully.",
+      "url": "https://www.amazon.com/s?k=handheld+pressurized+steam+cleaner&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Wash the Car Without Dragging Out a Machine",
-        "subhead": "A handheld, battery-powered washer for quick outdoor clean-ups.",
+        "headline": "Loosen Grime With Steam",
+        "subhead": "A handheld steam cleaner for the corners and edges that a sponge can't get into.",
         "bullets": [
-          "No power cord to pull around the driveway",
-          "Easy to grab for cars, bikes and patio furniture",
-          "Smaller to store than a full-size pressure washer",
-          "Great for quick rinses between deep cleans"
+          "Uses hot steam to loosen stuck-on mess",
+          "Gets into grout, corners and around taps",
+          "Handheld, so it's easy to move from room to room",
+          "Satisfying before-and-after results"
         ],
-        "who": "Good for car owners, cyclists and anyone who wants quick outdoor clean-ups. For heavy jobs like stripping a driveway, a full-size machine is a better fit.",
-        "why_trending": "A cordless pressure washer gun was in the top 10 TikTok Shop US sellers, and creators keep showing portable pressure washers in car washing videos.",
+        "who": "Good for people who like a proper deep clean in the kitchen or bathroom. Steam is hot, so it's a tool for adults and not for kids.",
+        "why_trending": "A pressurized handheld steam cleaner ranked among the top TikTok Shop products by units sold in December.",
         "faq": [
           {
-            "q": "Where does the water come from?",
-            "a": "Many models draw from a bucket, a bottle or a hose. The listing will say which ones it works with."
+            "q": "What surfaces can I use it on?",
+            "a": "It depends on the surface and the model. Follow the listing's guidance and test a hidden spot first."
           },
           {
-            "q": "Is it as strong as a full-size washer?",
-            "a": "Usually not. Portable models are made for lighter jobs, so compare the details on the listing."
+            "q": "Is it safe?",
+            "a": "Steam can burn. Read the safety instructions and keep it away from children and pets."
           },
           {
-            "q": "Is a battery included?",
-            "a": "Sets differ. Check what comes in the box before you order."
+            "q": "Does it come with attachments?",
+            "a": "Many do, but sets differ. The listing shows what's in the box."
           }
         ],
-        "emoji": "\ud83d\udca6",
-        "accent": "#00B4FF",
-        "accent2": "#FFD84D",
+        "emoji": "\u2668\ufe0f",
+        "accent": "#32DCC2",
+        "accent2": "#7C4DFF",
         "cta_text": "Buy now"
       }
     },
@@ -292,85 +293,168 @@
       }
     },
     {
-      "slug": "handheld-pressurized-steam-cleaner",
-      "name": "Handheld pressurized steam cleaner",
-      "score": 7,
+      "slug": "rgbic-music-sync-corner-floor-light",
+      "name": "RGBIC music sync corner floor light",
+      "score": 6,
       "sources": [
         "TikTok",
         "Web"
       ],
-      "why": "A TikTok Shop best-seller list for the week counts roughly 376K sold for this steam cleaner, the top item in the home cleaning group.",
-      "caution": "Steam cleaners can have heat and pressure safety issues, so check listing safety specs and reviews.",
-      "url": "https://www.amazon.com/s?k=handheld+pressurized+steam+cleaner&tag=finditfirst0b-20",
+      "why": "A color-changing music-sync floor light appeared as a new top-20 TikTok Shop gift item in mid-December, and a trend report notes rising interest in RGB lighting.",
+      "caution": "Holiday-driven demand may fade after the gift season.",
+      "url": "https://www.amazon.com/s?k=RGBIC+music+sync+corner+floor+light&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A Handheld Steam Cleaner for Quick Home Touch-Ups",
-        "subhead": "A compact, pressurized steam tool built for fast cleaning jobs around the house.",
+        "headline": "Give your corner a music-reactive glow",
+        "subhead": "A color-changing floor light that can shift with your playlist, built to brighten a quiet corner of any room.",
         "bullets": [
-          "Handheld design for quick jobs without hauling out bigger equipment",
-          "Works on many everyday household surfaces",
-          "Uses steam, so you can often reduce reliance on harsh cleaners",
-          "Easy to grab for spot cleaning between regular chores"
+          "Multi-color RGB lighting you can change to match your mood",
+          "Music-sync mode that responds to sound for a lively vibe",
+          "Floor-level placement that adds ambient glow to corners",
+          "Easy way to refresh a room's look without major changes"
         ],
-        "who": "Good for renters, homeowners, and anyone who wants a simple handheld option for everyday cleaning. Check the Amazon listing for details on compatible surfaces and included accessories.",
-        "why_trending": "It has been a top seller in the home cleaning category on TikTok Shop recently, which has drawn a lot of shoppers' attention. Its handheld format makes it easy to picture in everyday use.",
+        "who": "Good for anyone who wants playful, adjustable accent lighting for a living room, bedroom, gaming space, or party corner. Check the Amazon listing for details on setup, controls, and compatibility.",
+        "why_trending": "A color-changing music-sync floor light appeared among top gift items on TikTok Shop in mid-December, and trend reports point to growing interest in RGB lighting for home decor.",
         "faq": [
           {
-            "q": "What is a pressurized steam cleaner?",
-            "a": "It's a handheld tool that uses pressurized steam to loosen grime and help with cleaning tasks. Designs vary, so check the product details for how it works."
+            "q": "Does it sync to music?",
+            "a": "The product is designed with a music-sync mode. Check the Amazon listing for how it responds to sound and how to switch modes."
           },
           {
-            "q": "What surfaces can I use it on?",
-            "a": "Compatibility depends on the model and its attachments. The Amazon listing will show which surfaces the manufacturer recommends."
+            "q": "Can I choose my own colors?",
+            "a": "Many RGB lights offer color selection and effects. Review the product description on Amazon to see which options are included."
           },
           {
-            "q": "Does it come with accessories?",
-            "a": "Included accessories vary by listing. Review the Amazon product page to see exactly what comes in the box."
+            "q": "Is it easy to set up?",
+            "a": "Setup for floor lights like this is typically simple, but the exact steps depend on the model. Confirm details on the Amazon listing before you buy."
           }
         ],
-        "emoji": "\ud83e\uddfd",
-        "accent": "#0EA5A4",
-        "accent2": "#E0F7F6",
+        "emoji": "\ud83c\udf08",
+        "accent": "#7B2FF7",
+        "accent2": "#FF3D9A",
         "cta_text": "Buy now"
       }
     },
     {
-      "slug": "led-drawing-board-for-kids",
-      "name": "LED drawing board for kids",
-      "score": 7,
+      "slug": "disposable-toilet-brush",
+      "name": "Disposable toilet brush",
+      "score": 6,
       "sources": [
+        "TikTok",
         "Web"
       ],
-      "why": "A kids' LED drawing board sold about 28,862 units in seven days on TikTok Shop, and it is pitched as a Christmas gift.",
-      "caution": "Seasonal holiday demand may fall off after Christmas.",
-      "url": "https://www.amazon.com/s?k=LED+drawing+board+kids&tag=finditfirst0b-20",
+      "why": "A disposable toilet brush ranked among the top five TikTok Shop products by units sold this week, and a trend report also lists it.",
+      "caution": "",
+      "url": "https://www.amazon.com/s?k=disposable+toilet+brush+with+refill&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A Glowing Canvas for Little Artists",
-        "subhead": "An LED drawing board lets kids sketch and doodle on a lit surface, making creative play feel a little magical.",
+        "headline": "A simpler way to clean the toilet bowl",
+        "subhead": "A disposable toilet brush designed to keep cleaning quick, tidy, and hands-off.",
         "bullets": [
-          "Lit surface makes colors and drawings pop",
-          "Gives kids a fresh way to doodle and create",
-          "Simple, hands-on play that encourages imagination",
-          "Makes a fun pick for holiday gift lists"
+          "Disposable heads mean no rinsing or storing a dirty brush",
+          "Compact design that fits neatly beside most toilets",
+          "Simple, no-fuss cleaning for everyday bathroom upkeep",
+          "Easy to toss after use, so the holder stays cleaner"
         ],
-        "who": "Good for kids who love drawing, tracing, or making art, and for parents or gift-givers looking for a creative, screen-free activity. Check the Amazon listing for age recommendations.",
-        "why_trending": "LED drawing boards have been getting attention as a popular holiday gift idea for kids who enjoy arts and crafts. Shoppers are looking for playful, creative toys that feel a little special.",
+        "who": "Good for anyone who wants a quick, low-effort way to clean the toilet, including busy households, renters, and guests' bathrooms. Check the Amazon listing for details on size, materials, and compatibility.",
+        "why_trending": "This type of brush has been appearing on TikTok Shop trend lists and weekly shopping roundups as people look for simpler cleaning tools. Interest seems to come from its convenience rather than any single feature.",
         "faq": [
           {
-            "q": "What do kids do with an LED drawing board?",
-            "a": "They can draw, trace, and doodle on the lit surface, often using included or compatible tools. Check the listing for the exact setup and accessories."
+            "q": "Do I need to touch the brush after cleaning?",
+            "a": "That's the main appeal of disposable designs: you can remove the used head and dispose of it without rinsing the brush by hand. Check the listing for the exact removal method."
           },
           {
-            "q": "Is it a good holiday gift?",
-            "a": "Many people choose drawing boards as creative gifts for kids who like art. Compare options and read the product details on Amazon before you buy."
+            "q": "Will it fit my toilet holder?",
+            "a": "Holder designs vary, so check the product photos and description on the Amazon listing for dimensions and what the holder is meant to work with."
           },
           {
-            "q": "How do I choose the right one?",
-            "a": "Look at the listing for size, included items, power source, and recommended age range. Those details will help you find the best fit."
+            "q": "Can I use it with any toilet cleaner?",
+            "a": "Many people use disposable brushes with their usual bowl cleaner. For compatibility with specific cleaners, follow the manufacturer's guidance on the product page."
           }
         ],
-        "emoji": "\ud83c\udfa8",
-        "accent": "#FF4FA3",
-        "accent2": "#4FD1FF",
+        "emoji": "\ud83e\uddf9",
+        "accent": "#2A9D8F",
+        "accent2": "#E9F5F3",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "kuhn-rikon-swiss-peeler",
+      "name": "Kuhn Rikon Swiss peeler",
+      "score": 6,
+      "sources": [
+        "Amazon"
+      ],
+      "why": "It jumped to the number one spot among Amazon's fastest-rising kitchen products, with its sales rank improving by more than 2,500 percent.",
+      "caution": "The Amazon list is undated, and a tracker reports that Amazon's Movers and Shakers pages have shown no products since spring 2026, so confirm the rise is current.",
+      "url": "https://www.amazon.com/s?k=KUHN+RIKON+Original+Swiss+Peeler&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A classic Swiss peeler gaining buzz on Amazon",
+        "subhead": "A simple, well-known kitchen tool for everyday peeling, now getting more attention from shoppers browsing Amazon's kitchen picks.",
+        "bullets": [
+          "Designed for quick, everyday peeling tasks",
+          "A simple tool that's easy to pick up and use",
+          "A straightforward pick for a common kitchen job",
+          "A familiar style many home cooks already know"
+        ],
+        "who": "Good for home cooks who peel vegetables and fruit regularly and want a simple, hand-held tool. Check the Amazon listing for the full details.",
+        "why_trending": "This peeler has been climbing in Amazon's kitchen rankings, which has put it in front of more shoppers browsing new and popular kitchen products.",
+        "faq": [
+          {
+            "q": "What is a Swiss peeler?",
+            "a": "It's a hand-held vegetable peeler, typically with a narrow blade set in a simple frame, used for peeling produce quickly. Check the Amazon listing for this model's exact design."
+          },
+          {
+            "q": "Is it good for everyday kitchen use?",
+            "a": "It's made for routine peeling jobs, so it suits people who prep vegetables or fruit often. Review the product description on Amazon to confirm it fits your needs."
+          },
+          {
+            "q": "Where can I find full product details?",
+            "a": "The Amazon listing has the current details, including materials, care instructions, and availability. We recommend checking it before you buy."
+          }
+        ],
+        "emoji": "\ud83e\udd54",
+        "accent": "#E4572E",
+        "accent2": "#2E4A3B",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "portable-mini-washing-machine",
+      "name": "Portable mini washing machine",
+      "score": 6,
+      "sources": [
+        "Amazon"
+      ],
+      "why": "Two compact foldable washers both appeared in Amazon's appliance movers list, with sales ranks rising more than 100 percent.",
+      "caution": "The Amazon list is undated and may be stale, and many similar listings look alike, so check the exact model and reviews.",
+      "url": "https://www.amazon.com/s?k=portable+mini+washing+machine+foldable&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A compact washer for small loads, on the go",
+        "subhead": "Portable mini washing machines are foldable, lightweight appliances designed for quick laundry in tight spaces.",
+        "bullets": [
+          "Folds down for easy storage",
+          "Built for small, everyday loads",
+          "Suits apartments, dorms, and travel",
+          "Check the listing for included features"
+        ],
+        "who": "Good for people with limited laundry space, renters, students, or anyone who wants a simple option for a few items at a time. It is not a replacement for a full-size machine if you do large loads.",
+        "why_trending": "Foldable mini washers have been gaining attention on Amazon as more shoppers look for space-saving laundry solutions. Check the Amazon listing for current details and specifications.",
+        "faq": [
+          {
+            "q": "Is a portable mini washer meant to replace a full-size machine?",
+            "a": "Usually not. These are typically best for small loads, delicates, or situations where a full-size washer isn't available. Check the product listing to see what it's designed for."
+          },
+          {
+            "q": "Where does it get its power?",
+            "a": "Power requirements vary by model. Check the Amazon listing for power and connection details before you buy."
+          },
+          {
+            "q": "How do I know if it will fit my space?",
+            "a": "Review the product dimensions and folded size on the Amazon listing and compare them with the area where you plan to use it."
+          }
+        ],
+        "emoji": "\ud83e\uddfa",
+        "accent": "#0EA5E9",
+        "accent2": "#6366F1",
         "cta_text": "Buy now"
       }
     },
@@ -453,48 +537,6 @@
         "emoji": "\ud83d\udc87",
         "accent": "#E85D9A",
         "accent2": "#2D1B3D",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "wall-mounted-toilet-brush-with-disposable-heads",
-      "name": "Wall-mounted toilet brush with disposable heads",
-      "score": 6,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "It ranked fourth on the December 15 TikTok Shop US list and also shows up on a weekly best-sellers roundup.",
-      "caution": "Check the Amazon listing for a clear product match; many similar sets exist.",
-      "url": "https://www.amazon.com/s?k=wall+mount+toilet+brush+disposable+refill+heads&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Wall-Mounted Toilet Brush With Disposable Heads",
-        "subhead": "A tidy, wall-mounted way to clean the toilet, with heads you can swap out and toss.",
-        "bullets": [
-          "Mounts on the wall to keep the floor clear",
-          "Disposable heads mean no brush to rinse and store",
-          "Simple swap-and-toss refills",
-          "A practical pick for shared or guest bathrooms"
-        ],
-        "who": "Good for anyone who wants a neater bathroom setup and prefers not to rinse a traditional brush after each use. Check the Amazon listing to confirm fit and mounting details for your space.",
-        "why_trending": "This style has been getting attention on TikTok and has appeared on weekly best-seller roundups. Shoppers seem drawn to its clean, low-fuss approach.",
-        "faq": [
-          {
-            "q": "How does the disposable head work?",
-            "a": "The head is designed to be used and then thrown away, so you don't have to rinse and dry a brush after cleaning. The listing shows exactly how the head attaches."
-          },
-          {
-            "q": "Do I need to drill to install it?",
-            "a": "Mounting methods vary by product. Check the Amazon listing for installation details and what hardware is included."
-          },
-          {
-            "q": "Are replacement heads available?",
-            "a": "Refill options are usually sold separately. Check the Amazon listing to see what's included and which replacement heads are compatible."
-          }
-        ],
-        "emoji": "\ud83e\uddf9",
-        "accent": "#2BB3A3",
-        "accent2": "#E8F7F5",
         "cta_text": "Buy now"
       }
     },
@@ -621,47 +663,6 @@
         "emoji": "\ud83c\udfee",
         "accent": "#FFB347",
         "accent2": "#2685E4",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "kids-bubble-machine",
-      "name": "Kids bubble machine",
-      "score": 6,
-      "sources": [
-        "Web"
-      ],
-      "why": "A kids bubble maker appears on a weekly list of most viral TikTok Shop products, and it is being pitched as a holiday gift.",
-      "caution": "Seasonal. Interest may fade after late December.",
-      "url": "https://www.amazon.com/s?k=kids+bubble+maker+machine&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Instant Bubble Party",
-        "subhead": "A bubble maker that fills the yard with bubbles so nobody runs out of breath.",
-        "bullets": [
-          "Makes lots of bubbles without the blowing",
-          "Fun for birthdays, backyards and photos",
-          "Keeps kids up and chasing",
-          "An easy gift that gets used right away"
-        ],
-        "who": "Good for families with young kids and anyone hosting a birthday party. Pets often love chasing the bubbles too.",
-        "why_trending": "A kids bubble maker showed up on a weekly list of the most viral TikTok Shop products and is being shared as a holiday gift idea.",
-        "faq": [
-          {
-            "q": "Is bubble liquid included?",
-            "a": "Some sets include it and some don't. Check the listing before the party."
-          },
-          {
-            "q": "Can it be used indoors?",
-            "a": "Bubbles can make floors slippery, so outdoors is usually the better choice."
-          },
-          {
-            "q": "What age is it for?",
-            "a": "See the age guidance on the listing."
-          }
-        ],
-        "emoji": "\ud83e\udee7",
-        "accent": "#5BC8FF",
-        "accent2": "#FF9FE5",
         "cta_text": "Buy now"
       }
     }
