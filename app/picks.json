@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T04:03:51",
+  "updated": "2026-12-28T10:04:08",
   "picks": [
     {
       "slug": "bamboo-mattress-topper-with-fitted-sheet",
@@ -248,47 +248,6 @@
         "emoji": "\ud83c\udfae",
         "accent": "#E63946",
         "accent2": "#F4A261",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "ninja-cordless-blender",
-      "name": "Ninja cordless blender",
-      "score": 7,
-      "sources": [
-        "Web"
-      ],
-      "why": "A cordless Ninja blender was reported with a large jump in orders, and Ninja's portable blender also appears on a 2026 viral 'made me buy it' list.",
-      "caution": "Brand-name item. Check that the listing is authentic.",
-      "url": "https://www.amazon.com/s?k=Ninja+cordless+blender&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Blend It Anywhere",
-        "subhead": "A cordless blender from Ninja for smoothies and shakes away from the kitchen counter.",
-        "bullets": [
-          "No cord, so you can blend where you are",
-          "Good for smoothies and protein shakes",
-          "Less to pull out than a full-size blender",
-          "Handy for the office, gym bag or travel"
-        ],
-        "who": "Good for busy mornings and people who like a fresh smoothie on the go. For big family batches, a full-size blender may suit you better.",
-        "why_trending": "A cordless Ninja blender was reported with a large jump in orders, and Ninja's portable blender also made a 2026 viral 'made me buy it' list.",
-        "faq": [
-          {
-            "q": "Can it crush ice?",
-            "a": "Check the listing for what the model is made to blend."
-          },
-          {
-            "q": "How does it charge?",
-            "a": "The charging type and battery life are on the listing."
-          },
-          {
-            "q": "How do I know it's a real Ninja?",
-            "a": "Look at the brand name and who sells it on the listing before you buy."
-          }
-        ],
-        "emoji": "\ud83e\udd64",
-        "accent": "#5BD75B",
-        "accent2": "#FF8FB1",
         "cta_text": "Buy now"
       }
     },
@@ -662,6 +621,48 @@
         "emoji": "\ud83c\udf38",
         "accent": "#F4A6C1",
         "accent2": "#7A3E65",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "foldable-shiatsu-massage-mat",
+      "name": "Foldable shiatsu massage mat",
+      "score": 6,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "It appears in two TikTok Shop trackers, with strong growth over the last 30 days.",
+      "caution": "Do not make medical or pain-relief claims for this product.",
+      "url": "https://www.amazon.com/s?k=foldable+PU+massage+mat+shiatsu&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Foldable Shiatsu Massage Mat for Easy Relaxation",
+        "subhead": "A compact, foldable mat designed for lounging with a shiatsu-style massage surface.",
+        "bullets": [
+          "Foldable design for simple storage",
+          "Shiatsu-style surface for a massage feel",
+          "Easy to set up and move around",
+          "A relaxing option for unwinding at home"
+        ],
+        "who": "Good for anyone who likes a casual, at-home massage feel and wants something that folds away when not in use. Check the Amazon listing for full details on materials and use.",
+        "why_trending": "It has appeared in two TikTok Shop trackers and has grown over the last 30 days. Shoppers are often drawn to compact relaxation products that are easy to store.",
+        "faq": [
+          {
+            "q": "Is it easy to store?",
+            "a": "The mat is designed to fold, which can make it easier to store when you are not using it. Check the Amazon listing for folded size details."
+          },
+          {
+            "q": "How do I clean it?",
+            "a": "Care instructions vary by material, so check the product listing and any included guidance before cleaning."
+          },
+          {
+            "q": "What should I look at before buying?",
+            "a": "Review the listing for materials, dimensions, and care instructions so you can confirm it suits your needs."
+          }
+        ],
+        "emoji": "\ud83d\udc86",
+        "accent": "#2A9D8F",
+        "accent2": "#E9C46A",
         "cta_text": "Buy now"
       }
     }
