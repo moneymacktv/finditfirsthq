@@ -1,6 +1,48 @@
 {
-  "updated": "2026-12-28T22:04:55",
+  "updated": "2026-12-29T04:05:09",
   "picks": [
+    {
+      "slug": "nex-playground-active-play-system",
+      "name": "Nex Playground active play system",
+      "score": 8,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "It ranked as the top US TikTok Shop seller by estimated revenue over the 30 days to mid-December, and a second ranking also put it first.",
+      "caution": "Premium price point; confirm the current Amazon listing and availability.",
+      "url": "https://www.amazon.com/s?k=Nex+Playground+active+play+system&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Get Kids Moving With an Active Play System",
+        "subhead": "A movement-based play setup designed to turn screen time into active, playful fun.",
+        "bullets": [
+          "Games that encourage kids to move and play",
+          "A fun option for indoor play on busy days",
+          "Easy-to-follow activities for family play time",
+          "A popular pick that's been drawing attention online"
+        ],
+        "who": "Good for families and caregivers looking for an engaging way to keep kids active indoors. It suits children who enjoy games, movement, and interactive play.",
+        "why_trending": "It recently ranked as a top seller on TikTok Shop US over the past 30 days, and a separate ranking site also lists it at the top of its chart around mid-December.",
+        "faq": [
+          {
+            "q": "What is the Nex Playground?",
+            "a": "It's an active play system that combines movement and interactive games for kids. Check the Amazon listing for full product details."
+          },
+          {
+            "q": "Who is it best for?",
+            "a": "It's generally aimed at children and families who want playful, movement-based activities. Review the listing to confirm age guidance and what's included."
+          },
+          {
+            "q": "Where can I find more details?",
+            "a": "The Amazon listing has the product description, included items, and setup information. Read it before you buy to see if it fits your needs."
+          }
+        ],
+        "emoji": "\ud83c\udfae",
+        "accent": "#FF5A1F",
+        "accent2": "#FFD23F",
+        "cta_text": "Buy now"
+      }
+    },
     {
       "slug": "hand-crank-rotary-cheese-grater",
       "name": "Hand crank rotary cheese grater",
@@ -82,48 +124,6 @@
         "emoji": "\ud83d\udecf\ufe0f",
         "accent": "#7BA05B",
         "accent2": "#F4EFE6",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "kids-active-play-system-game-console",
-      "name": "Kids active play system game console",
-      "score": 8,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "It is the top seller on TikTok Shop US over the 30 days to 17 December and also ranks first on the 30-day TikTok Shop revenue list to 18 December.",
-      "caution": "Higher-priced electronics item. Check the current Amazon listing and availability before adding it.",
-      "url": "https://www.amazon.com/s?k=Nex+Playground+active+play+system+kids&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A motion-based play console that gets kids moving",
-        "subhead": "An active play system designed to turn playtime into full-body games you can enjoy together at home.",
-        "bullets": [
-          "Motion-based games that reward moving, not just tapping",
-          "Built for kids and easy for families to set up together",
-          "A fun mix of games for group play and solo challenges",
-          "A new take on game-console play for the whole household"
-        ],
-        "who": "Good for families and caregivers looking for indoor play that gets kids up and moving, especially on days when outdoor time isn't an option. Check the Amazon listing for age recommendations and compatibility details.",
-        "why_trending": "The system has been showing up near the top of TikTok Shop sales trackers, with many parents and kids discovering it through short videos of active gameplay. Interest seems to be driven by its novelty as a movement-focused toy.",
-        "faq": [
-          {
-            "q": "What exactly is this product?",
-            "a": "It's an active play game system for kids that uses movement-based games. For the specific hardware, included items, and setup requirements, please check the Amazon listing."
-          },
-          {
-            "q": "Who is it best suited for?",
-            "a": "It's generally aimed at children and families who enjoy interactive games. Check the listing for the recommended age range and any details that matter for your household."
-          },
-          {
-            "q": "Where can I find full details before buying?",
-            "a": "The Amazon listing has the latest product information, including what's in the box, compatibility, and policies. Review it before making a decision."
-          }
-        ],
-        "emoji": "\ud83c\udfae",
-        "accent": "#FF6B2C",
-        "accent2": "#2EC4B6",
         "cta_text": "Buy now"
       }
     },
