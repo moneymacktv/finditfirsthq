@@ -1,6 +1,48 @@
 {
-  "updated": "2026-12-29T16:06:03",
+  "updated": "2026-12-29T22:06:20",
   "picks": [
+    {
+      "slug": "pressurized-handheld-steam-cleaner",
+      "name": "Pressurized handheld steam cleaner",
+      "score": 8,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "It ranks as the top home and cleaning seller on a recent TikTok Shop best-seller list and sits among the five best-selling TikTok Shop products by units that week.",
+      "caution": "No Amazon ASIN, since Amazon's Movers & Shakers pages have been empty since spring 2026, so verify the listing on Amazon. Unit counts are third-party estimates.",
+      "url": "https://www.amazon.com/s?k=pressurized+handheld+steam+cleaner&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Loosen Grime With Steam",
+        "subhead": "A handheld steam cleaner for the corners and edges that a sponge can't get into.",
+        "bullets": [
+          "Uses hot steam to loosen stuck-on mess",
+          "Gets into grout, corners and around taps",
+          "Handheld, so it's easy to move from room to room",
+          "Satisfying before-and-after results"
+        ],
+        "who": "Good for people who like a proper deep clean in the kitchen or bathroom. Steam is hot, so it's a tool for adults and not for kids.",
+        "why_trending": "A pressurized handheld steam cleaner ranked among the top TikTok Shop products by units sold in December.",
+        "faq": [
+          {
+            "q": "What surfaces can I use it on?",
+            "a": "It depends on the surface and the model. Follow the listing's guidance and test a hidden spot first."
+          },
+          {
+            "q": "Is it safe?",
+            "a": "Steam can burn. Read the safety instructions and keep it away from children and pets."
+          },
+          {
+            "q": "Does it come with attachments?",
+            "a": "Many do, but sets differ. The listing shows what's in the box."
+          }
+        ],
+        "emoji": "\u2668\ufe0f",
+        "accent": "#32DCC2",
+        "accent2": "#7C4DFF",
+        "cta_text": "Buy now"
+      }
+    },
     {
       "slug": "nex-playground-active-play-system",
       "name": "Nex Playground active play system",
@@ -82,48 +124,6 @@
         "emoji": "\ud83e\uddc0",
         "accent": "#FFC93C",
         "accent2": "#FF7A59",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "handheld-steam-cleaner",
-      "name": "Handheld steam cleaner",
-      "score": 7,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "A pressurized handheld steam cleaner ranked among the top TikTok Shop sellers by units, with one list showing 376K sold.",
-      "caution": "Sales figures come from third-party trackers and are estimates. Confirm the Amazon listing and price before promoting.",
-      "url": "https://www.amazon.com/s?k=pressurized+handheld+steam+cleaner&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A handy handheld steam cleaner for everyday cleaning jobs",
-        "subhead": "A compact, portable tool that uses steam to help freshen up surfaces, fabrics, and tight spots around the home.",
-        "bullets": [
-          "Uses steam instead of harsh chemicals for many cleaning tasks",
-          "Compact enough to store in a drawer or cabinet",
-          "Handheld design makes it easy to reach corners and small areas",
-          "Simple to fill and use, with no complicated setup"
-        ],
-        "who": "Good for renters, busy households, and anyone who wants a quick, portable way to tidy up bathrooms, kitchens, or upholstery. Check the Amazon listing for specific features, compatible surfaces, and care instructions.",
-        "why_trending": "Handheld steam cleaners have been popular on TikTok Shop, where short demos make it easy to see how they work on everyday messes. Their small size and easy-to-understand use have helped them catch shoppers' attention.",
-        "faq": [
-          {
-            "q": "Do I need cleaning chemicals with a steam cleaner?",
-            "a": "Many people use steam alone for light cleaning, but you can check the product's instructions and the Amazon listing for guidance on what it's designed to be used with."
-          },
-          {
-            "q": "What surfaces can I use it on?",
-            "a": "Handheld steam cleaners are generally used on hard surfaces and some fabrics, but suitable surfaces vary by model. Please review the manufacturer's guidance before use."
-          },
-          {
-            "q": "How do I know if this model is right for me?",
-            "a": "Compare the features, included accessories, and usage notes on the Amazon listing to see whether it matches the tasks you have in mind."
-          }
-        ],
-        "emoji": "\ud83e\uddfd",
-        "accent": "#00B8A9",
-        "accent2": "#FF6B6B",
         "cta_text": "Buy now"
       }
     },
