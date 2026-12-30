@@ -1,45 +1,45 @@
 {
-  "updated": "2026-12-29T22:06:20",
+  "updated": "2026-12-30T04:06:49",
   "picks": [
     {
-      "slug": "pressurized-handheld-steam-cleaner",
-      "name": "Pressurized handheld steam cleaner",
+      "slug": "handheld-pressurized-steam-cleaner",
+      "name": "Handheld pressurized steam cleaner",
       "score": 8,
       "sources": [
         "TikTok",
         "Web"
       ],
-      "why": "It ranks as the top home and cleaning seller on a recent TikTok Shop best-seller list and sits among the five best-selling TikTok Shop products by units that week.",
-      "caution": "No Amazon ASIN, since Amazon's Movers & Shakers pages have been empty since spring 2026, so verify the listing on Amazon. Unit counts are third-party estimates.",
-      "url": "https://www.amazon.com/s?k=pressurized+handheld+steam+cleaner&tag=finditfirst0b-20",
+      "why": "It ranks as a top TikTok Shop seller by units in a weekly report and is listed as the top home and cleaning best seller.",
+      "caution": "The sales figures come from a single third-party blog's weekly estimates, so verify demand before promoting.",
+      "url": "https://www.amazon.com/s?k=Phueut+pressurized+handheld+steam+cleaner&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Loosen Grime With Steam",
-        "subhead": "A handheld steam cleaner for the corners and edges that a sponge can't get into.",
+        "headline": "A Handheld Steam Cleaner for Quick Home Touch-Ups",
+        "subhead": "A compact, pressurized steam tool built for fast cleaning jobs around the house.",
         "bullets": [
-          "Uses hot steam to loosen stuck-on mess",
-          "Gets into grout, corners and around taps",
-          "Handheld, so it's easy to move from room to room",
-          "Satisfying before-and-after results"
+          "Handheld design for quick jobs without hauling out bigger equipment",
+          "Works on many everyday household surfaces",
+          "Uses steam, so you can often reduce reliance on harsh cleaners",
+          "Easy to grab for spot cleaning between regular chores"
         ],
-        "who": "Good for people who like a proper deep clean in the kitchen or bathroom. Steam is hot, so it's a tool for adults and not for kids.",
-        "why_trending": "A pressurized handheld steam cleaner ranked among the top TikTok Shop products by units sold in December.",
+        "who": "Good for renters, homeowners, and anyone who wants a simple handheld option for everyday cleaning. Check the Amazon listing for details on compatible surfaces and included accessories.",
+        "why_trending": "It has been a top seller in the home cleaning category on TikTok Shop recently, which has drawn a lot of shoppers' attention. Its handheld format makes it easy to picture in everyday use.",
         "faq": [
           {
+            "q": "What is a pressurized steam cleaner?",
+            "a": "It's a handheld tool that uses pressurized steam to loosen grime and help with cleaning tasks. Designs vary, so check the product details for how it works."
+          },
+          {
             "q": "What surfaces can I use it on?",
-            "a": "It depends on the surface and the model. Follow the listing's guidance and test a hidden spot first."
+            "a": "Compatibility depends on the model and its attachments. The Amazon listing will show which surfaces the manufacturer recommends."
           },
           {
-            "q": "Is it safe?",
-            "a": "Steam can burn. Read the safety instructions and keep it away from children and pets."
-          },
-          {
-            "q": "Does it come with attachments?",
-            "a": "Many do, but sets differ. The listing shows what's in the box."
+            "q": "Does it come with accessories?",
+            "a": "Included accessories vary by listing. Review the Amazon product page to see exactly what comes in the box."
           }
         ],
-        "emoji": "\u2668\ufe0f",
-        "accent": "#32DCC2",
-        "accent2": "#7C4DFF",
+        "emoji": "\ud83e\uddfd",
+        "accent": "#0EA5A4",
+        "accent2": "#E0F7F6",
         "cta_text": "Buy now"
       }
     },
@@ -128,6 +128,47 @@
       }
     },
     {
+      "slug": "bamboo-mattress-topper-with-fitted-sheet",
+      "name": "Bamboo mattress topper with fitted sheet",
+      "score": 7,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "It is listed among the top TikTok Shop US sellers by estimated revenue and units over the last 30 days.",
+      "caution": "Bulky and heavy, so shipping costs and returns can be high.",
+      "url": "https://www.amazon.com/s?k=bamboo+mattress+topper+with+fitted+sheet&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Cozier Night's Sleep Starts With the Bed",
+        "subhead": "A bamboo mattress topper with a fitted sheet is a simple way to refresh the feel of your bed without buying a new mattress.",
+        "bullets": [
+          "Adds a soft, extra layer over your existing mattress",
+          "Fitted sheet design helps it stay put on the bed",
+          "Bamboo-style fabric for a light, breathable feel",
+          "Easy to add to a bedroom setup in a few minutes"
+        ],
+        "who": "Good for anyone who wants a softer or fresher-feeling bed, or a low-commitment upgrade before buying a new mattress. Check the Amazon listing for fit, materials, and care details.",
+        "why_trending": "This bedding bundle has been appearing in TikTok Shop top-seller rankings, as shoppers look for easy ways to update their sleep setup. Always confirm the details on the listing before you buy.",
+        "faq": [
+          {
+            "q": "Will it fit my mattress?",
+            "a": "Check the listing for the dimensions and fit guide, and compare them to your mattress size and depth before ordering."
+          },
+          {
+            "q": "What is the fitted sheet part for?",
+            "a": "The fitted sheet is designed to wrap around the topper so it stays in place. See the product description for how it attaches."
+          },
+          {
+            "q": "How do I care for it?",
+            "a": "Follow the care instructions on the product listing or label, since washing and drying guidance can vary by material."
+          }
+        ],
+        "emoji": "\ud83d\udecf\ufe0f",
+        "accent": "#7BA05B",
+        "accent2": "#F4EFE6",
+        "cta_text": "Buy now"
+      }
+    },
+    {
       "slug": "disposable-toilet-brush",
       "name": "Disposable toilet brush",
       "score": 7,
@@ -166,88 +207,6 @@
         "emoji": "\ud83e\uddf9",
         "accent": "#2A9D8F",
         "accent2": "#E9F5F3",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "dog-toy-flying-saucer-ball-3-piece",
-      "name": "Dog toy flying saucer ball, 3-piece",
-      "score": 7,
-      "sources": [
-        "Web"
-      ],
-      "why": "It was the top new TikTok Shop product by estimated revenue over the 30 days to mid-December.",
-      "caution": "Newly launched product, so demand may fade; check for copycat listings.",
-      "url": "https://www.amazon.com/s?k=dog+toy+flying+saucer+ball+3+piece&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Fetch With a Twist",
-        "subhead": "A ball that opens into a flying disc, so every throw is a surprise for your dog.",
-        "bullets": [
-          "Works as a ball and as a flying disc",
-          "Comes as a set of three",
-          "Great for parks, yards and beach days",
-          "Gets you and your dog moving together"
-        ],
-        "who": "Good for active dogs that love to chase and for owners who are bored of the same tennis ball. Pick a size that suits your dog.",
-        "why_trending": "A three-piece flying saucer ball for dogs ranked first among new TikTok Shop products over a 30-day period.",
-        "faq": [
-          {
-            "q": "Is it a chew toy?",
-            "a": "It's made for throwing and fetching. Put it away after playtime if your dog likes to chew."
-          },
-          {
-            "q": "Will it suit a small dog?",
-            "a": "Check the size on the listing and compare it with your dog's usual toys."
-          },
-          {
-            "q": "Is it hard to throw?",
-            "a": "It may take a few tries to get the disc flying well."
-          }
-        ],
-        "emoji": "\ud83d\udc36",
-        "accent": "#FF9F1C",
-        "accent2": "#2EC4B6",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "bamboo-mattress-topper-with-fitted-sheet",
-      "name": "Bamboo mattress topper with fitted sheet",
-      "score": 6,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "A bamboo mattress topper with a fitted sheet was the third-best seller on TikTok Shop US over 30 days, with about 124K units.",
-      "caution": "Only one source. Sales figures are tracker estimates. Bulky items can have high shipping costs.",
-      "url": "https://www.amazon.com/s?k=bamboo+mattress+topper+fitted+sheet&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Cozier Night's Sleep Starts With the Bed",
-        "subhead": "A bamboo mattress topper with a fitted sheet is a simple way to refresh the feel of your bed without buying a new mattress.",
-        "bullets": [
-          "Adds a soft, extra layer over your existing mattress",
-          "Fitted sheet design helps it stay put on the bed",
-          "Bamboo-style fabric for a light, breathable feel",
-          "Easy to add to a bedroom setup in a few minutes"
-        ],
-        "who": "Good for anyone who wants a softer or fresher-feeling bed, or a low-commitment upgrade before buying a new mattress. Check the Amazon listing for fit, materials, and care details.",
-        "why_trending": "This bedding bundle has been appearing in TikTok Shop top-seller rankings, as shoppers look for easy ways to update their sleep setup. Always confirm the details on the listing before you buy.",
-        "faq": [
-          {
-            "q": "Will it fit my mattress?",
-            "a": "Check the listing for the dimensions and fit guide, and compare them to your mattress size and depth before ordering."
-          },
-          {
-            "q": "What is the fitted sheet part for?",
-            "a": "The fitted sheet is designed to wrap around the topper so it stays in place. See the product description for how it attaches."
-          },
-          {
-            "q": "How do I care for it?",
-            "a": "Follow the care instructions on the product listing or label, since washing and drying guidance can vary by material."
-          }
-        ],
-        "emoji": "\ud83d\udecf\ufe0f",
-        "accent": "#7BA05B",
-        "accent2": "#F4EFE6",
         "cta_text": "Buy now"
       }
     },
@@ -499,6 +458,48 @@
         "emoji": "\ud83c\udfa8",
         "accent": "#FF4FA3",
         "accent2": "#4FD1FF",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "interactive-dog-flying-saucer-toy",
+      "name": "Interactive dog flying saucer toy",
+      "score": 6,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "A three-piece dog flying saucer ball set has sold well as a new TikTok Shop product, and a separate interactive cat and dog teaser toy also appears in a TikTok best-seller list.",
+      "caution": "Two related pet toys come from different lists, so check which listing is actually moving on Amazon.",
+      "url": "https://www.amazon.com/s?k=interactive+dog+flying+saucer+ball+toy&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Playful Flying Saucer Toy for Active Dogs",
+        "subhead": "This interactive dog toy is designed for fetch, tug, and chase games that keep your pup engaged.",
+        "bullets": [
+          "Built for playtime games like fetch and chase",
+          "Shaped to be easy for dogs to grab and carry",
+          "A fun option for solo play or games with you",
+          "Simple, friendly design that's easy to add to your routine"
+        ],
+        "who": "Good for dog owners who want an engaging toy for outdoor play or indoor games. It suits energetic dogs that enjoy chasing and carrying toys.",
+        "why_trending": "This style of interactive dog toy has been getting attention on TikTok Shop and other online marketplaces. Pet owners are sharing playtime videos that show how dogs respond to it.",
+        "faq": [
+          {
+            "q": "Is this toy right for every dog?",
+            "a": "Every dog is different, so it's best to watch your pet during play. Check the Amazon listing for size guidance and recommended uses."
+          },
+          {
+            "q": "Can I use it for both fetch and solo play?",
+            "a": "Many owners use interactive toys for both. Review the product details on Amazon to see the intended uses and care instructions."
+          },
+          {
+            "q": "How do I know if it fits my needs?",
+            "a": "The Amazon listing includes full product details, photos, and specifications. Compare those with your dog's play style before you buy."
+          }
+        ],
+        "emoji": "\ud83d\udef8",
+        "accent": "#FF6B35",
+        "accent2": "#2EC4B6",
         "cta_text": "Buy now"
       }
     },
