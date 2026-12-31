@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T04:08:26",
+  "updated": "2026-12-31T10:08:54",
   "picks": [
     {
       "slug": "handheld-steam-cleaner",
@@ -81,6 +81,90 @@
         "emoji": "\ud83c\udfae",
         "accent": "#FF5A1F",
         "accent2": "#FFD23F",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "owala-freesip-insulated-water-bottle",
+      "name": "Owala FreeSip insulated water bottle",
+      "score": 7,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "It is described as a viral water bottle seen everywhere in December 2026 and has stayed a TikTok favorite for years.",
+      "caution": "Long-running staple rather than a new spike, so demand may be steady instead of rising. Prices vary a lot by color and size.",
+      "url": "https://www.amazon.com/s?k=Owala+FreeSip+insulated+water+bottle+24+oz&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Popular Insulated Bottle for Everyday Sipping",
+        "subhead": "A reusable insulated water bottle that's been getting attention on TikTok and across the web, with drinking options designed for on-the-go use.",
+        "bullets": [
+          "Insulated construction for keeping drinks at your preferred temperature",
+          "Reusable design that fits into daily routines at home, work, or the gym",
+          "Flexible drinking options for sipping or using a straw",
+          "Easy to carry, clean, and refill throughout the day"
+        ],
+        "who": "Good for anyone who wants a reusable bottle for everyday hydration, whether commuting, working, exercising, or spending time outdoors. Check the Amazon listing for the current details on size, materials, and care.",
+        "why_trending": "It has been widely shared on TikTok and across the web for a while, and many people have been talking about it as a go-to bottle. Its popularity has kept it in the spotlight.",
+        "faq": [
+          {
+            "q": "Is this bottle insulated?",
+            "a": "Yes, it is an insulated bottle. For specifics on how it performs, check the product details on the Amazon listing."
+          },
+          {
+            "q": "What sizes are available?",
+            "a": "Available sizes and colors can vary, so check the Amazon listing to see the options currently offered."
+          },
+          {
+            "q": "Is it dishwasher safe?",
+            "a": "Care instructions can differ by model and version, so review the cleaning details in the Amazon listing before you buy."
+          }
+        ],
+        "emoji": "\ud83d\udca7",
+        "accent": "#0FA3B1",
+        "accent2": "#F4A261",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "kodak-dock-plus-photo-printer",
+      "name": "Kodak Dock Plus photo printer",
+      "score": 7,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "It ranks among the top TikTok Shop US sellers over the last 30 days, and mini instant photo printers are a featured trend in December 2026 coverage.",
+      "caution": "Check that the Amazon listing is the official Kodak seller, since lookalike printers are common.",
+      "url": "https://www.amazon.com/s?k=Kodak+Dock+Plus+4x6+photo+printer&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Turn your phone photos into prints you can hold",
+        "subhead": "A compact instant photo printer for sharing memories on paper, with details to compare on the Amazon listing.",
+        "bullets": [
+          "Print favorite phone snapshots right at home",
+          "Compact design that fits on a desk or shelf",
+          "Easy setup for quick, casual printing sessions",
+          "Fun for scrapbooks, gifts, and photo walls"
+        ],
+        "who": "Good for anyone who likes having physical photos, such as families, students, crafters, or people who enjoy making memory books. Check the Amazon listing to confirm compatibility with your phone.",
+        "why_trending": "Mini instant photo printers have been getting attention on TikTok Shop and in recent trend coverage. Their simple, hands-on appeal makes them easy to share.",
+        "faq": [
+          {
+            "q": "Do I need a special app to print?",
+            "a": "Most compact photo printers work with a companion app or a direct connection. Check the Amazon listing for the supported setup methods."
+          },
+          {
+            "q": "Is it easy to use for beginners?",
+            "a": "Printers in this category are generally designed for quick, straightforward use. Review the product page and included instructions for step-by-step guidance."
+          },
+          {
+            "q": "What should I check before buying?",
+            "a": "Look at the listing for compatibility, included materials, and product dimensions so you know it fits your needs."
+          }
+        ],
+        "emoji": "\ud83d\udda8\ufe0f",
+        "accent": "#FFC300",
+        "accent2": "#E4002B",
         "cta_text": "Buy now"
       }
     },
@@ -208,6 +292,47 @@
       }
     },
     {
+      "slug": "snofrid-disposable-toilet-brush",
+      "name": "Snofrid disposable toilet brush",
+      "score": 6,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "It is ranked second among TikTok home and cleaning best sellers in a mid-December weekly report, with about 367K units sold.",
+      "caution": "Only seen on TikTok so far. Confirm the seller and the exact product name on Amazon.",
+      "url": "https://www.amazon.com/s?k=Snofrid+disposable+toilet+brush&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A simpler way to handle toilet cleaning",
+        "subhead": "A disposable toilet brush designed for quick, low-fuss bathroom cleanups without a brush to rinse and store.",
+        "bullets": [
+          "Disposable, so there's no brush to rinse or store afterward",
+          "Suited to quick touch-ups between deeper cleans",
+          "Easy to use without handling a dirty brush head",
+          "Check the Amazon listing for full product details"
+        ],
+        "who": "Good for anyone who wants a tidy, no-rinse option for the bathroom, such as busy households, renters, or people who prefer not to keep a traditional brush out. Check the listing to confirm it fits your toilet and routine.",
+        "why_trending": "Disposable cleaning tools have been getting attention in TikTok home-cleaning roundups, as people look for easy routines. Popularity can change, so check the current Amazon listing for details.",
+        "faq": [
+          {
+            "q": "Is this a replacement for a regular toilet brush?",
+            "a": "It's a disposable option some people prefer for quick cleaning. Check the Amazon listing to see how it's designed to be used and whether it suits your needs."
+          },
+          {
+            "q": "Do I need a special holder?",
+            "a": "Product setup varies by listing. Review the Amazon page for included items and any compatibility notes."
+          },
+          {
+            "q": "How do I dispose of it?",
+            "a": "Follow the instructions on the product listing or packaging, and dispose of used items according to your local waste guidelines."
+          }
+        ],
+        "emoji": "\ud83e\uddf9",
+        "accent": "#2BB3A3",
+        "accent2": "#E6F7F5",
+        "cta_text": "Buy now"
+      }
+    },
+    {
       "slug": "hand-crank-rotary-cheese-grater",
       "name": "Hand crank rotary cheese grater",
       "score": 6,
@@ -291,43 +416,43 @@
       }
     },
     {
-      "slug": "kodak-dock-plus-4x6-photo-printer",
-      "name": "Kodak Dock Plus 4x6 photo printer",
+      "slug": "bluetooth-instant-photo-printer-4x6",
+      "name": "Bluetooth instant photo printer 4x6",
       "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "This portable Kodak photo printer appeared in the TikTok Shop US top-seller ranking for the 30 days to December 18, with about 32,000 units sold.",
-      "caution": "Brand-name electronics can have competing sellers and price swings; confirm the official Amazon listing.",
-      "url": "https://www.amazon.com/s?k=Kodak+Dock+Plus+photo+printer&tag=finditfirst0b-20",
+      "why": "A 30-day TikTok Shop US ranking listed a 4x6 dock photo printer among the top sellers at about $4.64M estimated revenue.",
+      "caution": "The ranked listing is a specific brand; search for generic 4x6 Bluetooth photo printers instead.",
+      "url": "https://www.amazon.com/s?k=4x6+photo+printer+bluetooth+dock&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Turn your phone snapshots into real prints",
-        "subhead": "A compact photo printer for sharing memories you can hold, without a trip to the drugstore.",
+        "headline": "Turn your phone photos into prints in seconds",
+        "subhead": "A compact Bluetooth dock printer designed for printing 4x6 photos straight from your phone.",
         "bullets": [
-          "Print favorite phone photos at home",
-          "Compact enough to take along",
-          "Simple setup for everyday printing",
-          "A fun way to share physical snapshots"
+          "Sends photos from your phone over Bluetooth",
+          "Compact dock design that fits on a desk or shelf",
+          "Prints standard 4x6 photos for albums, frames, or gifts",
+          "Simple setup for quick, spur-of-the-moment prints"
         ],
-        "who": "Good for anyone who likes printed photos, such as families, scrapbookers, gift-givers, or people who want a fun creative hobby. Check the Amazon listing to confirm it works with your phone and what's included.",
-        "why_trending": "It has been getting attention on TikTok Shop as shoppers share printing projects and instant-photo keepsakes. Its popularity reflects a broader interest in physical photos.",
+        "who": "Great for families, scrapbookers, and anyone who likes having printed memories on hand. Check the Amazon listing for compatibility and full details.",
+        "why_trending": "Short-form video creators have been showing it off, and it has been a popular pick on TikTok Shop in the US. Its appeal is the fun of printing photos instantly without a computer.",
         "faq": [
           {
-            "q": "Does it work with my phone?",
-            "a": "Compatibility depends on your phone's operating system and app support. Check the Amazon listing for supported devices before you buy."
+            "q": "What size photos does it print?",
+            "a": "It is designed for 4x6 photos. Check the Amazon listing for full details on paper and compatibility."
           },
           {
-            "q": "What's in the box?",
-            "a": "Included accessories can vary, so review the product details on the Amazon listing for the full list."
+            "q": "How do I connect it?",
+            "a": "It connects to your phone over Bluetooth. The product listing has setup steps and supported devices."
           },
           {
-            "q": "Is it good for gifts?",
-            "a": "Many people like photo printers as gifts for family or friends who enjoy keepsakes. Confirm the details on the listing to make sure it suits your plans."
+            "q": "Is it a good gift?",
+            "a": "Many people buy photo printers as gifts for friends, family, or themselves. Confirm what's included in the listing before you buy."
           }
         ],
-        "emoji": "\ud83d\udda8\ufe0f",
-        "accent": "#FFB300",
-        "accent2": "#C8102E",
+        "emoji": "\ud83d\udcf8",
+        "accent": "#FF6B6B",
+        "accent2": "#FFD166",
         "cta_text": "Buy now"
       }
     },
@@ -370,48 +495,6 @@
         "emoji": "\ud83d\udecf\ufe0f",
         "accent": "#C9A227",
         "accent2": "#F5EEE3",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "interactive-cat-and-dog-teaser-toy",
-      "name": "Interactive cat and dog teaser toy",
-      "score": 6,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "An interactive cat and dog teaser toy ranks among the top TikTok Shop products this week, with about 120,000 units sold.",
-      "caution": "Sales figures come from third-party trackers of TikTok Shop, not Amazon. Confirm Amazon availability and check battery or small-part safety notes.",
-      "url": "https://www.amazon.com/s?k=interactive+cat+teaser+toy&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Playful Teaser Toy for Cats and Dogs",
-        "subhead": "An interactive toy designed to get your pet chasing, pouncing, and playing alongside you.",
-        "bullets": [
-          "Encourages interactive play between you and your pet",
-          "Built around a teasing motion that sparks natural chase instincts",
-          "A simple way to add variety to everyday playtime",
-          "Suited to cats and dogs, so it can work for multi-pet homes"
-        ],
-        "who": "Great for pet owners who want an easy, hands-on toy for playtime with a cat or dog. It's a good fit if you enjoy interactive games more than toys that work on their own.",
-        "why_trending": "This toy has been popular on TikTok Shop, with pet owners sharing how easily it gets their pets engaged. Its hands-on, play-along style has helped it stand out in the pet toy category.",
-        "faq": [
-          {
-            "q": "Is this toy designed for both cats and dogs?",
-            "a": "It's marketed for both cats and dogs. Check the Amazon listing for full details on recommended use and which pets it suits best."
-          },
-          {
-            "q": "Does it need batteries or charging?",
-            "a": "Power requirements vary by product. Check the Amazon listing to see how it works and what's included."
-          },
-          {
-            "q": "Should I supervise my pet while using it?",
-            "a": "As with any pet toy, it's a good idea to supervise play. The Amazon listing includes product care and usage information."
-          }
-        ],
-        "emoji": "\ud83d\udc3e",
-        "accent": "#FF7A59",
-        "accent2": "#FFD166",
         "cta_text": "Buy now"
       }
     },
@@ -542,128 +625,43 @@
       }
     },
     {
-      "slug": "interactive-dog-flying-saucer-toy",
-      "name": "Interactive dog flying saucer toy",
-      "score": 6,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "A three-piece dog flying saucer ball set has sold well as a new TikTok Shop product, and a separate interactive cat and dog teaser toy also appears in a TikTok best-seller list.",
-      "caution": "Two related pet toys come from different lists, so check which listing is actually moving on Amazon.",
-      "url": "https://www.amazon.com/s?k=interactive+dog+flying+saucer+ball+toy&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Playful Flying Saucer Toy for Active Dogs",
-        "subhead": "This interactive dog toy is designed for fetch, tug, and chase games that keep your pup engaged.",
-        "bullets": [
-          "Built for playtime games like fetch and chase",
-          "Shaped to be easy for dogs to grab and carry",
-          "A fun option for solo play or games with you",
-          "Simple, friendly design that's easy to add to your routine"
-        ],
-        "who": "Good for dog owners who want an engaging toy for outdoor play or indoor games. It suits energetic dogs that enjoy chasing and carrying toys.",
-        "why_trending": "This style of interactive dog toy has been getting attention on TikTok Shop and other online marketplaces. Pet owners are sharing playtime videos that show how dogs respond to it.",
-        "faq": [
-          {
-            "q": "Is this toy right for every dog?",
-            "a": "Every dog is different, so it's best to watch your pet during play. Check the Amazon listing for size guidance and recommended uses."
-          },
-          {
-            "q": "Can I use it for both fetch and solo play?",
-            "a": "Many owners use interactive toys for both. Review the product details on Amazon to see the intended uses and care instructions."
-          },
-          {
-            "q": "How do I know if it fits my needs?",
-            "a": "The Amazon listing includes full product details, photos, and specifications. Compare those with your dog's play style before you buy."
-          }
-        ],
-        "emoji": "\ud83d\udef8",
-        "accent": "#FF6B35",
-        "accent2": "#2EC4B6",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "disposable-toilet-brush",
-      "name": "Disposable toilet brush",
+      "slug": "interactive-cat-and-dog-teaser-toy",
+      "name": "Interactive cat and dog teaser toy",
       "score": 5,
       "sources": [
-        "TikTok",
-        "Web"
+        "TikTok"
       ],
-      "why": "A Snofrid disposable toilet brush was listed among the top five TikTok Shop products by units sold this week.",
-      "caution": "",
-      "url": "https://www.amazon.com/s?k=disposable+toilet+brush&tag=finditfirst0b-20",
+      "why": "It shows up among TikTok best sellers in a December 2026 weekly list, with about 120K units sold.",
+      "caution": "Only seen on TikTok so far. Check the brand name on Amazon.",
+      "url": "https://www.amazon.com/s?k=interactive+cat+and+dog+teaser+toy&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A simpler way to clean the toilet bowl",
-        "subhead": "A disposable toilet brush designed to keep cleaning quick, tidy, and hands-off.",
+        "headline": "A Playful Teaser Toy for Cats and Dogs",
+        "subhead": "An interactive toy designed to get your pet chasing, pouncing, and playing alongside you.",
         "bullets": [
-          "Disposable heads mean no rinsing or storing a dirty brush",
-          "Compact design that fits neatly beside most toilets",
-          "Simple, no-fuss cleaning for everyday bathroom upkeep",
-          "Easy to toss after use, so the holder stays cleaner"
+          "Encourages interactive play between you and your pet",
+          "Built around a teasing motion that sparks natural chase instincts",
+          "A simple way to add variety to everyday playtime",
+          "Suited to cats and dogs, so it can work for multi-pet homes"
         ],
-        "who": "Good for anyone who wants a quick, low-effort way to clean the toilet, including busy households, renters, and guests' bathrooms. Check the Amazon listing for details on size, materials, and compatibility.",
-        "why_trending": "This type of brush has been appearing on TikTok Shop trend lists and weekly shopping roundups as people look for simpler cleaning tools. Interest seems to come from its convenience rather than any single feature.",
+        "who": "Great for pet owners who want an easy, hands-on toy for playtime with a cat or dog. It's a good fit if you enjoy interactive games more than toys that work on their own.",
+        "why_trending": "This toy has been popular on TikTok Shop, with pet owners sharing how easily it gets their pets engaged. Its hands-on, play-along style has helped it stand out in the pet toy category.",
         "faq": [
           {
-            "q": "Do I need to touch the brush after cleaning?",
-            "a": "That's the main appeal of disposable designs: you can remove the used head and dispose of it without rinsing the brush by hand. Check the listing for the exact removal method."
+            "q": "Is this toy designed for both cats and dogs?",
+            "a": "It's marketed for both cats and dogs. Check the Amazon listing for full details on recommended use and which pets it suits best."
           },
           {
-            "q": "Will it fit my toilet holder?",
-            "a": "Holder designs vary, so check the product photos and description on the Amazon listing for dimensions and what the holder is meant to work with."
+            "q": "Does it need batteries or charging?",
+            "a": "Power requirements vary by product. Check the Amazon listing to see how it works and what's included."
           },
           {
-            "q": "Can I use it with any toilet cleaner?",
-            "a": "Many people use disposable brushes with their usual bowl cleaner. For compatibility with specific cleaners, follow the manufacturer's guidance on the product page."
+            "q": "Should I supervise my pet while using it?",
+            "a": "As with any pet toy, it's a good idea to supervise play. The Amazon listing includes product care and usage information."
           }
         ],
-        "emoji": "\ud83e\uddf9",
-        "accent": "#2A9D8F",
-        "accent2": "#E9F5F3",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "cordless-shiatsu-neck-and-back-massager",
-      "name": "Cordless shiatsu neck and back massager",
-      "score": 5,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "A Cotsoco shiatsu neck and back massager was listed with about 15K units sold on TikTok Shop.",
-      "caution": "Avoid pain-relief or medical claims; these are commonly flagged categories.",
-      "url": "https://www.amazon.com/s?k=cordless+shiatsu+neck+back+massager&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Cordless Shiatsu Massager for Neck and Back",
-        "subhead": "A portable, cord-free option for kneading-style massage wherever you like to sit or unwind.",
-        "bullets": [
-          "Cordless design for use at home, at the desk, or on the go",
-          "Shiatsu-style kneading motion aimed at the neck and back",
-          "Compact and easy to store when it's not in use",
-          "Simple controls so you can start a session in seconds"
-        ],
-        "who": "Good for anyone who likes a kneading-style massage and wants something portable, from people working at a desk to anyone who enjoys winding down on the couch. It's a general-purpose massage tool, not a medical device.",
-        "why_trending": "Cordless shiatsu massagers have been getting attention on TikTok Shop and in web searches as shoppers look for easy, portable ways to add a massage to their routine.",
-        "faq": [
-          {
-            "q": "Is this a cordless massager?",
-            "a": "Yes, it's designed to be used without a power cord. Check the Amazon listing for battery type, run time, and charging details."
-          },
-          {
-            "q": "Can I use it on my back as well as my neck?",
-            "a": "The product is marketed for both the neck and back. Check the listing for the full list of recommended areas and how to position it."
-          },
-          {
-            "q": "Is it a substitute for medical care?",
-            "a": "No. It's a consumer massage tool for general relaxation. If you have a health concern, talk to a qualified healthcare professional first."
-          }
-        ],
-        "emoji": "\ud83d\udc86",
-        "accent": "#14B8A6",
-        "accent2": "#F59E0B",
+        "emoji": "\ud83d\udc3e",
+        "accent": "#FF7A59",
+        "accent2": "#FFD166",
         "cta_text": "Buy now"
       }
     }
