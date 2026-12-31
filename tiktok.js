@@ -84,7 +84,10 @@
       '<a href="' + root + '"' + (page === "home" ? ' class="on"' : "") + ">🛍️ Shop</a>" +
       '<a href="' + root + 'videos/"' + (page === "videos" ? ' class="on"' : "") + '><span class="dot"></span>Videos</a>');
     nav.setAttribute("aria-label", "Sections");
-    wrap.insertBefore(nav, wrap.firstChild);
+    // The business name comes first: on the home page the tabs sit under the headline.
+    var intro = page === "home" && wrap.querySelector("h1 + p.s");
+    if (intro) { nav.style.margin = "0 0 26px"; intro.style.marginBottom = "14px"; }
+    wrap.insertBefore(nav, intro ? intro.nextSibling : wrap.firstChild);
   }
 
   function load() {
