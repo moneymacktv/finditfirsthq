@@ -1,4 +1,4 @@
-import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError, steps, tiktokLink } from "./lib.js?v=5";
+import { DESIGNS, REPO, designName, esc, slugify, isReserved, buyLink, render, github, stampNew, SignInError, AccessError, ChangedError, steps, tiktokLink } from "./lib.js?v=6";
 
 const app = document.getElementById("app"), sheet = document.getElementById("sheet"), toastEl = document.getElementById("toast");
 const SITE = new URL("../", location.href).href;
@@ -19,7 +19,7 @@ const store = {
 };
 const DEFAULT_DESIGN = "neonlight";
 let gh = github(store.get(KEY)), products = [], picks = [], chosen = new Set(), tab = "picks", templates = {}, cur = null, live = null;
-let tiktokOn = false, openNext = "", viewing = null, loadedAt = 0;
+let tiktokOn = false, paused = false, openNext = "", viewing = null, loadedAt = 0;
 const pageLive = new Map();
 const $ = (s, r = document) => r.querySelector(s);
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -44,7 +44,7 @@ async function home(reload = true) {
     app.innerHTML = `<div class="top"><h1>Find It First</h1><p>Pick a product, then watch it launch.</p></div><div class="load">Loading your products…</div>`;
     try {
       const [list] = await Promise.all([gh.load(), loadTemplates()]);
-      ({ products, picks, tiktok: tiktokOn } = list); loadedAt = Date.now();
+      ({ products, picks, tiktok: tiktokOn, paused } = list); loadedAt = Date.now();
     } catch (e) {
       if (e instanceof SignInError) { store.del(KEY); gh = github(null); keyProblem = e.message; return home(); }
       $(".load").innerHTML = `<p>${esc(e.message)}</p><button class="btn" id="again">Try again</button>`;
@@ -85,13 +85,21 @@ function picksHtml(draftNew) {
     || `<li class="row">No new picks right now. Your Trend Shop adds more after its next scan.</li>`}</ul>
     <div class="stack"><button class="btn alt" id="add">${draftNew ? "Finish your own product" : "Add my own product"}</button></div>`;
 }
-const stepsOf = (p) => steps(p, { tiktok: tiktokOn, pageLive: pageLive.get(p.slug) !== false });
-const NEXT = { page: "Going live now", video: "Making the video", ok: "Watch the video and OK it", tiktok: "Going out on TikTok in the morning", site: "Adding the video to your website" };
+const stepsOf = (p) => steps(p, { tiktok: tiktokOn, paused, pageLive: pageLive.get(p.slug) !== false });
+const soon = (l) => new Date(l.post_at) - Date.now() < 60000;
+/** "today at 6 PM", in this phone's own time. */
+function dayTime(iso) {
+  const t = new Date(iso), day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()), n = Math.round((day(t) - day(new Date())) / 864e5);
+  const d = n === 0 ? "today" : n === 1 ? "tomorrow" : t.toLocaleDateString("en-US", n > 0 && n < 7 ? { weekday: "long" } : { weekday: "long", month: "short", day: "numeric" });
+  return `${d} at ${t.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(":00", "")}`;
+}
+const NEXT = { page: "Going live now", video: "Making the video", ok: "Watch the video and OK it", tiktok: "Going out on TikTok", site: "Adding the video to your website" };
 function nextUp(p) {
   const s = stepsOf(p), n = s.find((x) => x.state === "you") || s.find((x) => x.state === "now");
   if (!n) return { text: "Launched everywhere", you: false };
   if (n.state === "you" && n.id === "video") return { text: p.launch?.video === "stuck" ? "Needs your help" : "No video yet", you: p.launch?.video === "stuck" };
-  if (n.state === "you" && n.id === "tiktok") return { text: "Ready to post on TikTok", you: true };
+  if (n.state === "you" && n.id === "tiktok") return { text: !tiktokOn ? "Ready to post on TikTok" : p.launch?.post_at ? "Paused until your TikTok profile is ready" : "Pick when to post it", you: true };
+  if (n.id === "tiktok" && p.launch?.video === "approved" && !soon(p.launch)) return { text: `Posts ${dayTime(p.launch.post_at)}`, you: false };
   return { text: n.id === "video" && p.launch?.video === "queued" ? "Video is in line" : NEXT[n.id], you: n.state === "you" };
 }
 function siteHtml() {
@@ -101,11 +109,12 @@ function siteHtml() {
 }
 
 // ---------- one product's launch ----------
+const POST = `<button class="btn" data-a="now">Post it now</button><button class="btn alt" data-a="time">Pick a time</button>`;
 function launch(p) {
   viewing = p; cur = null;
   app.classList.remove("hasbar");
   const l = p.launch || {}, v = l.video || "none", s = stepsOf(p), page = SITE + p.slug + "/", clip = l.file ? new URL(l.file, SITE).href : "";
-  const note = l.note ? `<p>${esc(l.note)}</p>` : "", showClip = clip && (v === "ready" || v === "approved");
+  const note = l.note ? `<p>${esc(l.note)}</p>` : "", showClip = clip && ["ready", "approved", "posting"].includes(v);
   const player = showClip ? `<video class="clip" src="${esc(clip)}#t=0.1" controls playsinline preload="metadata"></video>` : "";
   const caption = l.caption ? `<p class="cap">${esc(l.caption)}</p>` : "";
   const body = {
@@ -115,10 +124,11 @@ function launch(p) {
       : v === "stuck" ? `${note || "<p>Claude left a question in your project chat.</p>"}<div class="acts"><button class="btn" data-a="queue">Try again</button></div>`
       : v === "queued" ? (note || `<p>In line. Claude makes videos each evening${p.hasPhoto ? "." : ". Add a photo of the item before then and he'll hold the right one."}</p>`) + (!p.hasPhoto && p.readable ? `<div class="acts"><button class="btn alt" data-a="photo">Add a photo</button></div>` : "")
       : v === "making" ? (note || `<p>Being made now. It shows up here when it's ready.</p>`) : "",
-    ok: v === "ready" ? `${note}${player}${caption}<div class="acts one"><button class="btn" data-a="approve">${tiktokOn ? "Approve: post it in the morning" : "Looks good"}</button><button class="btn alt" data-a="caption">Edit the caption</button><button class="btn alt" data-a="change">Change the video</button></div>` : "",
+    ok: v === "ready" ? `${note}${player}${caption}<div class="acts one">${tiktokOn ? POST : `<button class="btn" data-a="approve">Looks good</button>`}<button class="btn alt" data-a="caption">Edit the caption</button><button class="btn alt" data-a="change">Change the video</button></div>` : "",
     tiktok: v === "posted" ? `<div class="acts"><a class="btn alt" href="${esc(l.tiktok || "https://www.tiktok.com/@finditfirsthq")}" target="_blank" rel="noopener">Watch on TikTok</a></div>`
-      : v !== "approved" ? "" : `${tiktokOn ? note || `<p>Goes out at 9 in the morning, Pacific time.</p>` : `<p>Automatic posting isn't connected yet, so this one is yours to post. Turn on TikTok's AI-generated and paid promotion labels.</p>`}${player}${caption}
-        <div class="acts one">${tiktokOn ? `<button class="btn alt" data-a="hold">Don't post it</button>` : `<button class="btn" data-a="share">Send video to TikTok</button><button class="btn alt" data-a="copy">Copy the caption</button>`}<button class="btn alt" data-a="posted">I posted it</button></div>`,
+      : v === "posting" ? `<p>On its way to TikTok now. The link shows up here in a minute or two.</p>${player}${caption}`
+      : v !== "approved" ? "" : `${tiktokOn ? note + `<p>${!l.post_at ? "When should it go on TikTok?" : paused ? `You paused posting until your TikTok profile is right. When it is, tap the button and this posts ${soon(l) ? "right away" : dayTime(l.post_at)}.` : soon(l) ? "Posting in a minute or two." : `Posts ${dayTime(l.post_at)}.`}</p>` : `<p>Automatic posting isn't connected yet, so this one is yours to post. Turn on TikTok's AI-generated and paid promotion labels.</p>`}${player}${caption}
+        <div class="acts one">${tiktokOn ? `${paused && l.post_at ? `<button class="btn" data-a="resume">My TikTok profile is ready</button>` : ""}${l.post_at && !paused && soon(l) ? `<button class="btn alt" data-a="time">Change the time</button>` : l.post_at ? POST.replace("Pick a time", "Change the time").replace('"btn"', '"btn alt"') : POST}<button class="btn alt" data-a="hold">Don't post it</button>` : `<button class="btn" data-a="share">Send video to TikTok</button><button class="btn alt" data-a="copy">Copy the caption</button>`}<button class="btn alt" data-a="posted">I posted it</button></div>`,
     site: p.onVideos ? `<div class="acts"><a class="btn alt" href="${esc(SITE)}videos/" target="_blank" rel="noopener">Open Videos tab</a></div>` : v === "posted" ? `<p>Claude adds it at the next check.</p>` : "",
   };
   const n = s.filter((x) => x.state === "done").length, word = { done: "Done", now: "Happening now", you: "Your turn", wait: "Not yet" };
@@ -141,17 +151,22 @@ function move(p, { title, text, button, field = "", change, message }) {
   const s = openSheet(`<h2>${title}</h2><p>${text}</p>${field}<p class="err" role="alert"></p><div class="stack"><button class="btn" id="ok">${button}</button><button class="btn alt" data-close>Not now</button></div>`);
   $("#ok", s).onclick = () => {
     let next; try { next = change(s); } catch (e) { $(".err", s).textContent = e.message; return; }
-    run(s, "Saving…", async () => { await gh.setLaunch(p, next.set, message, next.link); openNext = p.slug; tab = "site"; }, "Saved.");
+    run(s, "Saving…", async () => { await gh.setLaunch(p, next.set, message, next.link, next.top); openNext = p.slug; tab = "site"; }, "Saved.");
   };
 }
+const local = (t) => new Date(t - t.getTimezoneOffset() * 6e4).toISOString().slice(0, 16);
+/** Your OK for exactly this video and caption, with the time it goes out. */
+const approve = (p, t) => ({ set: { video: "approved", note: "", approved_file: p.launch.file, approved_caption: p.launch.caption || "", post_at: t.toISOString().slice(0, 19) + "Z" } });
 const ACTIONS = {
   edit: (p) => edit(p),
   photo: (p) => { edit(p); photo(); },
   queue: (p) => move(p, { title: "Make the video?", text: "It joins the line, and Claude makes it in the evening. You see it before it's posted.", button: "Make the video", change: () => ({ set: { video: "queued", note: "" } }), message: `Queue video for ${p.name} from phone` }),
-  approve: (p) => move(p, tiktokOn
-    ? { title: "Post this to TikTok?", text: "It goes out on @finditfirsthq at 9 in the morning, Pacific time, with this caption and the AI-generated label. Then it's added to your website.", button: "Yes, post it", change: () => ({ set: { video: "approved", note: "", approved_file: p.launch.file, approved_caption: p.launch.caption || "" } }), message: `Approve ${p.name} video from phone` }
-    : { title: "Happy with this video?", text: "Next you post it on TikTok from your phone.", button: "Yes, it's good", change: () => ({ set: { video: "approved", note: "" } }), message: `Approve ${p.name} video from phone` }),
-  hold: (p) => move(p, { title: "Stop this post?", text: "The video goes back to waiting for your OK.", button: "Don't post it", change: () => ({ set: { video: "ready", note: "" } }), message: `Hold ${p.name} video from phone` }),
+  approve: (p) => move(p, { title: "Happy with this video?", text: "Next you post it on TikTok from your phone.", button: "Yes, it's good", change: () => ({ set: { video: "approved", note: "" } }), message: `Approve ${p.name} video from phone` }),
+  now: (p) => move(p, { title: "Post this to TikTok now?", text: `It goes out on @finditfirsthq ${paused ? "as soon as you say your TikTok profile is ready" : "in a minute or two"}, with this caption and the AI-generated label. Then it's added to your website. Once it's out, it can't be stopped from here.`, button: "Yes, post it now", change: () => approve(p, new Date()), message: `Approve ${p.name} video from phone` }),
+  time: (p, l) => move(p, { title: "When should it post?", text: "Any day, any time. It goes out on @finditfirsthq with this caption and the AI-generated label, then it's added to your website.", button: "Save the time", field: `<label>Day and time<input id="when" type="datetime-local" value="${local(l.post_at && !soon(l) ? new Date(l.post_at) : new Date(Math.ceil((Date.now() + 9e5) / 36e5) * 36e5))}"></label>`,
+    change: (s) => { const t = new Date($("#when", s).value); if (isNaN(t)) throw new Error("Pick a day and time first."); if (t < Date.now()) throw new Error("That time has passed. Pick a later one."); if (t > Date.now() + 60 * 864e5) throw new Error("Pick a day within the next two months."); return approve(p, t); }, message: `Schedule ${p.name} video from phone` }),
+  resume: (p, l) => move(p, { title: "Is your TikTok profile right?", text: `Posting turns back on, and this video posts ${soon(l) ? "right away" : dayTime(l.post_at)}. So does anything else you've approved with a time.`, button: "Yes, start posting", change: () => ({ set: {}, top: { paused: false } }), message: `Start posting again: TikTok profile is ready (${p.name}) from phone` }),
+  hold: (p) => move(p, { title: "Stop this post?", text: "The video goes back to waiting for your OK.", button: "Don't post it", change: () => ({ set: { video: "ready", note: "", post_at: undefined } }), message: `Hold ${p.name} video from phone` }),
   change: (p) => move(p, { title: "What should change in the video?", text: "Say it in your own words. Claude makes a new version in the evening, which uses another HeyGen video.", button: "Send", field: `<label>Your change<textarea id="c" rows="4" maxlength="600"></textarea></label>`,
     change: (s) => { const t = $("#c", s).value.trim(); if (!t) throw new Error("Write what you want changed."); return { set: { video: "queued", change: t, note: "" } }; }, message: `Ask for a change to ${p.name} video from phone` }),
   caption: (p, l) => move(p, { title: "Edit the caption", text: "This is the text under your TikTok. The video stays the same.", button: "Save caption", field: `<label>Caption<textarea id="cap" rows="7" maxlength="2000">${esc(l.caption || "")}</textarea></label>`,

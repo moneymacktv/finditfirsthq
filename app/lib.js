@@ -108,7 +108,8 @@ export const dropCard = (html, slug) => stampDate(html.replace(cardRe(slug), "")
   .replace(GRID + "</div>", GRID + "<p>First picks coming soon.</p></div>");
 
 // ---------- launches: where each product is on its way to TikTok ----------
-// Saved in app/launches.json: {tiktok: true once posting is connected, launches: {slug: {name, video, script, caption, file, note, change, tiktok, ...}}}
+// Saved in app/launches.json: {tiktok: true once posting is connected, paused: true while nothing may go out, launches: {slug: {name, video, script, caption, file, note, change, post_at, tiktok, ...}}}
+// post_at is when an approved video goes on TikTok. launch_post.py on the server posts it then, and marks it "posting" while it does.
 // video: queued > making > ready > approved > posted. "stuck" means Claude needs something and says so in note.
 export const LAUNCHES = "app/launches.json", VIDEOS = "videos.json";
 const noLaunches = () => ({ tiktok: false, launches: {} });
@@ -123,14 +124,14 @@ export function tiktokLink(input) {
   return { url: "https://" + u.hostname.toLowerCase() + (full ? full[0] : u.pathname), full: !!full };
 }
 /** The six steps every product goes through. state: done, now (moving by itself), you (needs a tap), wait. */
-export function steps(p, { tiktok = false, pageLive = true } = {}) {
-  const l = p.launch || {}, v = l.video || "none", made = ["ready", "approved", "posted"].includes(v), ok = ["approved", "posted"].includes(v), posted = v === "posted";
+export function steps(p, { tiktok = false, paused = false, pageLive = true } = {}) {
+  const l = p.launch || {}, v = l.video || "none", ok = ["approved", "posting", "posted"].includes(v), made = ok || v === "ready", posted = v === "posted";
   return [
     { id: "pick", title: "Picked", state: "done" },
     { id: "page", title: "Page on your website", state: pageLive ? "done" : "now" },
     { id: "video", title: "Video made", state: made ? "done" : v === "none" || v === "stuck" ? "you" : "now" },
     { id: "ok", title: "Your OK", state: ok ? "done" : made ? "you" : "wait" },
-    { id: "tiktok", title: "Posted on TikTok", state: posted ? "done" : v === "approved" ? (tiktok ? "now" : "you") : "wait" },
+    { id: "tiktok", title: "Posted on TikTok", state: posted ? "done" : v === "posting" ? "now" : v === "approved" ? (tiktok && l.post_at && !paused ? "now" : "you") : "wait" },
     { id: "site", title: "Video on your website", state: p.onVideos ? "done" : posted ? "now" : "wait" },
   ];
 }
@@ -188,7 +189,7 @@ export function github(token) {
       const onSite = new Set(products.map((p) => p.slug));
       const picks = (await picksP).filter((x) => x && /^[a-z0-9-]{1,60}$/.test(x.slug) && !isReserved(x.slug) && !onSite.has(x.slug) && !h.files.has(x.slug + "/index.html")
         && x.copy && Array.isArray(x.copy.bullets) && Array.isArray(x.copy.faq) && /^https:\/\/www\.amazon\.com\//.test(x.url));
-      return { products, picks, tiktok: !!state.tiktok };
+      return { products, picks, tiktok: !!state.tiktok, paused: !!state.paused };
     },
     /** Saving an unattached blob proves the key can write, without changing the site. */
     canPublish: () => api("git/blobs", "POST", { content: "Find It First app key check", encoding: "utf-8" }),
@@ -232,11 +233,12 @@ export function github(token) {
       });
     },
     /** Moves one product along. link, when given, also puts its TikTok on the website's Videos tab. */
-    setLaunch(p, change, message, link) {
+    setLaunch(p, change, message, link, top) {
       return this.commit(async (h) => {
         const state = await readLaunches(h), was = state.launches[p.slug] || {};
         if ((was.video || "none") !== (p.launch?.video || "none") || (was.file || "") !== (p.launch?.file || "")) throw new ChangedError("This launch moved along since you opened it.");
         state.launches[p.slug] = { name: p.name, added: new Date().toISOString(), ...was, ...change, updated: new Date().toISOString() };
+        if (top) Object.assign(state, top);
         const tree = [text(LAUNCHES, state)];
         if (link) {
           const list = await readJson(h, VIDEOS, []);
