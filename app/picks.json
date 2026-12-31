@@ -1,48 +1,6 @@
 {
-  "updated": "2026-12-30T10:07:12",
+  "updated": "2026-12-30T16:07:39",
   "picks": [
-    {
-      "slug": "pressurized-handheld-steam-cleaner",
-      "name": "Pressurized handheld steam cleaner",
-      "score": 8,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "It ranks as the top home and cleaning seller on a recent TikTok Shop best-seller list and sits among the five best-selling TikTok Shop products by units that week.",
-      "caution": "No Amazon ASIN, since Amazon's Movers & Shakers pages have been empty since spring 2026, so verify the listing on Amazon. Unit counts are third-party estimates.",
-      "url": "https://www.amazon.com/s?k=pressurized+handheld+steam+cleaner&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Loosen Grime With Steam",
-        "subhead": "A handheld steam cleaner for the corners and edges that a sponge can't get into.",
-        "bullets": [
-          "Uses hot steam to loosen stuck-on mess",
-          "Gets into grout, corners and around taps",
-          "Handheld, so it's easy to move from room to room",
-          "Satisfying before-and-after results"
-        ],
-        "who": "Good for people who like a proper deep clean in the kitchen or bathroom. Steam is hot, so it's a tool for adults and not for kids.",
-        "why_trending": "A pressurized handheld steam cleaner ranked among the top TikTok Shop products by units sold in December.",
-        "faq": [
-          {
-            "q": "What surfaces can I use it on?",
-            "a": "It depends on the surface and the model. Follow the listing's guidance and test a hidden spot first."
-          },
-          {
-            "q": "Is it safe?",
-            "a": "Steam can burn. Read the safety instructions and keep it away from children and pets."
-          },
-          {
-            "q": "Does it come with attachments?",
-            "a": "Many do, but sets differ. The listing shows what's in the box."
-          }
-        ],
-        "emoji": "\u2668\ufe0f",
-        "accent": "#32DCC2",
-        "accent2": "#7C4DFF",
-        "cta_text": "Buy now"
-      }
-    },
     {
       "slug": "nex-playground-active-play-system",
       "name": "Nex Playground active play system",
@@ -86,56 +44,15 @@
       }
     },
     {
-      "slug": "hand-crank-rotary-cheese-grater",
-      "name": "Hand crank rotary cheese grater",
+      "slug": "bamboo-mattress-topper-with-fitted-sheet",
+      "name": "Bamboo mattress topper with fitted sheet",
       "score": 7,
       "sources": [
         "TikTok"
       ],
-      "why": "A December 2026 weekly TikTok Shop report named it the top seller by units, and kitchen gadgets also appear on Amazon's Movers & Shakers snapshots.",
-      "caution": "Single-source trend; check the current TikTok Shop ranking before adding it.",
-      "url": "https://www.amazon.com/s?k=hand+crank+rotary+cheese+grater&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Fresh Grated Cheese With a Few Turns",
-        "subhead": "A hand crank rotary grater that shreds cheese while your fingers stay clear of the blades.",
-        "bullets": [
-          "Turn the handle and cheese falls straight into the bowl",
-          "Keeps your hands away from the grating surface",
-          "No cord, so it works anywhere on the counter",
-          "Handy for taco night, pasta and pizza"
-        ],
-        "who": "Good for home cooks who grate a lot of cheese and are tired of the flat box grater. It also makes a practical kitchen gift.",
-        "why_trending": "A hand crank rotary cheese grater was named the top TikTok Shop product by units sold in a mid-December weekly ranking.",
-        "faq": [
-          {
-            "q": "Can it grate more than cheese?",
-            "a": "Many rotary graters also handle nuts or firm vegetables, but it depends on the model. Check the listing for what each drum is made for."
-          },
-          {
-            "q": "Is it easy to clean?",
-            "a": "Most come apart for washing. Look at the listing to see which parts are dishwasher safe."
-          },
-          {
-            "q": "How does it stay in place?",
-            "a": "Many countertop models use a suction base, while handheld ones don't need one. The listing will show which type you're getting."
-          }
-        ],
-        "emoji": "\ud83e\uddc0",
-        "accent": "#FFC93C",
-        "accent2": "#FF7A59",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "bamboo-mattress-topper-with-fitted-sheet",
-      "name": "Bamboo mattress topper with fitted sheet",
-      "score": 6,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "A 30-day TikTok Shop US ranking put it among the top sellers at about 123,818 units and $4.23M estimated revenue.",
-      "caution": "Bulky item with high return risk; check the current ranking before promoting.",
-      "url": "https://www.amazon.com/s?k=bamboo+mattress+topper+with+fitted+sheet&tag=finditfirst0b-20",
+      "why": "TikTok Shop sales estimates for the 30 days to December 18 put this topper near the top of the US seller list, with about 124,000 units sold.",
+      "caution": "Sales figures are third-party estimates from TokConnect, and I found no Amazon listing data to confirm the trend.",
+      "url": "https://www.amazon.com/s?k=bamboo+mattress+topper+fitted+sheet&tag=finditfirst0b-20",
       "copy": {
         "headline": "A Cozier Night's Sleep Starts With the Bed",
         "subhead": "A bamboo mattress topper with a fitted sheet is a simple way to refresh the feel of your bed without buying a new mattress.",
@@ -168,84 +85,84 @@
       }
     },
     {
-      "slug": "bluetooth-instant-photo-printer-4x6",
-      "name": "Bluetooth instant photo printer 4x6",
-      "score": 6,
+      "slug": "handheld-pressurized-steam-cleaner",
+      "name": "Handheld pressurized steam cleaner",
+      "score": 7,
       "sources": [
         "TikTok"
       ],
-      "why": "A 30-day TikTok Shop US ranking listed a 4x6 dock photo printer among the top sellers at about $4.64M estimated revenue.",
-      "caution": "The ranked listing is a specific brand; search for generic 4x6 Bluetooth photo printers instead.",
-      "url": "https://www.amazon.com/s?k=4x6+photo+printer+bluetooth+dock&tag=finditfirst0b-20",
+      "why": "A December 2026 TikTok Shop report listed it at the top of its home and cleaning category with about 376K units sold.",
+      "caution": "Single-source trend; confirm the seller and listing before promoting.",
+      "url": "https://www.amazon.com/s?k=handheld+pressurized+steam+cleaner&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Turn your phone photos into prints in seconds",
-        "subhead": "A compact Bluetooth dock printer designed for printing 4x6 photos straight from your phone.",
+        "headline": "A Handheld Steam Cleaner for Quick Home Touch-Ups",
+        "subhead": "A compact, pressurized steam tool built for fast cleaning jobs around the house.",
         "bullets": [
-          "Sends photos from your phone over Bluetooth",
-          "Compact dock design that fits on a desk or shelf",
-          "Prints standard 4x6 photos for albums, frames, or gifts",
-          "Simple setup for quick, spur-of-the-moment prints"
+          "Handheld design for quick jobs without hauling out bigger equipment",
+          "Works on many everyday household surfaces",
+          "Uses steam, so you can often reduce reliance on harsh cleaners",
+          "Easy to grab for spot cleaning between regular chores"
         ],
-        "who": "Great for families, scrapbookers, and anyone who likes having printed memories on hand. Check the Amazon listing for compatibility and full details.",
-        "why_trending": "Short-form video creators have been showing it off, and it has been a popular pick on TikTok Shop in the US. Its appeal is the fun of printing photos instantly without a computer.",
+        "who": "Good for renters, homeowners, and anyone who wants a simple handheld option for everyday cleaning. Check the Amazon listing for details on compatible surfaces and included accessories.",
+        "why_trending": "It has been a top seller in the home cleaning category on TikTok Shop recently, which has drawn a lot of shoppers' attention. Its handheld format makes it easy to picture in everyday use.",
         "faq": [
           {
-            "q": "What size photos does it print?",
-            "a": "It is designed for 4x6 photos. Check the Amazon listing for full details on paper and compatibility."
+            "q": "What is a pressurized steam cleaner?",
+            "a": "It's a handheld tool that uses pressurized steam to loosen grime and help with cleaning tasks. Designs vary, so check the product details for how it works."
           },
           {
-            "q": "How do I connect it?",
-            "a": "It connects to your phone over Bluetooth. The product listing has setup steps and supported devices."
+            "q": "What surfaces can I use it on?",
+            "a": "Compatibility depends on the model and its attachments. The Amazon listing will show which surfaces the manufacturer recommends."
           },
           {
-            "q": "Is it a good gift?",
-            "a": "Many people buy photo printers as gifts for friends, family, or themselves. Confirm what's included in the listing before you buy."
+            "q": "Does it come with accessories?",
+            "a": "Included accessories vary by listing. Review the Amazon product page to see exactly what comes in the box."
           }
         ],
-        "emoji": "\ud83d\udcf8",
-        "accent": "#FF6B6B",
-        "accent2": "#FFD166",
+        "emoji": "\ud83e\uddfd",
+        "accent": "#0EA5A4",
+        "accent2": "#E0F7F6",
         "cta_text": "Buy now"
       }
     },
     {
-      "slug": "photo-printer-with-dock",
-      "name": "Photo printer with dock",
+      "slug": "kodak-dock-plus-4x6-photo-printer",
+      "name": "Kodak Dock Plus 4x6 photo printer",
       "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "A 4x6 Kodak photo printer with docking and Bluetooth was a top-five TikTok Shop seller over 30 days, with about 32K units.",
-      "caution": "Only one source. This is a branded product, so check that the Amazon listing is authorized before promoting.",
-      "url": "https://www.amazon.com/s?k=Kodak+Dock+Plus+4x6+photo+printer&tag=finditfirst0b-20",
+      "why": "This portable Kodak photo printer appeared in the TikTok Shop US top-seller ranking for the 30 days to December 18, with about 32,000 units sold.",
+      "caution": "Brand-name electronics can have competing sellers and price swings; confirm the official Amazon listing.",
+      "url": "https://www.amazon.com/s?k=Kodak+Dock+Plus+photo+printer&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Turn your phone photos into prints at home",
-        "subhead": "A compact photo printer with a dock, made for printing memories without a trip to the store.",
+        "headline": "Turn your phone snapshots into real prints",
+        "subhead": "A compact photo printer for sharing memories you can hold, without a trip to the drugstore.",
         "bullets": [
-          "Print favorite phone snapshots in minutes",
-          "Compact design that fits easily on a desk or shelf",
+          "Print favorite phone photos at home",
+          "Compact enough to take along",
           "Simple setup for everyday printing",
-          "Great for scrapbooks, gifts, and decorating"
+          "A fun way to share physical snapshots"
         ],
-        "who": "Good for anyone who likes real photo prints, such as families, scrapbookers, students, or gift-givers. It suits people who want a simple, hands-on way to share their photos.",
-        "why_trending": "This kind of photo printer has been getting attention on TikTok Shop, where many shoppers are discovering it through short videos showing their prints. Check the Amazon listing for current details and what's included.",
+        "who": "Good for anyone who likes printed photos, such as families, scrapbookers, gift-givers, or people who want a fun creative hobby. Check the Amazon listing to confirm it works with your phone and what's included.",
+        "why_trending": "It has been getting attention on TikTok Shop as shoppers share printing projects and instant-photo keepsakes. Its popularity reflects a broader interest in physical photos.",
         "faq": [
           {
-            "q": "Do I need a phone to use it?",
-            "a": "Most dock-style photo printers work with a phone app or direct connection. Check the Amazon listing to confirm the setup and compatible devices."
+            "q": "Does it work with my phone?",
+            "a": "Compatibility depends on your phone's operating system and app support. Check the Amazon listing for supported devices before you buy."
           },
           {
-            "q": "What kind of paper does it use?",
-            "a": "Photo printers like this use special photo paper, often sold in packs. Review the product page for the paper type and where to buy refills."
+            "q": "What's in the box?",
+            "a": "Included accessories can vary, so review the product details on the Amazon listing for the full list."
           },
           {
-            "q": "Is it easy to set up?",
-            "a": "Many users find these printers straightforward to set up, but steps can vary by model. The Amazon listing and manufacturer instructions will have the specifics."
+            "q": "Is it good for gifts?",
+            "a": "Many people like photo printers as gifts for family or friends who enjoy keepsakes. Confirm the details on the listing to make sure it suits your plans."
           }
         ],
         "emoji": "\ud83d\udda8\ufe0f",
-        "accent": "#FFB400",
-        "accent2": "#1A1A1A",
+        "accent": "#FFB300",
+        "accent2": "#C8102E",
         "cta_text": "Buy now"
       }
     },
@@ -543,44 +460,43 @@
       }
     },
     {
-      "slug": "rgbic-music-sync-corner-floor-light",
-      "name": "RGBIC music sync corner floor light",
-      "score": 6,
+      "slug": "hand-crank-rotary-cheese-grater",
+      "name": "Hand crank rotary cheese grater",
+      "score": 5,
       "sources": [
-        "TikTok",
-        "Web"
+        "TikTok"
       ],
-      "why": "A color-changing music-sync floor light appeared as a new top-20 TikTok Shop gift item in mid-December, and a trend report notes rising interest in RGB lighting.",
-      "caution": "Holiday-driven demand may fade after the gift season.",
-      "url": "https://www.amazon.com/s?k=RGBIC+music+sync+corner+floor+light&tag=finditfirst0b-20",
+      "why": "A hand-crank rotary cheese grater was named the best-selling TikTok Shop product in a December 15 ranking.",
+      "caution": "The ranking is from December 15, and it is a single source, so confirm current demand on Amazon. Blades are sharp, so note safety in product copy.",
+      "url": "https://www.amazon.com/s?k=hand+crank+rotary+cheese+grater&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Give your corner a music-reactive glow",
-        "subhead": "A color-changing floor light that can shift with your playlist, built to brighten a quiet corner of any room.",
+        "headline": "Fresh Grated Cheese With a Few Turns",
+        "subhead": "A hand crank rotary grater that shreds cheese while your fingers stay clear of the blades.",
         "bullets": [
-          "Multi-color RGB lighting you can change to match your mood",
-          "Music-sync mode that responds to sound for a lively vibe",
-          "Floor-level placement that adds ambient glow to corners",
-          "Easy way to refresh a room's look without major changes"
+          "Turn the handle and cheese falls straight into the bowl",
+          "Keeps your hands away from the grating surface",
+          "No cord, so it works anywhere on the counter",
+          "Handy for taco night, pasta and pizza"
         ],
-        "who": "Good for anyone who wants playful, adjustable accent lighting for a living room, bedroom, gaming space, or party corner. Check the Amazon listing for details on setup, controls, and compatibility.",
-        "why_trending": "A color-changing music-sync floor light appeared among top gift items on TikTok Shop in mid-December, and trend reports point to growing interest in RGB lighting for home decor.",
+        "who": "Good for home cooks who grate a lot of cheese and are tired of the flat box grater. It also makes a practical kitchen gift.",
+        "why_trending": "A hand crank rotary cheese grater was named the top TikTok Shop product by units sold in a mid-December weekly ranking.",
         "faq": [
           {
-            "q": "Does it sync to music?",
-            "a": "The product is designed with a music-sync mode. Check the Amazon listing for how it responds to sound and how to switch modes."
+            "q": "Can it grate more than cheese?",
+            "a": "Many rotary graters also handle nuts or firm vegetables, but it depends on the model. Check the listing for what each drum is made for."
           },
           {
-            "q": "Can I choose my own colors?",
-            "a": "Many RGB lights offer color selection and effects. Review the product description on Amazon to see which options are included."
+            "q": "Is it easy to clean?",
+            "a": "Most come apart for washing. Look at the listing to see which parts are dishwasher safe."
           },
           {
-            "q": "Is it easy to set up?",
-            "a": "Setup for floor lights like this is typically simple, but the exact steps depend on the model. Confirm details on the Amazon listing before you buy."
+            "q": "How does it stay in place?",
+            "a": "Many countertop models use a suction base, while handheld ones don't need one. The listing will show which type you're getting."
           }
         ],
-        "emoji": "\ud83c\udf08",
-        "accent": "#7B2FF7",
-        "accent2": "#FF3D9A",
+        "emoji": "\ud83e\uddc0",
+        "accent": "#FFC93C",
+        "accent2": "#FF7A59",
         "cta_text": "Buy now"
       }
     },
@@ -663,6 +579,89 @@
         "emoji": "\ud83d\udc86",
         "accent": "#7C5CFF",
         "accent2": "#F4A6C8",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "portable-ice-maker",
+      "name": "Portable ice maker",
+      "score": 5,
+      "sources": [
+        "Amazon"
+      ],
+      "why": "A portable countertop ice maker entered the Amazon Movers & Shakers Appliances list as a new, previously unranked item.",
+      "caution": "The Amazon Movers page snapshot is undated, and one tracker reports those pages have shown no products since spring 2026. Verify the current ranking before promoting.",
+      "url": "https://www.amazon.com/s?k=portable+ice+maker+countertop&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A countertop ice maker for easy, on-demand ice",
+        "subhead": "A compact, portable appliance designed to sit on your counter and make ice when you need it.",
+        "bullets": [
+          "Fits on a countertop without a permanent installation",
+          "Easy to move between kitchen, patio, or gathering spaces",
+          "Makes ice on demand instead of relying on a freezer tray",
+          "Simple controls designed for everyday use"
+        ],
+        "who": "Good for people who want ice ready for drinks, entertaining, or everyday use without a built-in ice maker. It's also a fit for small kitchens, rentals, or spaces where a full-size appliance doesn't fit.",
+        "why_trending": "This portable countertop ice maker recently entered Amazon's Movers & Shakers Appliances list as a new item. Check the Amazon listing to see the latest details.",
+        "faq": [
+          {
+            "q": "Does it need to be plumbed in?",
+            "a": "Portable countertop models are generally designed to work without a permanent water line. Check the Amazon listing for the specific setup and water requirements."
+          },
+          {
+            "q": "Is it easy to move around?",
+            "a": "That's the main idea behind portable units. Look at the product listing for its dimensions and weight so you can confirm it fits your space."
+          },
+          {
+            "q": "How do I know if it's the right model for me?",
+            "a": "Compare the features, included accessories, and compatibility details on the Amazon listing, then decide based on what you need in your kitchen or home."
+          }
+        ],
+        "emoji": "\ud83e\uddca",
+        "accent": "#3FA9F5",
+        "accent2": "#E0F4FF",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "magnetic-wine-glass-with-detachable-stem",
+      "name": "Magnetic wine glass with detachable stem",
+      "score": 5,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "A TikTok Shop listing for a magnetic wine glass that pulls off its stem sold about 2,800 units in 30 days.",
+      "caution": "The sales figure comes from one trend report. Check glass quality and whether it is sold on Amazon.",
+      "url": "https://www.amazon.com/s?k=magnetic+detachable+stem+wine+glass&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Wine Glass That Lets You Pop Off the Stem",
+        "subhead": "A drinking glass with a magnetic stem that detaches, so you can switch between a stemmed and stemless feel.",
+        "bullets": [
+          "Stem attaches and releases with magnets",
+          "Stemless mode for casual sipping",
+          "Pieces separate for easier handwashing",
+          "Check the Amazon listing for materials and capacity"
+        ],
+        "who": "Good for anyone who likes stemmed glassware but wants something more relaxed for patios, picnics, or movie nights. It also suits people who enjoy gadgets that make everyday tasks a little more fun.",
+        "why_trending": "Short videos showing the stem popping on and off have caught attention on TikTok, and many shoppers are curious how the magnetic design works in person.",
+        "faq": [
+          {
+            "q": "How does the stem attach?",
+            "a": "The product uses a magnetic connection between the glass and the stem. Check the Amazon listing for the exact design details."
+          },
+          {
+            "q": "Can I use it for different types of drinks?",
+            "a": "It's designed for wine and other beverages. Check the listing for recommended uses and any care instructions."
+          },
+          {
+            "q": "Is it easy to clean?",
+            "a": "Separating the parts can make cleaning simpler. Review the product details on Amazon for care guidance before buying."
+          }
+        ],
+        "emoji": "\ud83c\udf77",
+        "accent": "#B0245A",
+        "accent2": "#FCE4EC",
         "cta_text": "Buy now"
       }
     }
