@@ -1,6 +1,47 @@
 {
-  "updated": "2026-12-30T22:08:02",
+  "updated": "2026-12-31T04:08:26",
   "picks": [
+    {
+      "slug": "handheld-steam-cleaner",
+      "name": "Handheld steam cleaner",
+      "score": 8,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "Steam cleaners are selling strongly on TikTok Shop, with a Shark steam and scrub model ranked the top household appliance last week and a pressurized handheld steam cleaner in the top five by units sold.",
+      "caution": "Sales figures come from third-party TikTok Shop trackers, not verified. Check the exact model before listing.",
+      "url": "https://www.amazon.com/s?k=handheld+steam+cleaner+pressurized&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A handy handheld steam cleaner for everyday cleaning jobs",
+        "subhead": "A compact, portable tool that uses steam to help freshen up surfaces, fabrics, and tight spots around the home.",
+        "bullets": [
+          "Uses steam instead of harsh chemicals for many cleaning tasks",
+          "Compact enough to store in a drawer or cabinet",
+          "Handheld design makes it easy to reach corners and small areas",
+          "Simple to fill and use, with no complicated setup"
+        ],
+        "who": "Good for renters, busy households, and anyone who wants a quick, portable way to tidy up bathrooms, kitchens, or upholstery. Check the Amazon listing for specific features, compatible surfaces, and care instructions.",
+        "why_trending": "Handheld steam cleaners have been popular on TikTok Shop, where short demos make it easy to see how they work on everyday messes. Their small size and easy-to-understand use have helped them catch shoppers' attention.",
+        "faq": [
+          {
+            "q": "Do I need cleaning chemicals with a steam cleaner?",
+            "a": "Many people use steam alone for light cleaning, but you can check the product's instructions and the Amazon listing for guidance on what it's designed to be used with."
+          },
+          {
+            "q": "What surfaces can I use it on?",
+            "a": "Handheld steam cleaners are generally used on hard surfaces and some fabrics, but suitable surfaces vary by model. Please review the manufacturer's guidance before use."
+          },
+          {
+            "q": "How do I know if this model is right for me?",
+            "a": "Compare the features, included accessories, and usage notes on the Amazon listing to see whether it matches the tasks you have in mind."
+          }
+        ],
+        "emoji": "\ud83e\uddfd",
+        "accent": "#00B8A9",
+        "accent2": "#FF6B6B",
+        "cta_text": "Buy now"
+      }
+    },
     {
       "slug": "nex-playground-active-play-system",
       "name": "Nex Playground active play system",
@@ -44,6 +85,47 @@
       }
     },
     {
+      "slug": "cordless-stick-vacuum",
+      "name": "Cordless stick vacuum",
+      "score": 7,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "A Shark PowerPro Flex cordless vacuum was among the TikTok Shop products gaining the most sales in the 7 days to December 23, 2026.",
+      "caution": "Growth figures are estimates from a third-party tracker.",
+      "url": "https://www.amazon.com/s?k=Shark+PowerPro+Flex+cordless+vacuum&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Cordless Stick Vacuums: Quick Cleanups Without the Cord",
+        "subhead": "A lightweight, cord-free option for everyday floor and spot cleaning, with details to compare on the Amazon listing.",
+        "bullets": [
+          "No cord to plug in or drag around the room",
+          "Slim, upright design for quick grab-and-go cleaning",
+          "Handy for hard floors, rugs, and tight spots",
+          "Simple to store in a closet or on a wall dock"
+        ],
+        "who": "Good for people who want a quick way to tidy up between deeper cleans, or who live in smaller spaces, apartments, or homes with lots of hard flooring. Check the Amazon listing to confirm the model fits your floors and needs.",
+        "why_trending": "A Shark PowerPro Flex cordless vacuum was among the TikTok Shop products with the biggest sales gains in the 7 days to December 23, 2026. Interest in cordless cleaning tools has been growing as people look for convenient options for everyday messes.",
+        "faq": [
+          {
+            "q": "Is a cordless stick vacuum a replacement for a full-size vacuum?",
+            "a": "It depends on your home and cleaning habits. Many people use a stick vacuum for quick cleanups and keep a larger vacuum for deep cleaning. Review the product details on Amazon to see what it's designed for."
+          },
+          {
+            "q": "What should I check before buying?",
+            "a": "Look at the product details on the Amazon listing, including what's included, the attachments offered, and how it's intended to be used with your flooring and surfaces."
+          },
+          {
+            "q": "Is it easy to use every day?",
+            "a": "Cordless stick designs are generally made for quick, convenient use without setting up a cord. Read the listing and any included instructions to learn how to care for and store it."
+          }
+        ],
+        "emoji": "\ud83e\uddf9",
+        "accent": "#1E88E5",
+        "accent2": "#FFB300",
+        "cta_text": "Buy now"
+      }
+    },
+    {
       "slug": "ninja-neverdull-stainless-steel-knife-set",
       "name": "Ninja NeverDull stainless steel knife set",
       "score": 7,
@@ -81,89 +163,6 @@
         "emoji": "\ud83d\udd2a",
         "accent": "#E63946",
         "accent2": "#1D3557",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "shark-steam-and-scrub-floor-cleaner",
-      "name": "Shark steam and scrub floor cleaner",
-      "score": 7,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "The Shark Steam and Scrub with Steam Blaster Technology was the top household appliance on TikTok Shop US for the week of December 17 to 23, with about $567K in sales.",
-      "caution": "Confirm the exact model name, since Shark sells several similar steam cleaners.",
-      "url": "https://www.amazon.com/s?k=Shark+Steam+and+Scrub&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Steam and Scrub Floor Cleaner for Everyday Floors",
-        "subhead": "A general look at the steam-and-scrub floor cleaner type, plus what to know before you shop.",
-        "bullets": [
-          "Uses steam to help loosen everyday floor messes",
-          "Scrubbing action suits sticky or stubborn spots",
-          "Designed for routine cleaning of hard floors",
-          "Check the Amazon listing for full details and included parts"
-        ],
-        "who": "Good for people who want a simpler way to refresh hard floors without a bucket and mop. It may suit homes with tile, vinyl, or sealed wood, but always confirm floor compatibility on the product listing.",
-        "why_trending": "Steam and scrub floor cleaners have been getting attention on TikTok Shop, and this model stood out during a recent holiday shopping week. Popularity alone doesn't mean it's right for every home, so compare the details yourself.",
-        "faq": [
-          {
-            "q": "Is this safe for all floor types?",
-            "a": "Not necessarily. Check the Amazon listing and the manufacturer's guidance to confirm which floor surfaces are recommended."
-          },
-          {
-            "q": "Does it replace a regular mop?",
-            "a": "It can handle routine floor cleaning for many people, but it depends on your floors and cleaning habits. Read the product description for intended use."
-          },
-          {
-            "q": "Where can I see the full details?",
-            "a": "The Amazon listing has the current product information, including features, included accessories, and any care instructions."
-          }
-        ],
-        "emoji": "\ud83e\uddf9",
-        "accent": "#1E90FF",
-        "accent2": "#FFC83D",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "portable-handheld-pressurized-steam-cleaner",
-      "name": "Portable handheld pressurized steam cleaner",
-      "score": 7,
-      "sources": [
-        "TikTok",
-        "Web"
-      ],
-      "why": "A pressurized handheld steam cleaner from Phueut was listed among the top five TikTok Shop products by units sold this week.",
-      "caution": "Heat appliance; keep safety notes in listing copy.",
-      "url": "https://www.amazon.com/s?k=portable+handheld+pressurized+steam+cleaner&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Handy Steam Cleaner for Quick Everyday Cleanups",
-        "subhead": "A compact, handheld pressurized steam cleaner designed to help tackle messes around the house without harsh chemicals.",
-        "bullets": [
-          "Portable design for moving from room to room",
-          "Handheld use for counters, tiles, and other hard surfaces",
-          "Steam-based cleaning that can reduce the need for some cleaning products",
-          "Simple setup for quick touch-ups between deeper cleans"
-        ],
-        "who": "Good for people who want a portable option for spot cleaning, small kitchens, bathrooms, or homes with pets and kids. It may be less suited to heavy-duty jobs or delicate surfaces.",
-        "why_trending": "This type of handheld steam cleaner has been getting attention on TikTok Shop as shoppers look for convenient, go-anywhere cleaning tools. Check the Amazon listing for the latest availability and details.",
-        "faq": [
-          {
-            "q": "What is a pressurized handheld steam cleaner used for?",
-            "a": "It's generally used to loosen grime and clean hard surfaces, such as countertops, tile, and some floors, using steam instead of a lot of liquid cleaner. Always check the product listing for recommended surfaces."
-          },
-          {
-            "q": "Do I need cleaning solution with it?",
-            "a": "Many steam cleaners are designed to work with water alone, but usage can vary by model. Check the Amazon listing for specific instructions."
-          },
-          {
-            "q": "Is it safe to use on all surfaces?",
-            "a": "Not every surface is suitable for steam. Review the manufacturer's guidance and the Amazon listing before using it on delicate materials like wood, painted surfaces, or fabrics."
-          }
-        ],
-        "emoji": "\ud83d\udca8",
-        "accent": "#00A6A6",
-        "accent2": "#E8F7F7",
         "cta_text": "Buy now"
       }
     },
@@ -247,6 +246,47 @@
         "emoji": "\ud83e\uddc0",
         "accent": "#FFC93C",
         "accent2": "#FF7A59",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "electric-whiskey-smoker-kit-with-built-in-lighter",
+      "name": "Electric whiskey smoker kit with built-in lighter",
+      "score": 6,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "The Amzseat electric whiskey smoker kit led TikTok Shop US kitchen gadget sales for the week of December 17 to 23 and also led over the last 30 days.",
+      "caution": "Alcohol-adjacent accessory; check Amazon category rules and avoid drinking-related claims.",
+      "url": "https://www.amazon.com/s?k=electric+whiskey+smoker+kit&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Give your whiskey a smoky twist at home",
+        "subhead": "An electric whiskey smoker kit designed to add a light, smoky aroma to your drinks with a built-in lighter for easy startup.",
+        "bullets": [
+          "Adds a smoky aroma to whiskey and other spirits",
+          "Electric operation with a built-in lighter",
+          "Simple setup for everyday home use",
+          "A fun way to experiment with flavors at home"
+        ],
+        "who": "Good for whiskey and cocktail fans who enjoy trying new ways to add aroma to their drinks, and for anyone looking for a fun kitchen or home bar gadget. Check the Amazon listing for full details on what's included.",
+        "why_trending": "This kit has been popular in TikTok Shop's kitchen gadget category, where it led sales for a recent week and across the past 30 days. Short videos showing the smoky effect have made it easy to see what it does.",
+        "faq": [
+          {
+            "q": "What does an electric whiskey smoker do?",
+            "a": "It's a kitchen and bar accessory that uses smoke to add a smoky aroma to drinks. Check the Amazon listing for a full description of how the product works."
+          },
+          {
+            "q": "Does it come with a lighter?",
+            "a": "The product is listed as including a built-in lighter. Check the Amazon listing to confirm everything that comes in the box."
+          },
+          {
+            "q": "Who is this kit best suited for?",
+            "a": "It's generally suited to people who enjoy whiskey or cocktails and like experimenting with new flavors. Always review the product details and safety information on the Amazon listing before using it."
+          }
+        ],
+        "emoji": "\ud83e\udd43",
+        "accent": "#C47A1E",
+        "accent2": "#2B1B12",
         "cta_text": "Buy now"
       }
     },
@@ -586,84 +626,44 @@
       }
     },
     {
-      "slug": "foldable-massage-mat",
-      "name": "Foldable massage mat",
+      "slug": "cordless-shiatsu-neck-and-back-massager",
+      "name": "Cordless shiatsu neck and back massager",
       "score": 5,
       "sources": [
-        "TikTok"
+        "TikTok",
+        "Web"
       ],
-      "why": "A TikTok Shop US trend list flagged a foldable PU full-body massage mat with an estimated $1.9M in sales and a 124% rise.",
-      "caution": "Keep listing copy free of health or pain-relief claims.",
-      "url": "https://www.amazon.com/s?k=foldable+massage+mat&tag=finditfirst0b-20",
+      "why": "A Cotsoco shiatsu neck and back massager was listed with about 15K units sold on TikTok Shop.",
+      "caution": "Avoid pain-relief or medical claims; these are commonly flagged categories.",
+      "url": "https://www.amazon.com/s?k=cordless+shiatsu+neck+back+massager&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A foldable massage mat for easy at-home relaxation",
-        "subhead": "This foldable full-body massage mat is a simple way to unwind at home, and it tucks away when you're done.",
+        "headline": "A Cordless Shiatsu Massager for Neck and Back",
+        "subhead": "A portable, cord-free option for kneading-style massage wherever you like to sit or unwind.",
         "bullets": [
-          "Foldable design for easy storage when not in use",
-          "Designed for a full-body relaxation session at home",
-          "Simple setup, no tools or extras needed",
-          "A cozy option for winding down after a long day"
+          "Cordless design for use at home, at the desk, or on the go",
+          "Shiatsu-style kneading motion aimed at the neck and back",
+          "Compact and easy to store when it's not in use",
+          "Simple controls so you can start a session in seconds"
         ],
-        "who": "Good for anyone who wants a low-effort way to relax at home, especially people with limited space who want something that folds away. Check the Amazon listing to confirm it fits your needs.",
-        "why_trending": "It has been flagged on a TikTok Shop US trend list, and its foldable, at-home relaxation appeal fits the kind of product shoppers are currently exploring.",
+        "who": "Good for anyone who likes a kneading-style massage and wants something portable, from people working at a desk to anyone who enjoys winding down on the couch. It's a general-purpose massage tool, not a medical device.",
+        "why_trending": "Cordless shiatsu massagers have been getting attention on TikTok Shop and in web searches as shoppers look for easy, portable ways to add a massage to their routine.",
         "faq": [
           {
-            "q": "Is it easy to store?",
-            "a": "The foldable design is meant to make storage simpler. Check the Amazon listing for folded dimensions and weight."
+            "q": "Is this a cordless massager?",
+            "a": "Yes, it's designed to be used without a power cord. Check the Amazon listing for battery type, run time, and charging details."
           },
           {
-            "q": "Can I use it on a bed or the floor?",
-            "a": "Surface and placement recommendations vary by product, so review the usage notes in the Amazon listing before you use it."
+            "q": "Can I use it on my back as well as my neck?",
+            "a": "The product is marketed for both the neck and back. Check the listing for the full list of recommended areas and how to position it."
           },
           {
-            "q": "Can it replace a professional massage?",
-            "a": "No. It's a general relaxation accessory, not a medical device or a substitute for professional care. For health concerns, talk to a qualified professional."
+            "q": "Is it a substitute for medical care?",
+            "a": "No. It's a consumer massage tool for general relaxation. If you have a health concern, talk to a qualified healthcare professional first."
           }
         ],
         "emoji": "\ud83d\udc86",
-        "accent": "#7C5CFF",
-        "accent2": "#F4A6C8",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "portable-ice-maker",
-      "name": "Portable ice maker",
-      "score": 5,
-      "sources": [
-        "Amazon"
-      ],
-      "why": "A portable countertop ice maker entered the Amazon Movers & Shakers Appliances list as a new, previously unranked item.",
-      "caution": "The Amazon Movers page snapshot is undated, and one tracker reports those pages have shown no products since spring 2026. Verify the current ranking before promoting.",
-      "url": "https://www.amazon.com/s?k=portable+ice+maker+countertop&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A countertop ice maker for easy, on-demand ice",
-        "subhead": "A compact, portable appliance designed to sit on your counter and make ice when you need it.",
-        "bullets": [
-          "Fits on a countertop without a permanent installation",
-          "Easy to move between kitchen, patio, or gathering spaces",
-          "Makes ice on demand instead of relying on a freezer tray",
-          "Simple controls designed for everyday use"
-        ],
-        "who": "Good for people who want ice ready for drinks, entertaining, or everyday use without a built-in ice maker. It's also a fit for small kitchens, rentals, or spaces where a full-size appliance doesn't fit.",
-        "why_trending": "This portable countertop ice maker recently entered Amazon's Movers & Shakers Appliances list as a new item. Check the Amazon listing to see the latest details.",
-        "faq": [
-          {
-            "q": "Does it need to be plumbed in?",
-            "a": "Portable countertop models are generally designed to work without a permanent water line. Check the Amazon listing for the specific setup and water requirements."
-          },
-          {
-            "q": "Is it easy to move around?",
-            "a": "That's the main idea behind portable units. Look at the product listing for its dimensions and weight so you can confirm it fits your space."
-          },
-          {
-            "q": "How do I know if it's the right model for me?",
-            "a": "Compare the features, included accessories, and compatibility details on the Amazon listing, then decide based on what you need in your kitchen or home."
-          }
-        ],
-        "emoji": "\ud83e\uddca",
-        "accent": "#3FA9F5",
-        "accent2": "#E0F4FF",
+        "accent": "#14B8A6",
+        "accent2": "#F59E0B",
         "cta_text": "Buy now"
       }
     }
