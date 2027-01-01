@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T04:10:06",
+  "updated": "2027-01-01T10:10:28",
   "picks": [
     {
       "slug": "floor-scrub-brush-with-squeegee",
@@ -40,6 +40,47 @@
         "emoji": "\ud83e\uddfd",
         "accent": "#0EA5A4",
         "accent2": "#F59E0B",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "cooling-puff-pillow",
+      "name": "Cooling puff pillow",
+      "score": 8,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "A cooling pillow posted 117% weekly growth on TikTok Shop's top products list, and a puff pillow also ranks among TikTok Shop's best sellers.",
+      "caution": "TikTok Shop figures are third-party estimates, so check current sales before promoting.",
+      "url": "https://www.amazon.com/s?k=cooling+puff+pillow+oversized&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Soft, Puffy Pillow for Easy, Cozy Sleep",
+        "subhead": "A roomy, fluffy pillow with a cooling-style feel, designed for people who like a plush, supportive rest.",
+        "bullets": [
+          "Plush, puffy fill for a soft, airy feel",
+          "Cooling-style cover meant to feel fresh at bedtime",
+          "Roomy shape that suits side, back, and stomach sleepers",
+          "Easy to pair with your existing bedding and d\u00e9cor"
+        ],
+        "who": "Good for anyone who likes a fluffy, generous pillow and a cooler-feeling sleep surface. It's a fun upgrade for couches and reading nooks too.",
+        "why_trending": "Cooling and puffy bedding has been showing up on TikTok Shop's popular product lists, with lots of shoppers looking for cozy, comfort-focused sleep upgrades.",
+        "faq": [
+          {
+            "q": "Is this pillow guaranteed to keep me cool?",
+            "a": "Cooling-style pillows vary in how they feel from person to person. Check the Amazon listing for the materials and cover details."
+          },
+          {
+            "q": "How do I choose the right size?",
+            "a": "Look at the dimensions and fill details in the Amazon listing, and compare them with your bed or couch before ordering."
+          },
+          {
+            "q": "How do I care for it?",
+            "a": "Follow the washing and drying instructions on the product tag or in the Amazon listing to keep it soft and fluffy."
+          }
+        ],
+        "emoji": "\ud83d\udecf\ufe0f",
+        "accent": "#7FC8F8",
+        "accent2": "#E8F4FD",
         "cta_text": "Buy now"
       }
     },
@@ -541,126 +582,84 @@
       }
     },
     {
-      "slug": "ionic-hair-dryer",
-      "name": "Ionic hair dryer",
+      "slug": "facial-and-eyebrow-trimmer",
+      "name": "Facial and eyebrow trimmer",
       "score": 6,
       "sources": [
-        "TikTok",
-        "Web"
+        "TikTok"
       ],
-      "why": "A December 2026 TikTok Shop ranking listed the Kuchite powerful ionic hair dryer kit at about 93K units sold.",
-      "caution": "Heated appliance; check safety certification and avoid health claims.",
-      "url": "https://www.amazon.com/s?k=powerful+ionic+hair+dryer&tag=finditfirst0b-20",
+      "why": "It is a TikTok Shop best seller selling about 2,000 units per day with a large review base.",
+      "caution": "Grooming device only; avoid any skin or health claims in listing copy.",
+      "url": "https://www.amazon.com/s?k=facial+and+eyebrow+trimmer+two+heads&tag=finditfirst0b-20",
       "copy": {
-        "headline": "An ionic hair dryer for everyday styling",
-        "subhead": "A popular hair tool style that many people are curious about, with the full details on the Amazon listing.",
+        "headline": "A Simple Trimmer for Face and Eyebrow Grooming",
+        "subhead": "A compact personal grooming tool designed to help you tidy up facial hair and eyebrows at home.",
         "bullets": [
-          "Ionic-style drying designed for smoother-looking results",
-          "Suited to everyday blow-drying routines",
-          "A common choice for people who like quick, hands-on styling",
-          "Check the Amazon listing for included features and attachments"
+          "Designed for trimming facial hair and eyebrows",
+          "Compact enough to fit in a bathroom drawer or travel bag",
+          "Easy to handle for everyday grooming routines",
+          "Check the Amazon listing for included accessories and features"
         ],
-        "who": "Good for anyone who blow-dries their hair regularly and wants to try a dryer with an ionic feature. It suits both casual users and people who like to style at home.",
-        "why_trending": "Ionic hair dryers have been showing up in TikTok Shop rankings, which has drawn attention from people looking for a new hair tool. Interest in at-home styling keeps these products in the conversation.",
+        "who": "Good for anyone who likes to keep their eyebrows and facial hair neat between salon or barber visits. It suits first-time users as well as people who already have a grooming routine.",
+        "why_trending": "This style of grooming tool has been getting attention on TikTok, where people like sharing quick at-home grooming routines. Its easy, hands-on appeal makes it a common topic in that community.",
         "faq": [
           {
-            "q": "What does 'ionic' mean on a hair dryer?",
-            "a": "Ionic is a term used for hair dryers that are designed to release charged particles while drying. Check the product listing on Amazon for the specific technology and how it's described."
+            "q": "What is this product used for?",
+            "a": "It is a personal grooming device meant for trimming facial hair and shaping eyebrows at home. Check the Amazon listing for the full description."
           },
           {
-            "q": "Is this a good fit for all hair types?",
-            "a": "Hair types vary, so results can differ from person to person. Read the product description and any usage notes on the Amazon listing to see what it's designed for."
+            "q": "Is it suitable for beginners?",
+            "a": "Many people find handheld grooming tools simple to start with, but it is a good idea to read the product description and any included instructions before first use."
           },
           {
-            "q": "What comes in the box?",
-            "a": "Included accessories can vary by listing. Please check the Amazon page for the full list of what's included."
+            "q": "Where can I find full details?",
+            "a": "The Amazon listing has the latest product details, included accessories, and current availability, so check there before you buy."
           }
         ],
-        "emoji": "\ud83d\udca8",
-        "accent": "#FF6B9D",
-        "accent2": "#7C3AED",
+        "emoji": "\u2702\ufe0f",
+        "accent": "#E8478B",
+        "accent2": "#2D2250",
         "cta_text": "Buy now"
       }
     },
     {
-      "slug": "vacuum-compression-storage-bag-with-air-pump",
-      "name": "Vacuum compression storage bag with air pump",
+      "slug": "foam-weather-stripping-tape",
+      "name": "Foam weather stripping tape",
       "score": 6,
       "sources": [
-        "Web"
+        "TikTok"
       ],
-      "why": "A 2027 dropshipping guide listed this 17L vacuum compression bag with air pump as a top TikTok-viral pick.",
-      "caution": "Only one web guide found; not seen on TikTok Shop rankings or Amazon lists.",
-      "url": "https://www.amazon.com/s?k=17L+vacuum+compression+bag+with+air+pump&tag=finditfirst0b-20",
+      "why": "It is a TikTok Shop best seller selling about 1,200 units per day with a simple door-sealing demo.",
+      "caution": "",
+      "url": "https://www.amazon.com/s?k=foam+weather+stripping+tape&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Squeeze More Into Your Closet With Vacuum Storage Bags",
-        "subhead": "A compression storage bag that uses an air pump to press bulky items flat and keep them tidy.",
+        "headline": "Fill Drafty Gaps Around Doors With Foam Tape",
+        "subhead": "A simple, foam-backed strip designed to help close small gaps around doors and windows.",
         "bullets": [
-          "Compresses bulky clothing and bedding to free up space",
-          "Uses a hand-operated or included air pump to remove air",
-          "Helps keep stored items organized in closets and under beds",
-          "Simple to use, with no special skills needed"
+          "Foam tape that compresses to fill uneven gaps",
+          "Simple peel-and-stick style application",
+          "Helpful for doors, windows, and other edges",
+          "Easy to cut to the length you need"
         ],
-        "who": "Good for anyone with limited closet or storage space, including people switching seasonal wardrobes or packing for moves. Check the Amazon listing for exact sizing and pump details.",
-        "why_trending": "A 2027 dropshipping guide highlighted this type of bag as a popular pick that has been shared on TikTok. Its simple, visible before-and-after idea makes it easy to understand.",
+        "who": "Renters, homeowners, and anyone with a door or window that lets in a little air or noise. It's a quick, low-effort project for beginners.",
+        "why_trending": "Short video demos of a strip being pressed into a door gap have made this type of foam tape popular on TikTok Shop. Viewers like seeing the fix happen in seconds.",
         "faq": [
           {
-            "q": "How does a vacuum compression bag work?",
-            "a": "You place items inside, seal the bag, and use an air pump to push out the air. The bag then holds items in a flatter, more compact shape."
+            "q": "What is foam weather stripping tape used for?",
+            "a": "It's generally used to fill small gaps around doors and windows, such as along the edge of a frame where the door meets the jamb."
           },
           {
-            "q": "What can I store in it?",
-            "a": "Soft items like clothing, blankets, pillows, and bedding are the usual choices. Check the product listing for any guidance on what the bag is designed for."
+            "q": "Is it easy to install?",
+            "a": "Most versions are designed for quick, tool-free installation. Check the Amazon listing for the exact adhesive and instructions."
           },
           {
-            "q": "Where can I find the details?",
-            "a": "Dimensions, materials, pump type, and care instructions are listed on the Amazon product page, so review them before you buy."
+            "q": "How do I choose the right size?",
+            "a": "Measure the gap you want to fill and compare it with the dimensions listed on the Amazon page before you buy."
           }
         ],
-        "emoji": "\ud83e\uddf3",
-        "accent": "#1E90FF",
-        "accent2": "#FFB000",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "electric-lint-remover",
-      "name": "Electric lint remover",
-      "score": 6,
-      "sources": [
-        "Web"
-      ],
-      "why": "A 2027 dropshipping guide listed the electric lint remover first among its TikTok-viral products.",
-      "caution": "Only one web guide found; verify sales activity before listing.",
-      "url": "https://www.amazon.com/s?k=electric+lint+remover+rechargeable&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Bring Back Fresh-Looking Fabrics With an Electric Lint Remover",
-        "subhead": "A simple handheld gadget for clearing pills and fuzz from sweaters, blankets, and everyday clothes.",
-        "bullets": [
-          "Removes surface fuzz and pilling from knitwear and fleece",
-          "Compact design that's easy to grab and use anywhere",
-          "Simple to operate, with no special skills needed",
-          "Helps everyday garments look neater between washes"
-        ],
-        "who": "Good for anyone who wants to tidy up sweaters, blankets, or couch throws without a trip to the dry cleaner. It's a practical pick for busy households and anyone who likes a quick, low-effort fix.",
-        "why_trending": "Electric lint removers often appear in roundup-style guides to popular viral home products, which has helped more people discover them. Check the Amazon listing for current details and what's included.",
-        "faq": [
-          {
-            "q": "What fabrics does it work on?",
-            "a": "Lint removers are generally made for knits, fleece, and similar textiles. Check the Amazon listing for the manufacturer's guidance on fabric types."
-          },
-          {
-            "q": "Is it rechargeable?",
-            "a": "Some lint remover models are battery-powered or rechargeable, while others differ. Look at the listing to see the power options for the specific model."
-          },
-          {
-            "q": "How do I clean it?",
-            "a": "Most lint removers have a collection compartment that can be emptied after use. Refer to the product listing for care and cleaning instructions."
-          }
-        ],
-        "emoji": "\ud83e\uddf9",
-        "accent": "#2BB3A3",
-        "accent2": "#F5A623",
+        "emoji": "\ud83d\udeaa",
+        "accent": "#F59E0B",
+        "accent2": "#1F2937",
         "cta_text": "Buy now"
       }
     }
