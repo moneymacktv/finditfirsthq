@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T16:10:46",
+  "updated": "2027-01-01T22:11:11",
   "picks": [
     {
       "slug": "floor-scrub-brush-with-squeegee",
@@ -127,43 +127,43 @@
       }
     },
     {
-      "slug": "handheld-steam-cleaner",
-      "name": "Handheld steam cleaner",
-      "score": 8,
+      "slug": "reusable-kitchen-cleaning-cloth-roll",
+      "name": "Reusable kitchen cleaning cloth roll",
+      "score": 7,
       "sources": [
         "TikTok"
       ],
-      "why": "Steam cleaners are selling strongly on TikTok Shop, with a Shark steam and scrub model ranked the top household appliance last week and a pressurized handheld steam cleaner in the top five by units sold.",
-      "caution": "Sales figures come from third-party TikTok Shop trackers, not verified. Check the exact model before listing.",
-      "url": "https://www.amazon.com/s?k=handheld+steam+cleaner+pressurized&tag=finditfirst0b-20",
+      "why": "TikTok Shop data shows its sales rising fast day over day, with thousands sold in total.",
+      "caution": "",
+      "url": "https://www.amazon.com/s?k=reusable+kitchen+cleaning+cloth+roll&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A handy handheld steam cleaner for everyday cleaning jobs",
-        "subhead": "A compact, portable tool that uses steam to help freshen up surfaces, fabrics, and tight spots around the home.",
+        "headline": "A Reusable Cloth Roll for Everyday Kitchen Cleanup",
+        "subhead": "A simple, reusable option for wiping counters, spills, and everyday kitchen messes.",
         "bullets": [
-          "Uses steam instead of harsh chemicals for many cleaning tasks",
-          "Compact enough to store in a drawer or cabinet",
-          "Handheld design makes it easy to reach corners and small areas",
-          "Simple to fill and use, with no complicated setup"
+          "Reusable, so you can cut back on disposable paper towels",
+          "Handy roll for quick wipe-ups around the kitchen",
+          "Easy to grab, use, and keep within reach",
+          "A straightforward swap for everyday cleaning tasks"
         ],
-        "who": "Good for renters, busy households, and anyone who wants a quick, portable way to tidy up bathrooms, kitchens, or upholstery. Check the Amazon listing for specific features, compatible surfaces, and care instructions.",
-        "why_trending": "Handheld steam cleaners have been popular on TikTok Shop, where short demos make it easy to see how they work on everyday messes. Their small size and easy-to-understand use have helped them catch shoppers' attention.",
+        "who": "Good for anyone who wants a practical, reusable alternative to paper towels for routine kitchen cleaning. Check the Amazon listing for materials, size, and care instructions.",
+        "why_trending": "Reusable cleaning cloths have been getting attention on TikTok as more people look for simple swaps that reduce everyday waste.",
         "faq": [
           {
-            "q": "Do I need cleaning chemicals with a steam cleaner?",
-            "a": "Many people use steam alone for light cleaning, but you can check the product's instructions and the Amazon listing for guidance on what it's designed to be used with."
+            "q": "Is this a reusable alternative to paper towels?",
+            "a": "Yes, the product is designed to be reused for wiping and cleaning. See the Amazon listing for full product details."
           },
           {
-            "q": "What surfaces can I use it on?",
-            "a": "Handheld steam cleaners are generally used on hard surfaces and some fabrics, but suitable surfaces vary by model. Please review the manufacturer's guidance before use."
+            "q": "How do I care for it?",
+            "a": "Care instructions vary by product. Check the Amazon listing for washing and drying guidance before your first use."
           },
           {
-            "q": "How do I know if this model is right for me?",
-            "a": "Compare the features, included accessories, and usage notes on the Amazon listing to see whether it matches the tasks you have in mind."
+            "q": "Where can I see the full details?",
+            "a": "The Amazon listing has the complete description, dimensions, and product information for this item."
           }
         ],
         "emoji": "\ud83e\uddfd",
-        "accent": "#00B8A9",
-        "accent2": "#FF6B6B",
+        "accent": "#0FA3B1",
+        "accent2": "#F4A261",
         "cta_text": "Buy now"
       }
     },
@@ -416,6 +416,48 @@
       }
     },
     {
+      "slug": "handheld-pressurized-steam-cleaner",
+      "name": "Handheld pressurized steam cleaner",
+      "score": 7,
+      "sources": [
+        "TikTok",
+        "Web"
+      ],
+      "why": "The Phueut pressurized handheld steam cleaner appeared in a December 2026 TikTok Shop weekly top five by units sold.",
+      "caution": "Heated appliance; check safety certification.",
+      "url": "https://www.amazon.com/s?k=handheld+pressurized+steam+cleaner&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A Handheld Steam Cleaner for Quick Home Touch-Ups",
+        "subhead": "A compact, pressurized steam tool built for fast cleaning jobs around the house.",
+        "bullets": [
+          "Handheld design for quick jobs without hauling out bigger equipment",
+          "Works on many everyday household surfaces",
+          "Uses steam, so you can often reduce reliance on harsh cleaners",
+          "Easy to grab for spot cleaning between regular chores"
+        ],
+        "who": "Good for renters, homeowners, and anyone who wants a simple handheld option for everyday cleaning. Check the Amazon listing for details on compatible surfaces and included accessories.",
+        "why_trending": "It has been a top seller in the home cleaning category on TikTok Shop recently, which has drawn a lot of shoppers' attention. Its handheld format makes it easy to picture in everyday use.",
+        "faq": [
+          {
+            "q": "What is a pressurized steam cleaner?",
+            "a": "It's a handheld tool that uses pressurized steam to loosen grime and help with cleaning tasks. Designs vary, so check the product details for how it works."
+          },
+          {
+            "q": "What surfaces can I use it on?",
+            "a": "Compatibility depends on the model and its attachments. The Amazon listing will show which surfaces the manufacturer recommends."
+          },
+          {
+            "q": "Does it come with accessories?",
+            "a": "Included accessories vary by listing. Review the Amazon product page to see exactly what comes in the box."
+          }
+        ],
+        "emoji": "\ud83e\uddfd",
+        "accent": "#0EA5A4",
+        "accent2": "#E0F7F6",
+        "cta_text": "Buy now"
+      }
+    },
+    {
       "slug": "automatic-rotating-curling-iron",
       "name": "Automatic rotating curling iron",
       "score": 7,
@@ -500,84 +542,84 @@
       }
     },
     {
-      "slug": "cordless-stick-vacuum",
-      "name": "Cordless stick vacuum",
-      "score": 7,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "A Shark PowerPro Flex cordless vacuum was among the TikTok Shop products gaining the most sales in the 7 days to December 23, 2026.",
-      "caution": "Growth figures are estimates from a third-party tracker.",
-      "url": "https://www.amazon.com/s?k=Shark+PowerPro+Flex+cordless+vacuum&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Cordless Stick Vacuums: Quick Cleanups Without the Cord",
-        "subhead": "A lightweight, cord-free option for everyday floor and spot cleaning, with details to compare on the Amazon listing.",
-        "bullets": [
-          "No cord to plug in or drag around the room",
-          "Slim, upright design for quick grab-and-go cleaning",
-          "Handy for hard floors, rugs, and tight spots",
-          "Simple to store in a closet or on a wall dock"
-        ],
-        "who": "Good for people who want a quick way to tidy up between deeper cleans, or who live in smaller spaces, apartments, or homes with lots of hard flooring. Check the Amazon listing to confirm the model fits your floors and needs.",
-        "why_trending": "A Shark PowerPro Flex cordless vacuum was among the TikTok Shop products with the biggest sales gains in the 7 days to December 23, 2026. Interest in cordless cleaning tools has been growing as people look for convenient options for everyday messes.",
-        "faq": [
-          {
-            "q": "Is a cordless stick vacuum a replacement for a full-size vacuum?",
-            "a": "It depends on your home and cleaning habits. Many people use a stick vacuum for quick cleanups and keep a larger vacuum for deep cleaning. Review the product details on Amazon to see what it's designed for."
-          },
-          {
-            "q": "What should I check before buying?",
-            "a": "Look at the product details on the Amazon listing, including what's included, the attachments offered, and how it's intended to be used with your flooring and surfaces."
-          },
-          {
-            "q": "Is it easy to use every day?",
-            "a": "Cordless stick designs are generally made for quick, convenient use without setting up a cord. Read the listing and any included instructions to learn how to care for and store it."
-          }
-        ],
-        "emoji": "\ud83e\uddf9",
-        "accent": "#1E88E5",
-        "accent2": "#FFB300",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "reusable-cleaning-rags",
-      "name": "Reusable cleaning rags",
+      "slug": "foam-weather-stripping-tape",
+      "name": "Foam weather stripping tape",
       "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "It is among the fastest-growing products on TikTok Shop, rising about 20% a day.",
-      "caution": "Tracker data is from December 2026; verify an Amazon listing exists.",
-      "url": "https://www.amazon.com/s?k=reusable+cleaning+rags+roll&tag=finditfirst0b-20",
+      "why": "It is selling well on TikTok Shop, with over a thousand units a day reported this week.",
+      "caution": "",
+      "url": "https://www.amazon.com/s?k=foam+weather+stripping+tape+door+window&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Reusable Cleaning Rags for a Tidier Kitchen",
-        "subhead": "A simple, reusable option for everyday kitchen wipe-ups, so you can cut back on single-use paper towels.",
+        "headline": "Fill Drafty Gaps Around Doors With Foam Tape",
+        "subhead": "A simple, foam-backed strip designed to help close small gaps around doors and windows.",
         "bullets": [
-          "Reusable, so you can use them again and again",
-          "Handy for wiping counters, stovetops, and spills",
-          "A simple swap for disposable paper towels",
-          "Easy to keep on hand in the kitchen"
+          "Foam tape that compresses to fill uneven gaps",
+          "Simple peel-and-stick style application",
+          "Helpful for doors, windows, and other edges",
+          "Easy to cut to the length you need"
         ],
-        "who": "Good for anyone who likes to reduce paper-towel use or wants a practical, low-fuss set of cloths for daily kitchen cleaning. Check the Amazon listing for materials, sizes, and care instructions.",
-        "why_trending": "Reusable cleaning cloths have been getting a lot of attention on TikTok Shop as more people look for simple swaps in their cleaning routines.",
+        "who": "Renters, homeowners, and anyone with a door or window that lets in a little air or noise. It's a quick, low-effort project for beginners.",
+        "why_trending": "Short video demos of a strip being pressed into a door gap have made this type of foam tape popular on TikTok Shop. Viewers like seeing the fix happen in seconds.",
         "faq": [
           {
-            "q": "Are these reusable?",
-            "a": "Yes, they're designed to be used more than once. Check the Amazon listing for specific care and washing instructions."
+            "q": "What is foam weather stripping tape used for?",
+            "a": "It's generally used to fill small gaps around doors and windows, such as along the edge of a frame where the door meets the jamb."
           },
           {
-            "q": "What are they best used for?",
-            "a": "Many people use them for everyday kitchen tasks like wiping counters, cleaning stovetops, and catching spills. Check the listing for recommended uses."
+            "q": "Is it easy to install?",
+            "a": "Most versions are designed for quick, tool-free installation. Check the Amazon listing for the exact adhesive and instructions."
           },
           {
-            "q": "Where can I find the details?",
-            "a": "Head to the Amazon listing to see the full product description, materials, and any included details before you buy."
+            "q": "How do I choose the right size?",
+            "a": "Measure the gap you want to fill and compare it with the dimensions listed on the Amazon page before you buy."
           }
         ],
-        "emoji": "\ud83e\uddfd",
-        "accent": "#2BB3A3",
-        "accent2": "#F4A261",
+        "emoji": "\ud83d\udeaa",
+        "accent": "#F59E0B",
+        "accent2": "#1F2937",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "gas-stove-burner-protector-liner",
+      "name": "Gas stove burner protector liner",
+      "score": 6,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "It is one of the steadier daily sellers on TikTok Shop this week.",
+      "caution": "Check product instructions and safety notes; some stove makers advise against liners.",
+      "url": "https://www.amazon.com/s?k=gas+stove+burner+protector+liner&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Catch Stove Spills Before They Bake On",
+        "subhead": "A simple liner that sits around your gas burners to make cleanup a little easier after cooking.",
+        "bullets": [
+          "Helps catch drips and boil-overs around the burners",
+          "Designed to be placed under or around gas burner grates",
+          "Offers a simple, low-effort way to protect your stovetop",
+          "Makes wiping down the cooktop a quicker task"
+        ],
+        "who": "Good for anyone who cooks on a gas stove and wants a simpler way to keep the area around the burners tidy. Check the Amazon listing to confirm it fits your stove layout.",
+        "why_trending": "It has been a steady seller on TikTok Shop this week, as home cooks look for easy ways to keep their stovetops cleaner between meals.",
+        "faq": [
+          {
+            "q": "Will this fit my stove?",
+            "a": "Fit depends on your burner and grate layout. Check the product details and size information on the Amazon listing before you buy."
+          },
+          {
+            "q": "How do I clean it?",
+            "a": "Follow the care instructions in the listing. Cleaning methods can vary by material, so it's best to confirm there."
+          },
+          {
+            "q": "Is it safe to use near a gas flame?",
+            "a": "Review the listing's usage guidance and manufacturer notes to see how the product is intended to be used with gas burners."
+          }
+        ],
+        "emoji": "\ud83d\udd25",
+        "accent": "#E8590C",
+        "accent2": "#FFF4E6",
         "cta_text": "Buy now"
       }
     },
@@ -619,47 +661,6 @@
         "emoji": "\ud83e\udd55",
         "accent": "#E8542E",
         "accent2": "#F7C948",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "facial-and-eyebrow-trimmer",
-      "name": "Facial and eyebrow trimmer",
-      "score": 6,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "It is a TikTok Shop best seller selling about 2,000 units per day with a large review base.",
-      "caution": "Grooming device only; avoid any skin or health claims in listing copy.",
-      "url": "https://www.amazon.com/s?k=facial+and+eyebrow+trimmer+two+heads&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A Simple Trimmer for Face and Eyebrow Grooming",
-        "subhead": "A compact personal grooming tool designed to help you tidy up facial hair and eyebrows at home.",
-        "bullets": [
-          "Designed for trimming facial hair and eyebrows",
-          "Compact enough to fit in a bathroom drawer or travel bag",
-          "Easy to handle for everyday grooming routines",
-          "Check the Amazon listing for included accessories and features"
-        ],
-        "who": "Good for anyone who likes to keep their eyebrows and facial hair neat between salon or barber visits. It suits first-time users as well as people who already have a grooming routine.",
-        "why_trending": "This style of grooming tool has been getting attention on TikTok, where people like sharing quick at-home grooming routines. Its easy, hands-on appeal makes it a common topic in that community.",
-        "faq": [
-          {
-            "q": "What is this product used for?",
-            "a": "It is a personal grooming device meant for trimming facial hair and shaping eyebrows at home. Check the Amazon listing for the full description."
-          },
-          {
-            "q": "Is it suitable for beginners?",
-            "a": "Many people find handheld grooming tools simple to start with, but it is a good idea to read the product description and any included instructions before first use."
-          },
-          {
-            "q": "Where can I find full details?",
-            "a": "The Amazon listing has the latest product details, included accessories, and current availability, so check there before you buy."
-          }
-        ],
-        "emoji": "\u2702\ufe0f",
-        "accent": "#E8478B",
-        "accent2": "#2D2250",
         "cta_text": "Buy now"
       }
     }
