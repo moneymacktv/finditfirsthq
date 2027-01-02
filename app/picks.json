@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T10:10:28",
+  "updated": "2027-01-01T16:10:46",
   "picks": [
     {
       "slug": "floor-scrub-brush-with-squeegee",
@@ -541,43 +541,84 @@
       }
     },
     {
-      "slug": "ninja-neverdull-stainless-steel-knife-set",
-      "name": "Ninja NeverDull stainless steel knife set",
-      "score": 7,
+      "slug": "reusable-cleaning-rags",
+      "name": "Reusable cleaning rags",
+      "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "It was the top kitchenware seller on TikTok Shop US for the week of December 17 to 23, with about 2K units sold.",
-      "caution": "Premium price point; confirm the exact model and current Amazon listing before linking.",
-      "url": "https://www.amazon.com/s?k=Ninja+NeverDull+knife+set&tag=finditfirst0b-20",
+      "why": "It is among the fastest-growing products on TikTok Shop, rising about 20% a day.",
+      "caution": "Tracker data is from December 2026; verify an Amazon listing exists.",
+      "url": "https://www.amazon.com/s?k=reusable+cleaning+rags+roll&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A Stainless Steel Knife Set for Everyday Cooking",
-        "subhead": "A general look at a stainless steel kitchen knife set that has been getting attention on TikTok Shop.",
+        "headline": "Reusable Cleaning Rags for a Tidier Kitchen",
+        "subhead": "A simple, reusable option for everyday kitchen wipe-ups, so you can cut back on single-use paper towels.",
         "bullets": [
-          "Stainless steel blades suited to everyday kitchen prep",
-          "A simple, organized way to keep your knives together",
-          "Works for many common tasks like slicing, chopping, and dicing",
-          "A practical pick for anyone building up their kitchen tools"
+          "Reusable, so you can use them again and again",
+          "Handy for wiping counters, stovetops, and spills",
+          "A simple swap for disposable paper towels",
+          "Easy to keep on hand in the kitchen"
         ],
-        "who": "Good for home cooks who want a basic set of kitchen knives for daily meal prep. Check the Amazon listing to confirm what's included and whether it fits your needs.",
-        "why_trending": "Shoppers have been talking about this set on TikTok Shop, which has helped it catch the attention of people looking to upgrade their kitchen tools.",
+        "who": "Good for anyone who likes to reduce paper-towel use or wants a practical, low-fuss set of cloths for daily kitchen cleaning. Check the Amazon listing for materials, sizes, and care instructions.",
+        "why_trending": "Reusable cleaning cloths have been getting a lot of attention on TikTok Shop as more people look for simple swaps in their cleaning routines.",
         "faq": [
           {
-            "q": "What comes in the set?",
-            "a": "The included pieces can vary, so check the Amazon listing for the full list of knives and accessories."
+            "q": "Are these reusable?",
+            "a": "Yes, they're designed to be used more than once. Check the Amazon listing for specific care and washing instructions."
           },
           {
-            "q": "Is it suitable for everyday cooking?",
-            "a": "It's designed as a general kitchen knife set. Review the product description on Amazon to see the intended uses and care instructions."
+            "q": "What are they best used for?",
+            "a": "Many people use them for everyday kitchen tasks like wiping counters, cleaning stovetops, and catching spills. Check the listing for recommended uses."
           },
           {
-            "q": "Where can I find full details?",
-            "a": "The Amazon listing has the latest product information, including materials, dimensions, and care notes."
+            "q": "Where can I find the details?",
+            "a": "Head to the Amazon listing to see the full product description, materials, and any included details before you buy."
           }
         ],
-        "emoji": "\ud83d\udd2a",
-        "accent": "#E63946",
-        "accent2": "#1D3557",
+        "emoji": "\ud83e\uddfd",
+        "accent": "#2BB3A3",
+        "accent2": "#F4A261",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "swiss-vegetable-peeler",
+      "name": "Swiss vegetable peeler",
+      "score": 6,
+      "sources": [
+        "Amazon"
+      ],
+      "why": "It posted one of the biggest rank gains in Amazon's Kitchen and Dining Movers and Shakers list.",
+      "caution": "One tracker says Amazon's Movers and Shakers pages have shown no products since spring 2026, so this list may be stale.",
+      "url": "https://www.amazon.com/s?k=Kuhn+Rikon+Swiss+peeler+purple&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "A classic Swiss peeler for everyday vegetable prep",
+        "subhead": "This general-purpose peeler is a popular pick for anyone who wants a simple, easy-to-hold tool for the kitchen.",
+        "bullets": [
+          "Designed for peeling fruits and vegetables in everyday cooking",
+          "Simple, straightforward design that's easy to keep in a utensil drawer",
+          "Suited to hands-on prep for salads, soups, and side dishes",
+          "Check the Amazon listing for materials, care, and full product details"
+        ],
+        "who": "Good for home cooks who prep vegetables often and want a familiar, no-fuss peeler. It also makes a practical gift for someone who enjoys cooking.",
+        "why_trending": "It recently posted a notable rank gain on Amazon's Kitchen and Dining Movers and Shakers list, which tracks products gaining popularity quickly. Shoppers looking for a basic kitchen tool may be taking notice.",
+        "faq": [
+          {
+            "q": "What is a Swiss vegetable peeler?",
+            "a": "It generally refers to a hand-held peeler with a straight or swivel-style blade, commonly used for peeling fruits and vegetables. Check the Amazon listing for the exact style and design of this model."
+          },
+          {
+            "q": "Is this peeler suitable for everyday use?",
+            "a": "Many people use peelers like this for routine prep in the kitchen. For care instructions and suitability, please review the product details on Amazon."
+          },
+          {
+            "q": "Where can I see the full details?",
+            "a": "The Amazon product page includes the latest information on materials, dimensions, care, and shipping. Be sure to review it before you buy."
+          }
+        ],
+        "emoji": "\ud83e\udd55",
+        "accent": "#E8542E",
+        "accent2": "#F7C948",
         "cta_text": "Buy now"
       }
     },
@@ -619,47 +660,6 @@
         "emoji": "\u2702\ufe0f",
         "accent": "#E8478B",
         "accent2": "#2D2250",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "foam-weather-stripping-tape",
-      "name": "Foam weather stripping tape",
-      "score": 6,
-      "sources": [
-        "TikTok"
-      ],
-      "why": "It is a TikTok Shop best seller selling about 1,200 units per day with a simple door-sealing demo.",
-      "caution": "",
-      "url": "https://www.amazon.com/s?k=foam+weather+stripping+tape&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "Fill Drafty Gaps Around Doors With Foam Tape",
-        "subhead": "A simple, foam-backed strip designed to help close small gaps around doors and windows.",
-        "bullets": [
-          "Foam tape that compresses to fill uneven gaps",
-          "Simple peel-and-stick style application",
-          "Helpful for doors, windows, and other edges",
-          "Easy to cut to the length you need"
-        ],
-        "who": "Renters, homeowners, and anyone with a door or window that lets in a little air or noise. It's a quick, low-effort project for beginners.",
-        "why_trending": "Short video demos of a strip being pressed into a door gap have made this type of foam tape popular on TikTok Shop. Viewers like seeing the fix happen in seconds.",
-        "faq": [
-          {
-            "q": "What is foam weather stripping tape used for?",
-            "a": "It's generally used to fill small gaps around doors and windows, such as along the edge of a frame where the door meets the jamb."
-          },
-          {
-            "q": "Is it easy to install?",
-            "a": "Most versions are designed for quick, tool-free installation. Check the Amazon listing for the exact adhesive and instructions."
-          },
-          {
-            "q": "How do I choose the right size?",
-            "a": "Measure the gap you want to fill and compare it with the dimensions listed on the Amazon page before you buy."
-          }
-        ],
-        "emoji": "\ud83d\udeaa",
-        "accent": "#F59E0B",
-        "accent2": "#1F2937",
         "cta_text": "Buy now"
       }
     }
