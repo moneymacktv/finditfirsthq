@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T22:11:11",
+  "updated": "2027-01-02T04:11:41",
   "picks": [
     {
       "slug": "floor-scrub-brush-with-squeegee",
@@ -123,6 +123,47 @@
         "emoji": "\ud83e\uddc0",
         "accent": "#FFC93C",
         "accent2": "#FF7A59",
+        "cta_text": "Buy now"
+      }
+    },
+    {
+      "slug": "foam-weather-stripping-tape",
+      "name": "Foam weather stripping tape",
+      "score": 7,
+      "sources": [
+        "TikTok"
+      ],
+      "why": "A TikTok Shop ranking lists it among products selling about 1,205 a day, with a clear video demo of pressing it along a door frame.",
+      "caution": "Check the listing's dimensions and adhesive claims before promoting.",
+      "url": "https://www.amazon.com/s?k=foam+weather+stripping+tape&tag=finditfirst0b-20",
+      "copy": {
+        "headline": "Fill Drafty Gaps Around Doors With Foam Tape",
+        "subhead": "A simple, foam-backed strip designed to help close small gaps around doors and windows.",
+        "bullets": [
+          "Foam tape that compresses to fill uneven gaps",
+          "Simple peel-and-stick style application",
+          "Helpful for doors, windows, and other edges",
+          "Easy to cut to the length you need"
+        ],
+        "who": "Renters, homeowners, and anyone with a door or window that lets in a little air or noise. It's a quick, low-effort project for beginners.",
+        "why_trending": "Short video demos of a strip being pressed into a door gap have made this type of foam tape popular on TikTok Shop. Viewers like seeing the fix happen in seconds.",
+        "faq": [
+          {
+            "q": "What is foam weather stripping tape used for?",
+            "a": "It's generally used to fill small gaps around doors and windows, such as along the edge of a frame where the door meets the jamb."
+          },
+          {
+            "q": "Is it easy to install?",
+            "a": "Most versions are designed for quick, tool-free installation. Check the Amazon listing for the exact adhesive and instructions."
+          },
+          {
+            "q": "How do I choose the right size?",
+            "a": "Measure the gap you want to fill and compare it with the dimensions listed on the Amazon page before you buy."
+          }
+        ],
+        "emoji": "\ud83d\udeaa",
+        "accent": "#F59E0B",
+        "accent2": "#1F2937",
         "cta_text": "Buy now"
       }
     },
@@ -500,167 +541,126 @@
       }
     },
     {
-      "slug": "owala-freesip-insulated-water-bottle",
-      "name": "Owala FreeSip insulated water bottle",
-      "score": 7,
+      "slug": "oscillating-facial-and-eyebrow-trimmer",
+      "name": "Oscillating facial and eyebrow trimmer",
+      "score": 6,
       "sources": [
         "TikTok",
-        "Web"
+        "Google"
       ],
-      "why": "It is described as a viral water bottle seen everywhere in December 2026 and has stayed a TikTok favorite for years.",
-      "caution": "Long-running staple rather than a new spike, so demand may be steady instead of rising. Prices vary a lot by color and size.",
-      "url": "https://www.amazon.com/s?k=Owala+FreeSip+insulated+water+bottle+24+oz&tag=finditfirst0b-20",
+      "why": "It shows on a TikTok Shop beauty best-seller list at about 2,092 sold a day, and the Google term 'brow' has high search volume this week.",
+      "caution": "The Google term 'brow' is ambiguous, so the link to this product is inferred rather than confirmed.",
+      "url": "https://www.amazon.com/s?k=facial+and+eyebrow+trimmer&tag=finditfirst0b-20",
       "copy": {
-        "headline": "A Popular Insulated Bottle for Everyday Sipping",
-        "subhead": "A reusable insulated water bottle that's been getting attention on TikTok and across the web, with drinking options designed for on-the-go use.",
+        "headline": "A Simple Oscillating Trimmer for Face and Brows",
+        "subhead": "An at-home grooming tool designed for tidying up facial hair and eyebrow shape with a compact, easy-to-handle design.",
         "bullets": [
-          "Insulated construction for keeping drinks at your preferred temperature",
-          "Reusable design that fits into daily routines at home, work, or the gym",
-          "Flexible drinking options for sipping or using a straw",
-          "Easy to carry, clean, and refill throughout the day"
+          "Made for detail work around brows and the face",
+          "Helps you tidy up eyebrow shape at home",
+          "Compact enough for a quick grooming routine",
+          "Simple to use, with no salon appointment needed"
         ],
-        "who": "Good for anyone who wants a reusable bottle for everyday hydration, whether commuting, working, exercising, or spending time outdoors. Check the Amazon listing for the current details on size, materials, and care.",
-        "why_trending": "It has been widely shared on TikTok and across the web for a while, and many people have been talking about it as a go-to bottle. Its popularity has kept it in the spotlight.",
+        "who": "Good for anyone who likes to maintain their own brows and facial grooming between salon visits. It suits people who want a quick, simple tool for everyday touch-ups.",
+        "why_trending": "Grooming tools like this have been getting attention on TikTok Shop's beauty lists, and interest in brow care has been showing up in search. Shoppers are looking for easy ways to do their own touch-ups.",
         "faq": [
           {
-            "q": "Is this bottle insulated?",
-            "a": "Yes, it is an insulated bottle. For specifics on how it performs, check the product details on the Amazon listing."
+            "q": "What is this trimmer used for?",
+            "a": "It's a personal grooming tool meant for trimming facial hair and tidying eyebrows. Check the Amazon listing for the full list of intended uses."
           },
           {
-            "q": "What sizes are available?",
-            "a": "Available sizes and colors can vary, so check the Amazon listing to see the options currently offered."
+            "q": "Is it easy to use at home?",
+            "a": "It's designed for self-grooming, so it's meant to be simple to handle. For specific instructions, see the product details on the Amazon listing."
           },
           {
-            "q": "Is it dishwasher safe?",
-            "a": "Care instructions can differ by model and version, so review the cleaning details in the Amazon listing before you buy."
+            "q": "What should I check before buying?",
+            "a": "Look over the product description, included parts, and power or battery details on the Amazon listing to confirm it fits what you need."
           }
         ],
-        "emoji": "\ud83d\udca7",
-        "accent": "#0FA3B1",
-        "accent2": "#F4A261",
+        "emoji": "\u2702\ufe0f",
+        "accent": "#FF6B9D",
+        "accent2": "#7B5EA7",
         "cta_text": "Buy now"
       }
     },
     {
-      "slug": "foam-weather-stripping-tape",
-      "name": "Foam weather stripping tape",
+      "slug": "novelty-gross-face-sticky-notes",
+      "name": "Novelty gross face sticky notes",
       "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "It is selling well on TikTok Shop, with over a thousand units a day reported this week.",
-      "caution": "",
-      "url": "https://www.amazon.com/s?k=foam+weather+stripping+tape+door+window&tag=finditfirst0b-20",
+      "why": "A TikTok Shop ranking lists it as the fastest-growing product at about 25% a day, with a simple flip-through demo.",
+      "caution": "Novelty items can fade fast, so keep it to a short promotion window.",
+      "url": "https://www.amazon.com/s?k=funny+face+sticky+notes&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Fill Drafty Gaps Around Doors With Foam Tape",
-        "subhead": "A simple, foam-backed strip designed to help close small gaps around doors and windows.",
+        "headline": "Playful Face Sticky Notes That Make Reminders Fun",
+        "subhead": "A lighthearted office novelty that turns ordinary notes into a little moment of silliness on your desk.",
         "bullets": [
-          "Foam tape that compresses to fill uneven gaps",
-          "Simple peel-and-stick style application",
-          "Helpful for doors, windows, and other edges",
-          "Easy to cut to the length you need"
+          "Adds a playful touch to everyday reminders",
+          "Fun to flip through and share with coworkers",
+          "Makes a simple desk accessory into a conversation starter",
+          "A lighthearted gift idea for friends who love silly stationery"
         ],
-        "who": "Renters, homeowners, and anyone with a door or window that lets in a little air or noise. It's a quick, low-effort project for beginners.",
-        "why_trending": "Short video demos of a strip being pressed into a door gap have made this type of foam tape popular on TikTok Shop. Viewers like seeing the fix happen in seconds.",
+        "who": "Good for anyone who likes a bit of humor at their desk, from teachers and office teams to friends who enjoy novelty gifts. It's a casual pick rather than a serious organizing tool.",
+        "why_trending": "Short TikTok videos showing a quick flip-through of the notes have drawn attention, and the silly, visual style is easy to share. Check the Amazon listing for current availability and details.",
         "faq": [
           {
-            "q": "What is foam weather stripping tape used for?",
-            "a": "It's generally used to fill small gaps around doors and windows, such as along the edge of a frame where the door meets the jamb."
+            "q": "What are these sticky notes?",
+            "a": "They're novelty sticky notes with playful face designs, meant to add humor to your desk or a gift. Check the Amazon listing for the full description and included contents."
           },
           {
-            "q": "Is it easy to install?",
-            "a": "Most versions are designed for quick, tool-free installation. Check the Amazon listing for the exact adhesive and instructions."
+            "q": "Are they good for gifts?",
+            "a": "They can be a fun, low-key gift for coworkers, teachers, or friends who enjoy silly stationery. Look at the listing to see the options and packaging."
           },
           {
-            "q": "How do I choose the right size?",
-            "a": "Measure the gap you want to fill and compare it with the dimensions listed on the Amazon page before you buy."
+            "q": "Where can I find more details?",
+            "a": "The Amazon product page has the most current information, including sizing, contents, and availability. Please review it before you buy."
           }
         ],
-        "emoji": "\ud83d\udeaa",
-        "accent": "#F59E0B",
-        "accent2": "#1F2937",
+        "emoji": "\ud83d\ude1c",
+        "accent": "#FFC83D",
+        "accent2": "#FF5E8A",
         "cta_text": "Buy now"
       }
     },
     {
-      "slug": "gas-stove-burner-protector-liner",
-      "name": "Gas stove burner protector liner",
+      "slug": "stove-gas-burner-liner-protector",
+      "name": "Stove gas burner liner protector",
       "score": 6,
       "sources": [
         "TikTok"
       ],
-      "why": "It is one of the steadier daily sellers on TikTok Shop this week.",
-      "caution": "Check product instructions and safety notes; some stove makers advise against liners.",
-      "url": "https://www.amazon.com/s?k=gas+stove+burner+protector+liner&tag=finditfirst0b-20",
+      "why": "It appears on a TikTok Shop list of products selling about 1,119 a day, with a demo of laying it over the burners.",
+      "caution": "Burner liners can cause fire or heat damage if used incorrectly, so check safety instructions and avoid safety claims you cannot back up.",
+      "url": "https://www.amazon.com/s?k=gas+stove+burner+liner&tag=finditfirst0b-20",
       "copy": {
-        "headline": "Catch Stove Spills Before They Bake On",
-        "subhead": "A simple liner that sits around your gas burners to make cleanup a little easier after cooking.",
+        "headline": "A Simple Way to Think About Stove Burner Liners",
+        "subhead": "A general look at the gas burner liner protector category, the kind of kitchen accessory you lay over the burner area.",
         "bullets": [
-          "Helps catch drips and boil-overs around the burners",
-          "Designed to be placed under or around gas burner grates",
-          "Offers a simple, low-effort way to protect your stovetop",
-          "Makes wiping down the cooktop a quicker task"
+          "Designed to sit over the burner area of a gas stove",
+          "Fits a common kitchen-cooking routine without extra setup",
+          "Shown in short demo videos that make the idea easy to picture",
+          "Check the Amazon listing for fit, materials, and care details"
         ],
-        "who": "Good for anyone who cooks on a gas stove and wants a simpler way to keep the area around the burners tidy. Check the Amazon listing to confirm it fits your stove layout.",
-        "why_trending": "It has been a steady seller on TikTok Shop this week, as home cooks look for easy ways to keep their stovetops cleaner between meals.",
+        "who": "Best suited to people who cook on a gas stove and want a simple accessory for the cooking area. Always confirm the listing matches your stove model before buying.",
+        "why_trending": "Demo videos showing the liner laid over the burners have been circulating on TikTok, and it has appeared on TikTok Shop product lists.",
         "faq": [
           {
-            "q": "Will this fit my stove?",
-            "a": "Fit depends on your burner and grate layout. Check the product details and size information on the Amazon listing before you buy."
+            "q": "What is a gas burner liner protector?",
+            "a": "It is a kitchen accessory meant to be placed over the burner area of a gas stove. Product details vary by listing, so read the description for the exact design."
+          },
+          {
+            "q": "Will it fit my stove?",
+            "a": "Fit depends on your stove's size and layout. Compare the measurements and compatibility notes on the Amazon listing with your own stove before ordering."
           },
           {
             "q": "How do I clean it?",
-            "a": "Follow the care instructions in the listing. Cleaning methods can vary by material, so it's best to confirm there."
-          },
-          {
-            "q": "Is it safe to use near a gas flame?",
-            "a": "Review the listing's usage guidance and manufacturer notes to see how the product is intended to be used with gas burners."
+            "a": "Care instructions depend on the material and design. Check the product page for cleaning guidance and follow it."
           }
         ],
         "emoji": "\ud83d\udd25",
-        "accent": "#E8590C",
-        "accent2": "#FFF4E6",
-        "cta_text": "Buy now"
-      }
-    },
-    {
-      "slug": "swiss-vegetable-peeler",
-      "name": "Swiss vegetable peeler",
-      "score": 6,
-      "sources": [
-        "Amazon"
-      ],
-      "why": "It posted one of the biggest rank gains in Amazon's Kitchen and Dining Movers and Shakers list.",
-      "caution": "One tracker says Amazon's Movers and Shakers pages have shown no products since spring 2026, so this list may be stale.",
-      "url": "https://www.amazon.com/s?k=Kuhn+Rikon+Swiss+peeler+purple&tag=finditfirst0b-20",
-      "copy": {
-        "headline": "A classic Swiss peeler for everyday vegetable prep",
-        "subhead": "This general-purpose peeler is a popular pick for anyone who wants a simple, easy-to-hold tool for the kitchen.",
-        "bullets": [
-          "Designed for peeling fruits and vegetables in everyday cooking",
-          "Simple, straightforward design that's easy to keep in a utensil drawer",
-          "Suited to hands-on prep for salads, soups, and side dishes",
-          "Check the Amazon listing for materials, care, and full product details"
-        ],
-        "who": "Good for home cooks who prep vegetables often and want a familiar, no-fuss peeler. It also makes a practical gift for someone who enjoys cooking.",
-        "why_trending": "It recently posted a notable rank gain on Amazon's Kitchen and Dining Movers and Shakers list, which tracks products gaining popularity quickly. Shoppers looking for a basic kitchen tool may be taking notice.",
-        "faq": [
-          {
-            "q": "What is a Swiss vegetable peeler?",
-            "a": "It generally refers to a hand-held peeler with a straight or swivel-style blade, commonly used for peeling fruits and vegetables. Check the Amazon listing for the exact style and design of this model."
-          },
-          {
-            "q": "Is this peeler suitable for everyday use?",
-            "a": "Many people use peelers like this for routine prep in the kitchen. For care instructions and suitability, please review the product details on Amazon."
-          },
-          {
-            "q": "Where can I see the full details?",
-            "a": "The Amazon product page includes the latest information on materials, dimensions, care, and shipping. Be sure to review it before you buy."
-          }
-        ],
-        "emoji": "\ud83e\udd55",
-        "accent": "#E8542E",
-        "accent2": "#F7C948",
+        "accent": "#FF7A1A",
+        "accent2": "#2B2D42",
         "cta_text": "Buy now"
       }
     }
